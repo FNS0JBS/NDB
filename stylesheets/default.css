@@ -1,0 +1,244 @@
+BODY {
+	font-family: verdana,arial,helvetica;
+	margin: 0;
+}
+TD, TH {
+	font-size: 70%;
+}
+H1 {
+	font-size: 150%;
+	margin-top: 5px;
+	margin-bottom: 0px;
+/*	margin: 0; */
+}
+H2 {
+	font-size: 125%; /*	margin-top:1em; margin-bottom:0px; */
+	margin-bottom: 0px;
+}
+H3 {
+	font-size: 115%;
+	margin-bottom: 0px;
+}
+H4, H5, H6 {
+	font-size: 100%;
+	margin-bottom: 0px;
+}
+textarea {
+white-space: pre-wrap; 
+}
+
+.topLink {
+	font-weight: bold;
+	color: #336699;
+	text-decoration: none;
+}
+A.topLink:hover {
+	color: #0000ff;
+}
+
+.Hide {
+    display: none;
+}
+
+.onTab {
+	font-weight: bold;
+	text-decoration: none;
+	color: #ffffff; background-color: #336699; text-align: center;
+}
+
+.offTab {
+	font-weight: bold;
+	text-decoration: none;
+	color: #999999; background-color: #dddddd; text-align: center;
+}
+
+A.offTab:hover {
+	color: #336699;
+}
+
+.menuTop {
+	color: #666666; background-color: #f1f1f1; 
+	filter:	progid:DXImageTransform.Microsoft.Shadow(color="#777777", Direction=180, Strength=4);
+}
+
+.ndbTextBox {
+	font-family: verdana,arial,helvetica;
+	font-size: 100%;
+	width: 100%;
+}
+
+.ndbTextBoxNumber {
+	font-family: verdana,arial,helvetica;
+	font-size: 100%;
+	width: 100%;
+	text-align: right;
+}
+
+.ndbTextBoxNumberError {
+	font-family: verdana,arial,helvetica;
+	font-size: 100%;
+	width: 100%;
+	text-align: right;
+	background-color: #ff9900;
+}
+
+.ndbSubmissionTableHead {
+	background-color: #aaaaaa; 
+	color: white; 
+	font-weight: bold;
+	text-align: center;
+}
+
+.ndbSubmissionTableRow1 {
+	background-color: #e7e7ff;
+}
+
+.ndbSubmissionTableRow2 {
+	background-color: #eaf2ff;
+}
+
+.ndbButton {
+	font-weight: bold; font-family: verdana,arial,helvetica; font-size: 100%;
+	text-align: center;
+	width: 100;
+	height: 25;
+	color: #666666;
+	background-color: #EEEEEE;
+	border-color: #AAAAAA;
+	border-width: 1px;
+	border-style: Solid;
+	cursor: pointer;
+	behavior: url(../stylesheets/ndbbutton.htc);
+}
+
+    .ndbButton:hover {
+        color: #000000;
+        background-color: #CCCCCC;
+        border-color: #666666;
+    }
+
+    .ndbButton:active {
+        background-color: #999999;
+    }
+
+input[type="submit"]:disabled {
+    color: #A0A0A0;
+    background-color: #EEEEEE;
+    border-color: #AAAAAA;
+}
+
+.ndbButtonOver {
+	color: #000000;
+	background-color: #CCCCCC;
+	border-color: #666666;
+}
+
+.ndbButton2 {
+	font-weight: bold; font-family: verdana,arial,helvetica; font-size: 100%;
+	text-align: center;
+	width: 100;
+	height: 25;
+	color: #666666;
+	background-color: #EEEEEE;
+	border-color: #AAAAAA;
+	border-width: 1px;
+	border-style: Solid;
+	cursor: pointer;
+}
+
+.ndbButtonOver2 {
+	font-weight: bold; font-family: verdana,arial,helvetica; font-size: 100%;
+	text-align: center;
+	width: 100;
+	height: 25;
+	color: #000000;
+	background-color: #CCCCCC;
+	border-color: #000000;
+	border-width: 1px;
+	border-style: Solid;
+	cursor: pointer;
+}
+
+.ndbButton120 {
+	font-weight: bold; font-family: verdana,arial,helvetica; font-size: 100%;
+	text-align: center;
+	width: 120;
+	height: 25;
+	color: #666666;
+	background-color: #EEEEEE;
+	border-color: #AAAAAA;
+	border-width: 1px;
+	border-style: Solid;
+	cursor: pointer;
+	behavior: url(../stylesheets/ndbbutton.htc);
+}
+
+.ndbButtonOver120 {
+	font-weight: bold; font-family: verdana,arial,helvetica; font-size: 100%;
+	text-align: center;
+	width: 120;
+	height: 25;
+	color: #000000;
+	background-color: #CCCCCC;
+	border-color: #000000;
+	border-width: 1px;
+	border-style: Solid;
+	cursor: pointer;
+}
+
+A.gridLink {
+	color: #0000EE;
+	text-decoration: none;
+}
+A.gridLink:hover {
+	text-decoration: underline;
+}
+A.gridLink:visited {
+	color: #0000EE;
+}
+
+A.gridLinkRed {
+	color: Red;
+	text-decoration: none; 
+}
+A.gridLinkRed:hover {
+	text-decoration: underline;
+}
+A.gridLinkRed:visited {
+	color: Red; 
+}
+
+A.menuLink {
+	color: #336699;
+	text-decoration: none;
+}
+A.menuLink:hover {
+	text-decoration: underline;
+}
+
+.ndbError {
+	font-size: 125%;
+	font-family: verdana,arial,helvetica;
+	color: red;
+}
+
+.ndbMessage {
+	color: Blue;
+}
+
+A.treeItem {
+	color: Blue;
+	text-decoration: none;
+}
+A.treeItem:hover {
+	text-decoration: underline;
+}
+A.treeItem:visited {
+	color: Blue;
+}
+
+.cell {background-color:white; border-style:solid; border-width:1px; border-color:#9999FF; padding:0px}
+.cellError {background-color:#FF9900; border-style:solid; border-width:1px}
+#dhtmltooltip{visibility:hidden; position:absolute; z-index:1000; top:-100; background-color: lightyellow; width: 200px; border:1px solid #000099}
+
+#definition {position:absolute;visibility:hidden;z-index:200;}

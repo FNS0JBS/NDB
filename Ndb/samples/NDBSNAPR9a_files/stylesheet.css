@@ -1,0 +1,736 @@
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+.style0
+	{mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	white-space:nowrap;
+	mso-rotate:0;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	border:none;
+	mso-protection:locked visible;
+	mso-style-name:Normal;
+	mso-style-id:0;}
+.font24
+	{color:black;
+	font-size:11.0pt;
+	font-weight:700;
+	font-style:italic;
+	text-decoration:none;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:0;}
+.font25
+	{color:#C00000;
+	font-size:8.0pt;
+	font-weight:700;
+	font-style:italic;
+	text-decoration:none;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:0;}
+td
+	{mso-style-parent:style0;
+	padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl66
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;}
+.xl67
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	white-space:normal;}
+.xl68
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#C5D9F1;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl69
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#C5D9F1;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl70
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#D8E4BC;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl71
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#D8E4BC;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl72
+	{mso-style-parent:style0;
+	font-weight:700;}
+.xl73
+	{mso-style-parent:style0;
+	color:white;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:"\#\,\#\#0";
+	text-align:center;
+	vertical-align:middle;
+	background:black;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl74
+	{mso-style-parent:style0;
+	color:white;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:"\#\,\#\#0";
+	text-align:center;
+	vertical-align:middle;
+	background:black;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl75
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0";}
+.xl76
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0";}
+.xl77
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#D9D9D9;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl78
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0";
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:1.0pt solid windowtext;
+	background:#FFFFCC;
+	mso-pattern:black none;}
+.xl79
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-style:italic;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	white-space:normal;}
+.xl80
+	{mso-style-parent:style0;
+	color:white;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:"\#\,\#\#0";
+	text-align:center;
+	vertical-align:middle;
+	background:black;
+	mso-pattern:black none;}
+.xl81
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	white-space:normal;}
+.xl82
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:1.0pt solid windowtext;}
+.xl83
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:.5pt solid windowtext;}
+.xl84
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:1.0pt solid windowtext;}
+.xl85
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	white-space:normal;}
+.xl86
+	{mso-style-parent:style0;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:top;
+	white-space:normal;}
+.xl87
+	{mso-style-parent:style0;
+	font-size:14.0pt;
+	font-weight:700;
+	font-style:italic;
+	text-align:right;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl88
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:1.0pt solid windowtext;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl89
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:.5pt solid windowtext;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl90
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:1.0pt solid windowtext;
+	background:#FFFFCC;
+	mso-pattern:black none;}
+.xl91
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:none;
+	background:#FFFFCC;
+	mso-pattern:black none;}
+.xl92
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:.5pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:1.0pt solid windowtext;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl93
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:.5pt solid windowtext;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl94
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-style:italic;
+	text-align:right;
+	border:1.0pt solid windowtext;}
+.xl95
+	{mso-style-parent:style0;
+	border:1.0pt solid windowtext;}
+.xl96
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0";
+	border-top:.5pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:1.0pt solid windowtext;
+	border-left:1.0pt solid windowtext;}
+.xl97
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-style:italic;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	border:1.0pt solid windowtext;
+	white-space:normal;}
+.xl98
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";
+	text-align:right;
+	border:1.0pt solid windowtext;}
+.xl99
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0";
+	border-top:.5pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:none;}
+.xl100
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0";
+	border:1.0pt solid windowtext;}
+.xl101
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0";
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:none;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl102
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0";
+	border:1.0pt solid windowtext;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl103
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0";
+	border:1.0pt solid windowtext;
+	background:#B8CCE4;
+	mso-pattern:black none;}
+.xl104
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0";
+	border-top:1.0pt solid windowtext;
+	border-right:1.0pt solid windowtext;
+	border-bottom:.5pt solid windowtext;
+	border-left:none;
+	background:#B8CCE4;
+	mso-pattern:black none;}
+.xl105
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0";
+	border:1.0pt solid windowtext;
+	background:#D8E4BC;
+	mso-pattern:black none;}
+.xl106
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0";
+	border:1.0pt solid windowtext;}
+.xl107
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0";}
+.xl108
+	{mso-style-parent:style0;
+	color:white;
+	font-weight:700;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:0;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	background:black;
+	mso-pattern:black none;}
+.xl109
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0";
+	text-align:center;
+	vertical-align:middle;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl110
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	text-align:center;
+	vertical-align:middle;
+	background:#C5D9F1;
+	mso-pattern:black none;}
+.xl111
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	text-align:center;
+	vertical-align:middle;
+	background:#D8E4BC;
+	mso-pattern:black none;}
+.xl112
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	text-align:center;
+	vertical-align:middle;
+	background:#CCC0DA;
+	mso-pattern:black none;}
+.xl113
+	{mso-style-parent:style0;
+	color:black;
+	font-size:9.0pt;
+	font-style:italic;
+	font-family:"Arial Narrow", sans-serif;
+	mso-font-charset:0;
+	mso-number-format:"\#\,\#\#0";
+	text-align:center;
+	vertical-align:middle;
+	background:#D9D9D9;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl114
+	{mso-style-parent:style0;
+	color:black;
+	font-size:9.0pt;
+	font-style:italic;
+	font-family:"Arial Narrow", sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#C5D9F1;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl115
+	{mso-style-parent:style0;
+	color:black;
+	font-size:9.0pt;
+	font-style:italic;
+	font-family:"Arial Narrow", sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#D8E4BC;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl116
+	{mso-style-parent:style0;
+	color:black;
+	font-size:9.0pt;
+	font-style:italic;
+	font-family:"Arial Narrow", sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#CCC0DA;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl117
+	{mso-style-parent:style0;
+	color:black;
+	font-size:9.0pt;
+	font-weight:700;
+	font-style:italic;
+	font-family:"Arial Narrow", sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#CCC0DA;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl118
+	{mso-style-parent:style0;
+	color:white;
+	font-size:14.0pt;
+	font-weight:700;
+	font-style:italic;
+	font-family:Calibri;
+	mso-generic-font-family:auto;
+	mso-font-charset:0;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	vertical-align:middle;
+	background:black;
+	mso-pattern:black none;}
+.xl119
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	border:1.0pt solid black;
+	mso-diagonal-down:none;
+	mso-diagonal-up:none;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl120
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	border:1.0pt solid windowtext;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl121
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	border:1.0pt solid black;
+	mso-diagonal-down:none;
+	mso-diagonal-up:none;
+	background:#C5D9F1;
+	mso-pattern:black none;}
+.xl122
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	border:1.0pt solid windowtext;
+	background:#C5D9F1;
+	mso-pattern:black none;}
+.xl123
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	border:1.0pt solid black;
+	mso-diagonal-down:none;
+	mso-diagonal-up:none;
+	background:#D8E4BC;
+	mso-pattern:black none;}
+.xl124
+	{mso-style-parent:style0;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	border:1.0pt solid windowtext;
+	background:#D8E4BC;
+	mso-pattern:black none;}
+.xl125
+	{mso-style-parent:style0;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	border:1.0pt solid black;
+	mso-diagonal-down:none;
+	mso-diagonal-up:none;
+	background:#CCC0DA;
+	mso-pattern:black none;}
+.xl126
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl127
+	{mso-style-parent:style0;
+	color:windowtext;
+	font-weight:700;
+	mso-number-format:"\#\,\#\#0";
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl128
+	{mso-style-parent:style0;
+	color:windowtext;
+	mso-number-format:"\#\,\#\#0\;\\-\#\,\#\#0";
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl129
+	{mso-style-parent:style0;
+	white-space:nowrap;
+	mso-text-control:shrinktofit;}
+.xl130
+	{mso-style-parent:style0;
+	text-align:center;
+	vertical-align:middle;}
+.xl131
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl132
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-style:italic;
+	font-family:"Arial Narrow", sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#FFFFCC;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl133
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;}
+.xl134
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#C5D9F1;
+	mso-pattern:black none;}
+.xl135
+	{mso-style-parent:style0;
+	font-weight:700;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	background:#D8E4BC;
+	mso-pattern:black none;}
+.xl136
+	{mso-style-parent:style0;
+	font-size:14.0pt;
+	font-weight:700;
+	font-style:italic;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	text-align:center;
+	vertical-align:middle;
+	white-space:normal;}
+.xl137
+	{mso-style-parent:style0;
+	color:white;
+	font-size:16.0pt;
+	font-weight:700;
+	font-style:italic;
+	mso-number-format:"\#\,\#\#0";
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:black;
+	mso-pattern:black none;}
+.xl138
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	font-style:italic;
+	mso-number-format:"\#\,\#\#0";
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:#D9D9D9;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl139
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:#D9D9D9;
+	mso-pattern:black none;}
+.xl140
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	font-style:italic;
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:#C5D9F1;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl141
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:#C5D9F1;
+	mso-pattern:black none;}
+.xl142
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	font-style:italic;
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:#D8E4BC;
+	mso-pattern:black none;
+	white-space:normal;}
+.xl143
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:#D8E4BC;
+	mso-pattern:black none;}
+.xl144
+	{mso-style-parent:style0;
+	color:black;
+	font-weight:700;
+	font-style:italic;
+	text-align:center;
+	vertical-align:middle;
+	border:none;
+	background:#CCC0DA;
+	mso-pattern:black none;
+	white-space:normal;}

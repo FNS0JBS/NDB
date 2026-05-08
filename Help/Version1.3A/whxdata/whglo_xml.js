@@ -1,0 +1,1 @@
+gXMLBuffer ="<?xml version='1.0' encoding='utf-8' ?>  <glossary>  <chunkinfo url=\"whgdata0.xml\" first=\"ABAWD\" last=\"FPRS\" num=\"103\" />  <chunkinfo url=\"whgdata1.xml\" first=\"FSA\" last=\"SPO\" num=\"83\" />  <chunkinfo url=\"whgdata2.xml\" first=\"SQL Server\" last=\"Year-End\" num=\"23\" />    </glossary>";

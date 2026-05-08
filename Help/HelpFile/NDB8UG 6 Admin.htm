@@ -1,0 +1,2665 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 10">
+<meta name=Originator content="Microsoft Word 10">
+<link rel=File-List href="NDB8UG%206%20Admin_files/filelist.xml">
+<link rel=Edit-Time-Data href="NDB8UG%206%20Admin_files/editdata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>NDB 8.0 User Guide</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Mike Mendley</o:Author>
+  <o:LastAuthor>Mike Mendley</o:LastAuthor>
+  <o:Revision>3</o:Revision>
+  <o:TotalTime>2984</o:TotalTime>
+  <o:Created>2004-01-14T21:52:00Z</o:Created>
+  <o:LastSaved>2004-01-14T21:57:00Z</o:LastSaved>
+  <o:Pages>24</o:Pages>
+  <o:Words>1992</o:Words>
+  <o:Characters>11357</o:Characters>
+  <o:Company>USDA/FNS</o:Company>
+  <o:Lines>94</o:Lines>
+  <o:Paragraphs>26</o:Paragraphs>
+  <o:CharactersWithSpaces>13323</o:CharactersWithSpaces>
+  <o:Version>10.4219</o:Version>
+ </o:DocumentProperties>
+ <o:OfficeDocumentSettings>
+  <o:RelyOnVML/>
+  <o:AllowPNG/>
+  <o:TargetScreenSize>1024x768</o:TargetScreenSize>
+ </o:OfficeDocumentSettings>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:ActiveWritingStyle Lang="EN-US" VendorID="64" DLLVersion="131078"
+   NLCheck="1">1</w:ActiveWritingStyle>
+  <w:SpellingState>Clean</w:SpellingState>
+  <w:GrammarState>Clean</w:GrammarState>
+  <w:Compatibility>
+   <w:BreakWrappedTables/>
+   <w:SnapToGridInCell/>
+   <w:WrapTextWithPunct/>
+   <w:UseAsianBreakRules/>
+  </w:Compatibility>
+  <w:BrowserLevel>MicrosoftInternetExplorer4</w:BrowserLevel>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:2;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:0 268435456 0 0 -2147483648 0;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+h1
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.3in;
+	text-indent:-.3in;
+	page-break-before:always;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	mso-list:l26 level1 lfo8;
+	tab-stops:list .3in;
+	font-size:16.0pt;
+	font-family:"Times New Roman";
+	mso-font-kerning:16.0pt;}
+h2
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.4in;
+	text-indent:-.4in;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:2;
+	mso-list:l26 level2 lfo8;
+	tab-stops:list .4in;
+	font-size:14.0pt;
+	font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+h3
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:.5in;
+	text-indent:-.5in;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:3;
+	mso-list:l26 level3 lfo8;
+	tab-stops:list .5in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-bidi-font-family:Arial;
+	mso-font-kerning:12.0pt;}
+h4
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.6in;
+	text-indent:-.6in;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-outline-level:4;
+	mso-list:l26 level4 lfo8;
+	tab-stops:list .6in;
+	font-size:14.0pt;
+	font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+h5
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.7in;
+	text-indent:-.7in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:5;
+	mso-list:l26 level5 lfo8;
+	tab-stops:list .7in;
+	font-size:13.0pt;
+	font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;
+	font-style:italic;}
+h6
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.8in;
+	text-indent:-.8in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:6;
+	mso-list:l26 level6 lfo8;
+	tab-stops:list .8in;
+	font-size:11.0pt;
+	font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoHeading7, li.MsoHeading7, div.MsoHeading7
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:7;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoHeading8, li.MsoHeading8, div.MsoHeading8
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:8;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;
+	font-style:italic;}
+p.MsoHeading9, li.MsoHeading9, div.MsoHeading9
+	{mso-style-next:Normal;
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	mso-outline-level:9;
+	font-size:11.0pt;
+	font-family:Arial;
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc1, li.MsoToc1, div.MsoToc1
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc2, li.MsoToc2, div.MsoToc2
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:48.25pt;
+	mso-add-space:auto;
+	text-indent:-.5in;
+	mso-pagination:widow-orphan;
+	tab-stops:48.0pt right 467.5pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc2CxSpFirst, li.MsoToc2CxSpFirst, div.MsoToc2CxSpFirst
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	mso-style-type:export-only;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:48.25pt;
+	margin-bottom:.0001pt;
+	mso-add-space:auto;
+	text-indent:-.5in;
+	mso-pagination:widow-orphan;
+	tab-stops:48.0pt right 467.5pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc2CxSpMiddle, li.MsoToc2CxSpMiddle, div.MsoToc2CxSpMiddle
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	mso-style-type:export-only;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:48.25pt;
+	margin-bottom:.0001pt;
+	mso-add-space:auto;
+	text-indent:-.5in;
+	mso-pagination:widow-orphan;
+	tab-stops:48.0pt right 467.5pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc2CxSpLast, li.MsoToc2CxSpLast, div.MsoToc2CxSpLast
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	mso-style-type:export-only;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:48.25pt;
+	mso-add-space:auto;
+	text-indent:-.5in;
+	mso-pagination:widow-orphan;
+	tab-stops:48.0pt right 467.5pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc3, li.MsoToc3, div.MsoToc3
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:23.75pt;
+	mso-add-space:auto;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc3CxSpFirst, li.MsoToc3CxSpFirst, div.MsoToc3CxSpFirst
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	mso-style-type:export-only;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:23.75pt;
+	margin-bottom:.0001pt;
+	mso-add-space:auto;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc3CxSpMiddle, li.MsoToc3CxSpMiddle, div.MsoToc3CxSpMiddle
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	mso-style-type:export-only;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:23.75pt;
+	margin-bottom:.0001pt;
+	mso-add-space:auto;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc3CxSpLast, li.MsoToc3CxSpLast, div.MsoToc3CxSpLast
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	mso-style-type:export-only;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:23.75pt;
+	mso-add-space:auto;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoToc4, li.MsoToc4, div.MsoToc4
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:.5in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc5, li.MsoToc5, div.MsoToc5
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:48.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc6, li.MsoToc6, div.MsoToc6
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:60.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc7, li.MsoToc7, div.MsoToc7
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:1.0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc8, li.MsoToc8, div.MsoToc8
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:84.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoToc9, li.MsoToc9, div.MsoToc9
+	{mso-style-update:auto;
+	mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:96.0pt;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.MsoHeader, li.MsoHeader, div.MsoHeader
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	tab-stops:center 3.25in right 6.5in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoFooter, li.MsoFooter, div.MsoFooter
+	{margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	tab-stops:center 3.0in right 6.0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoCaption, li.MsoCaption, div.MsoCaption
+	{mso-style-noshow:yes;
+	mso-style-link:"Caption Char";
+	mso-style-next:Normal;
+	margin-top:3.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;
+	mso-no-proof:yes;}
+p.MsoTof, li.MsoTof, div.MsoTof
+	{mso-style-noshow:yes;
+	mso-style-next:Normal;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:23.75pt;
+	margin-bottom:.0001pt;
+	text-indent:-23.75pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoListBullet, li.MsoListBullet, div.MsoListBullet
+	{mso-style-update:auto;
+	margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:.25in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	mso-pagination:widow-orphan;
+	mso-list:l9 level1 lfo5;
+	tab-stops:list .25in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoListBullet2, li.MsoListBullet2, div.MsoListBullet2
+	{mso-style-update:auto;
+	margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:.5in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	mso-pagination:widow-orphan lines-together;
+	mso-list:l27 level1 lfo25;
+	tab-stops:list .25in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+p.MsoListBullet5, li.MsoListBullet5, div.MsoListBullet5
+	{mso-style-update:auto;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:1.25in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	mso-pagination:widow-orphan lines-together;
+	mso-list:l20 level1 lfo22;
+	tab-stops:list 1.25in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+span.SystemName
+	{mso-style-name:"System Name";
+	mso-ansi-font-size:11.0pt;
+	mso-bidi-font-size:11.0pt;
+	font-family:Arial;
+	mso-ascii-font-family:Arial;
+	mso-hansi-font-family:Arial;
+	mso-bidi-font-family:Arial;
+	mso-no-proof:yes;}
+p.TableHead, li.TableHead, div.TableHead
+	{mso-style-name:"Table Head";
+	margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;
+	font-weight:bold;}
+span.CaptionChar
+	{mso-style-name:"Caption Char";
+	mso-style-link:Caption;
+	mso-ansi-font-size:12.0pt;
+	mso-bidi-font-size:12.0pt;
+	mso-font-kerning:12.0pt;
+	mso-ansi-language:EN-US;
+	mso-fareast-language:EN-US;
+	mso-bidi-language:AR-SA;
+	mso-no-proof:yes;}
+p.GlossaryDefinition, li.GlossaryDefinition, div.GlossaryDefinition
+	{mso-style-name:"Glossary Definition";
+	margin-top:3.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:1.5in;
+	text-indent:-1.5in;
+	mso-pagination:widow-orphan lines-together;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+p.GlossaryIndex, li.GlossaryIndex, div.GlossaryIndex
+	{mso-style-name:"Glossary Index";
+	mso-style-parent:"Glossary Definition";
+	mso-style-next:"Glossary Definition";
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	text-indent:0in;
+	mso-pagination:widow-orphan;
+	page-break-after:avoid;
+	mso-list:l10 level1 lfo24;
+	font-size:24.0pt;
+	mso-bidi-font-size:18.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	font-weight:bold;
+	mso-bidi-font-weight:normal;}
+p.ListBullet6, li.ListBullet6, div.ListBullet6
+	{mso-style-name:"List Bullet 6";
+	margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";
+	mso-font-kerning:12.0pt;}
+span.SpellE
+	{mso-style-name:"";
+	mso-spl-e:yes;}
+span.GramE
+	{mso-style-name:"";
+	mso-gram-e:yes;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-footer:url("NDB8UG%206%20Admin_files/header.htm") f1;
+	mso-first-footer:url("NDB8UG%206%20Admin_files/header.htm") ff1;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ @list l0
+	{mso-list-id:-132;
+	mso-list-type:simple;
+	mso-list-template-ids:2055753734;}
+@list l0:level1
+	{mso-level-tab-stop:1.25in;
+	mso-level-number-position:left;
+	margin-left:1.25in;
+	text-indent:-.25in;}
+@list l1
+	{mso-list-id:-131;
+	mso-list-type:simple;
+	mso-list-template-ids:2131521418;}
+@list l1:level1
+	{mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-.25in;}
+@list l2
+	{mso-list-id:-130;
+	mso-list-type:simple;
+	mso-list-template-ids:1081496466;}
+@list l2:level1
+	{mso-level-tab-stop:.75in;
+	mso-level-number-position:left;
+	margin-left:.75in;
+	text-indent:-.25in;}
+@list l3
+	{mso-list-id:-129;
+	mso-list-type:simple;
+	mso-list-template-ids:1192131548;}
+@list l3:level1
+	{mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l4
+	{mso-list-id:-128;
+	mso-list-type:simple;
+	mso-list-template-ids:1327646194;}
+@list l4:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:1.25in;
+	mso-level-number-position:left;
+	margin-left:1.25in;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l5
+	{mso-list-id:-127;
+	mso-list-type:simple;
+	mso-list-template-ids:-1634550532;}
+@list l5:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l6
+	{mso-list-id:-126;
+	mso-list-type:simple;
+	mso-list-template-ids:572799048;}
+@list l6:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.75in;
+	mso-level-number-position:left;
+	margin-left:.75in;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l7
+	{mso-list-id:-125;
+	mso-list-type:simple;
+	mso-list-template-ids:1370883230;}
+@list l7:level1
+	{mso-level-number-format:bullet;
+	mso-level-style-link:"List Bullet 2";
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:Symbol;}
+@list l8
+	{mso-list-id:-120;
+	mso-list-type:simple;
+	mso-list-template-ids:-914312818;}
+@list l8:level1
+	{mso-level-tab-stop:.25in;
+	mso-level-number-position:left;
+	margin-left:.25in;
+	text-indent:-.25in;}
+@list l9
+	{mso-list-id:-119;
+	mso-list-type:simple;
+	mso-list-template-ids:-953623054;}
+@list l9:level1
+	{mso-level-number-format:bullet;
+	mso-level-style-link:"List Bullet";
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.25in;
+	mso-level-number-position:left;
+	margin-left:.25in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:Symbol;}
+@list l10
+	{mso-list-id:174537463;
+	mso-list-template-ids:914530920;
+	mso-list-style-name:"Glossary Index List";}
+@list l10:level1
+	{mso-level-number-format:alpha-upper;
+	mso-level-style-link:"Glossary Index";
+	mso-level-suffix:none;
+	mso-level-text:%1;
+	mso-level-tab-stop:none;
+	mso-level-number-position:left;
+	margin-left:0in;
+	text-indent:0in;
+	text-decoration:none;
+	text-underline:none;}
+@list l10:level2
+	{mso-level-number-format:alpha-lower;
+	mso-level-text:"%2\)";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.25in;}
+@list l10:level3
+	{mso-level-number-format:roman-lower;
+	mso-level-text:"%3\)";
+	mso-level-tab-stop:.75in;
+	mso-level-number-position:left;
+	margin-left:.75in;
+	text-indent:-.25in;}
+@list l10:level4
+	{mso-level-text:"\(%4\)";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-.25in;}
+@list l10:level5
+	{mso-level-number-format:alpha-lower;
+	mso-level-text:"\(%5\)";
+	mso-level-tab-stop:1.25in;
+	mso-level-number-position:left;
+	margin-left:1.25in;
+	text-indent:-.25in;}
+@list l10:level6
+	{mso-level-number-format:roman-lower;
+	mso-level-text:"\(%6\)";
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	margin-left:1.5in;
+	text-indent:-.25in;}
+@list l10:level7
+	{mso-level-tab-stop:1.75in;
+	mso-level-number-position:left;
+	margin-left:1.75in;
+	text-indent:-.25in;}
+@list l10:level8
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	margin-left:2.0in;
+	text-indent:-.25in;}
+@list l10:level9
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:2.25in;
+	mso-level-number-position:left;
+	margin-left:2.25in;
+	text-indent:-.25in;}
+@list l11
+	{mso-list-id:176357585;
+	mso-list-template-ids:2068085470;}
+@list l11:level1
+	{mso-level-text:%1;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;}
+@list l11:level2
+	{mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l11:level3
+	{mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l11:level4
+	{mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l11:level5
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l11:level6
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l11:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l11:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l11:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l12
+	{mso-list-id:401100701;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-242462602 1854543126 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l12:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.25in;
+	mso-level-number-position:left;
+	margin-left:.25in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	color:windowtext;}
+@list l13
+	{mso-list-id:522131084;
+	mso-list-template-ids:-1296818628;
+	mso-list-style-name:"a \/ 1 \/ i";}
+@list l13:level1
+	{mso-level-number-format:alpha-lower;
+	mso-level-text:"\(%1\)";
+	mso-level-tab-stop:.25in;
+	mso-level-number-position:left;
+	margin-left:.25in;
+	text-indent:-.25in;}
+@list l13:level2
+	{mso-level-text:"\(%2\)";
+	mso-level-tab-stop:.75in;
+	mso-level-number-position:left;
+	margin-left:.75in;
+	text-indent:-.25in;}
+@list l13:level3
+	{mso-level-number-format:roman-lower;
+	mso-level-text:"\(%3\)";
+	mso-level-tab-stop:1.25in;
+	mso-level-number-position:left;
+	margin-left:1.25in;
+	text-indent:-.25in;}
+@list l13:level4
+	{mso-level-number-format:alpha-upper;
+	mso-level-text:"\(%4\)";
+	mso-level-tab-stop:1.75in;
+	mso-level-number-position:left;
+	margin-left:1.75in;
+	text-indent:-.25in;}
+@list l13:level5
+	{mso-level-number-format:alpha-lower;
+	mso-level-text:"\(%5\)";
+	mso-level-tab-stop:3.25in;
+	mso-level-number-position:left;
+	margin-left:3.25in;
+	text-indent:-.25in;}
+@list l13:level6
+	{mso-level-number-format:roman-lower;
+	mso-level-text:"\(%6\)";
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	margin-left:3.5in;
+	text-indent:-.25in;}
+@list l13:level7
+	{mso-level-tab-stop:3.75in;
+	mso-level-number-position:left;
+	margin-left:3.75in;
+	text-indent:-.25in;}
+@list l13:level8
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;}
+@list l13:level9
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:4.25in;
+	mso-level-number-position:left;
+	margin-left:4.25in;
+	text-indent:-.25in;}
+@list l14
+	{mso-list-id:534657657;
+	mso-list-type:hybrid;
+	mso-list-template-ids:1352542258 -1422628284 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l14:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	margin-left:1.5in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	color:windowtext;}
+@list l15
+	{mso-list-id:629748752;
+	mso-list-template-ids:-197905626;}
+@list l15:level1
+	{mso-level-text:%1;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;}
+@list l15:level2
+	{mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l15:level3
+	{mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l15:level4
+	{mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l15:level5
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l15:level6
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l15:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l15:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l15:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l16
+	{mso-list-id:644815185;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-806845732 67698689 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l16:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:Symbol;}
+@list l16:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l16:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:Wingdings;}
+@list l16:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:Symbol;}
+@list l16:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l16:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:Wingdings;}
+@list l16:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:Symbol;}
+@list l16:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l16:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:Wingdings;}
+@list l17
+	{mso-list-id:781807737;
+	mso-list-template-ids:1068397096;}
+@list l17:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:1.75in;
+	mso-level-number-position:left;
+	margin-left:1.75in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	color:windowtext;}
+@list l17:level2
+	{mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l17:level3
+	{mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l17:level4
+	{mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l17:level5
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l17:level6
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l17:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l17:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l17:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l18
+	{mso-list-id:791172743;
+	mso-list-template-ids:-333289892;}
+@list l18:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	margin-left:1.5in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	color:windowtext;}
+@list l18:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l18:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l18:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l18:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l18:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l18:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l18:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l18:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l19
+	{mso-list-id:1011831766;
+	mso-list-template-ids:1009570808;}
+@list l19:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:1.25in;
+	mso-level-number-position:left;
+	margin-left:1.25in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	color:windowtext;}
+@list l19:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l19:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l19:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l19:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l19:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l19:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l19:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l19:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l20
+	{mso-list-id:1092702053;
+	mso-list-type:hybrid;
+	mso-list-template-ids:1009570808;}
+@list l20:level1
+	{mso-level-number-format:bullet;
+	mso-level-style-link:"List Bullet 5";
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:1.25in;
+	mso-level-number-position:left;
+	margin-left:1.25in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	color:windowtext;}
+@list l21
+	{mso-list-id:1247957837;
+	mso-list-template-ids:-702240574;}
+@list l21:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.25in;
+	mso-level-number-position:left;
+	margin-left:.25in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:Symbol;}
+@list l21:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l21:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l21:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l21:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l21:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l21:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l21:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l21:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;}
+@list l22
+	{mso-list-id:1301114166;
+	mso-list-template-ids:1216780036;}
+@list l22:level1
+	{mso-level-start-at:3;
+	mso-level-text:%1;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;
+	color:windowtext;}
+@list l22:level2
+	{mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l22:level3
+	{mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l22:level4
+	{mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l22:level5
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l22:level6
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l22:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l22:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l22:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l23
+	{mso-list-id:1304194163;
+	mso-list-template-ids:2068085470;}
+@list l23:level1
+	{mso-level-text:%1;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;}
+@list l23:level2
+	{mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l23:level3
+	{mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l23:level4
+	{mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l23:level5
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l23:level6
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l23:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l23:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l23:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l24
+	{mso-list-id:1366565370;
+	mso-list-template-ids:2068085470;}
+@list l24:level1
+	{mso-level-text:%1;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;}
+@list l24:level2
+	{mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l24:level3
+	{mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l24:level4
+	{mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l24:level5
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l24:level6
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l24:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l24:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l24:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l25
+	{mso-list-id:1418939869;
+	mso-list-template-ids:67698725;}
+@list l25:level1
+	{mso-level-text:%1;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;
+	color:windowtext;}
+@list l25:level2
+	{mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l25:level3
+	{mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l25:level4
+	{mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l25:level5
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l25:level6
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l25:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l25:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l25:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l26
+	{mso-list-id:1475098113;
+	mso-list-template-ids:1737367830;}
+@list l26:level1
+	{mso-level-start-at:6;
+	mso-level-style-link:"Heading 1";
+	mso-level-text:%1;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;
+	font-family:"Times New Roman";
+	font-variant:normal !important;
+	color:windowtext;
+	mso-text-animation:none;
+	mso-hide:none;
+	text-transform:none;
+	position:relative;
+	top:0pt;
+	mso-text-raise:0pt;
+	letter-spacing:0pt;
+	text-effect:none;
+	text-shadow:none;
+	text-effect:none;
+	text-effect:none;
+	font-emphasize:none;
+	mso-ansi-font-style:normal;
+	mso-bidi-font-style:normal;
+	text-decoration:none;
+	text-underline:none;
+	text-decoration:none;
+	text-line-through:none;
+	vertical-align:baseline;}
+@list l26:level2
+	{mso-level-style-link:"Heading 2";
+	mso-level-text:"%1\.%2";
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l26:level3
+	{mso-level-style-link:"Heading 3";
+	mso-level-text:"%1\.%2\.%3";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l26:level4
+	{mso-level-style-link:"Heading 4";
+	mso-level-text:"%1\.%2\.%3\.%4";
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l26:level5
+	{mso-level-style-link:"Heading 5";
+	mso-level-text:"%1\.%2\.%3\.%4\.%5";
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l26:level6
+	{mso-level-style-link:"Heading 6";
+	mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6";
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l26:level7
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7";
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l26:level8
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l26:level9
+	{mso-level-text:"%1\.%2\.%3\.%4\.%5\.%6\.%7\.%8\.%9";
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+@list l27
+	{mso-list-id:1543514327;
+	mso-list-type:hybrid;
+	mso-list-template-ids:1375601676;}
+@list l27:level1
+	{mso-level-number-format:bullet;
+	mso-level-style-link:"List Bullet 2";
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.25in;
+	mso-level-number-position:left;
+	margin-left:.25in;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:Symbol;}
+@list l28
+	{mso-list-id:1564558176;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-307452612 -873141456 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l28:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;}
+@list l29
+	{mso-list-id:1921212913;
+	mso-list-template-ids:67698717;}
+@list l29:level1
+	{mso-level-text:"%1\)";
+	mso-level-tab-stop:.25in;
+	mso-level-number-position:left;
+	margin-left:.25in;
+	text-indent:-.25in;}
+@list l29:level2
+	{mso-level-number-format:alpha-lower;
+	mso-level-text:"%2\)";
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.25in;}
+@list l29:level3
+	{mso-level-number-format:roman-lower;
+	mso-level-text:"%3\)";
+	mso-level-tab-stop:.75in;
+	mso-level-number-position:left;
+	margin-left:.75in;
+	text-indent:-.25in;}
+@list l29:level4
+	{mso-level-text:"\(%4\)";
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-.25in;}
+@list l29:level5
+	{mso-level-number-format:alpha-lower;
+	mso-level-text:"\(%5\)";
+	mso-level-tab-stop:1.25in;
+	mso-level-number-position:left;
+	margin-left:1.25in;
+	text-indent:-.25in;}
+@list l29:level6
+	{mso-level-number-format:roman-lower;
+	mso-level-text:"\(%6\)";
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	margin-left:1.5in;
+	text-indent:-.25in;}
+@list l29:level7
+	{mso-level-tab-stop:1.75in;
+	mso-level-number-position:left;
+	margin-left:1.75in;
+	text-indent:-.25in;}
+@list l29:level8
+	{mso-level-number-format:alpha-lower;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	margin-left:2.0in;
+	text-indent:-.25in;}
+@list l29:level9
+	{mso-level-number-format:roman-lower;
+	mso-level-tab-stop:2.25in;
+	mso-level-number-position:left;
+	margin-left:2.25in;
+	text-indent:-.25in;}
+@list l24:level1 lfo4
+	{mso-level-numbering:continue;
+	mso-level-tab-stop:.3in;
+	mso-level-number-position:left;
+	margin-left:.3in;
+	text-indent:-.3in;}
+@list l24:level2 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:.4in;
+	mso-level-number-position:left;
+	margin-left:.4in;
+	text-indent:-.4in;}
+@list l24:level3 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	margin-left:.5in;
+	text-indent:-.5in;}
+@list l24:level4 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:.6in;
+	mso-level-number-position:left;
+	margin-left:.6in;
+	text-indent:-.6in;}
+@list l24:level5 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:.7in;
+	mso-level-number-position:left;
+	margin-left:.7in;
+	text-indent:-.7in;}
+@list l24:level6 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:.8in;
+	mso-level-number-position:left;
+	margin-left:.8in;
+	text-indent:-.8in;}
+@list l24:level7 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:.9in;
+	mso-level-number-position:left;
+	margin-left:.9in;
+	text-indent:-.9in;}
+@list l24:level8 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	margin-left:1.0in;
+	text-indent:-1.0in;}
+@list l24:level9 lfo4
+	{mso-level-reset-level:level1;
+	mso-level-numbering:continue;
+	mso-level-tab-stop:1.1in;
+	mso-level-number-position:left;
+	margin-left:1.1in;
+	text-indent:-1.1in;}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+<!--[if gte mso 10]>
+<style>
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Table Normal";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0in 5.4pt 0in 5.4pt;
+	mso-para-margin:0in;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+</style>
+<![endif]--><!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="3074" style='mso-position-horizontal:center'
+  o:allowoverlap="f" fill="f" fillcolor="white" stroke="f">
+  <v:fill color="white" on="f"/>
+  <v:stroke on="f"/>
+ </o:shapedefaults></xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="2"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=EN-US link=blue vlink=purple style='tab-interval:.5in'>
+
+<div class=Section1>
+
+<h1><a name="_Toc61862132"></a><a name="_Toc57458916"><span style='mso-bookmark:
+_Toc61862132'><![if !supportLists]><span style='mso-list:Ignore'>6<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><![endif]>Administration</span></a></h1>
+
+<p class=MsoNormal><o:wrapblock><v:shapetype id="_x0000_t75" coordsize="21600,21600"
+  o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe" filled="f"
+  stroked="f">
+  <v:stroke joinstyle="miter"/>
+  <v:formulas>
+   <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+   <v:f eqn="sum @0 1 0"/>
+   <v:f eqn="sum 0 0 @1"/>
+   <v:f eqn="prod @2 1 2"/>
+   <v:f eqn="prod @3 21600 pixelWidth"/>
+   <v:f eqn="prod @3 21600 pixelHeight"/>
+   <v:f eqn="sum @0 0 1"/>
+   <v:f eqn="prod @6 1 2"/>
+   <v:f eqn="prod @7 21600 pixelWidth"/>
+   <v:f eqn="sum @8 21600 0"/>
+   <v:f eqn="prod @7 21600 pixelHeight"/>
+   <v:f eqn="sum @10 21600 0"/>
+  </v:formulas>
+  <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+  <o:lock v:ext="edit" aspectratio="t"/>
+ </v:shapetype><v:shape id="_x0000_s2122" type="#_x0000_t75" style='position:absolute;
+  margin-left:99pt;margin-top:0;width:482.4pt;height:129.6pt;z-index:16;
+  mso-wrap-distance-top:4.3pt;mso-wrap-distance-bottom:4.3pt;
+  mso-position-horizontal:absolute;mso-position-vertical:top' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image040.wmz" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<o:p></o:p></p>
+
+<p class=MsoNormal><v:shape id="_x0000_s2148" type="#_x0000_t75" style='position:absolute;
+ margin-left:0;margin-top:-44.05pt;width:210.35pt;height:80.9pt;z-index:18;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:left' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image041.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape><a name="_Toc57458917"></a><a name="_Toc57458939"><span
+style='mso-bookmark:_Toc57458917'>Before granting access to any administrative
+functions, the NDB system requires the user to re-enter their password.<br
+clear=all style='mso-special-character:line-break'>
+</span></a></p>
+
+<h2><span style='mso-bookmark:_Toc57458939'><span style='mso-bookmark:_Toc57458917'><a
+name="_Toc61862133"><![if !supportLists]><span style='mso-list:Ignore'>6.1<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]>Database
+Update</a></span></span><span style='mso-bookmark:_Toc57458917'></span></h2>
+
+<h3><span style='mso-bookmark:_Toc57458917'><a name="_Toc61862134"><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.1.1<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Data Update Functions</a></span></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2149" type="#_x0000_t75" style='position:absolute;
+ margin-left:416.8pt;margin-top:4.2pt;width:251.3pt;height:144.45pt;z-index:19;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image042.wmz" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape><!--[if gte mso 9]><xml>
+ <o:OLEObject Type="Link" ProgID="Visio.Drawing.6" ShapeID="_x0000_s2149"
+  DrawAspect="Content"
+  Moniker="\\Hqserver05\ACUSYS\NDB 8.0\Documentation\Web\NDB8 Architecture.vsd\Drawing\~Updates"
+  UpdateMode="OnCall">
+  <o:LinkType>Picture</o:LinkType>
+  <o:LockedField>false</o:LockedField>
+ </o:OLEObject>
+</xml><![endif]--><span style='mso-bookmark:_Toc57458917'>A system
+administrator uses the Database Update function to control the movement of data
+among NDB subsystems. Forms-related data migrates from the <b style='mso-bidi-font-weight:
+normal'>Internal</b> Subsystem to <b style='mso-bidi-font-weight:normal'>Preload</b>;
+this is selectable by form, using Gate Control.</span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'>The other functions
+are requested individually: updates to the <b style='mso-bidi-font-weight:normal'>Public</b>
+and <b style='mso-bidi-font-weight:normal'>Greensheets</b> Subsystems,
+committing the Lowest-Level elements to <b style='mso-bidi-font-weight:normal'>Preload</b>,
+and preparing PCIMS data for processing.</span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'>Each function prompts
+the administrator for confirmation, to avoid an accidental update. Once
+performed, these updates cannot be reversed, short of recovery of the database.</span></p>
+
+<h3><span style='mso-bookmark:_Toc57458917'><a name="_Toc61862135"><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.1.2<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Gate Control</a></span></h3>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'>The Gate Control
+function enables the system administrator to select individual forms for updates
+to the <b style='mso-bidi-font-weight:normal'>Preload</b> Subsystem from <b
+style='mso-bidi-font-weight:normal'>Internal</b>. This process is normally run
+overnight, and can be run immediately as well. The checkboxes open or close “gates”
+that control updates by program and form number.</span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'>The left columns of
+checkboxes control the overnight update: Checking these boxes prevents the
+corresponding forms from loading. To prevent any forms from updating <b
+style='mso-bidi-font-weight:normal'>Preload</b> overnight, click the checkbox
+below “Nightly Load,” which checks all boxes.<o:p></o:p></span></p>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2150" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:474.9pt;height:355.15pt;
+  z-index:20;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left;mso-position-vertical:top' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image043.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<span style='mso-bookmark:_Toc57458917'>The right columns of checkboxes control
+the immediate <b style='mso-bidi-font-weight:normal'>Internal</b>-to-<b
+style='mso-bidi-font-weight:normal'>Preload</b> update, but here, the
+selections have the opposite meaning: Only the checked forms are loaded
+immediately. To prevent any forms from updating <b style='mso-bidi-font-weight:
+normal'>Preload</b>, simply leave the checkboxes unchecked. Click the checkbox
+below “Immediate Load,” to check all boxes and select all forms.</span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'>After submission,
+the overnight settings are saved to the database, and </span><v:shape id="_x0000_s2152"
+ type="#_x0000_t75" style='position:absolute;margin-left:411.85pt;margin-top:392.05pt;
+ width:220.05pt;height:55pt;z-index:21;mso-wrap-distance-top:5.75pt;
+ mso-wrap-distance-bottom:5.75pt;mso-position-horizontal:right;
+ mso-position-horizontal-relative:text;mso-position-vertical-relative:text'
+ o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image044.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape><span style='mso-bookmark:_Toc57458917'>confirmation is requested for
+immediate updates. An immediate-update job is started or queued, and its status
+is available with the <b style='mso-bidi-font-weight:normal'>Job Status</b>
+function.</span></p>
+
+<h3><span style='mso-bookmark:_Toc57458917'><a name="_Toc57458941"></a><a
+name="_Toc61862136"><span style='mso-bookmark:_Toc57458941'><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.1.3<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Load Lowest-Level Data</span></a><span
+style='mso-bookmark:_Toc57458941'></span></span></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2153" type="#_x0000_t75" style='position:absolute;
+ margin-left:0;margin-top:-13.55pt;width:234.6pt;height:92.2pt;z-index:22;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:left' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image045.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape><span style='mso-bookmark:_Toc57458917'><span style='mso-bookmark:
+_Toc57458941'>After user estimates are entered, using the Budget Interface, the
+Load Lowest-Level Data function commits the estimated data elements to the <b
+style='mso-bidi-font-weight:normal'>Preload</b> Subsystem. A confirmation
+message lists all of the elements to be updated.<o:p></o:p></span></span></p>
+
+<h3><span style='mso-bookmark:_Toc57458917'><span style='mso-bookmark:_Toc57458941'><a
+name="_Toc61862137"><![if !supportLists]><span style='mso-bidi-font-family:
+"Times New Roman"'><span style='mso-list:Ignore'>6.1.4<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Prepare PCIMS</a></span></span></h3>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'><span
+style='mso-bookmark:_Toc57458941'>The overnight update processes input files
+from the Processed Commodities Inventory Management System (PCIMS). This
+function prepares them for processing. The system prompts for confirmation
+before continuing.<o:p></o:p></span></span></p>
+
+<h3><span style='mso-bookmark:_Toc57458917'><span style='mso-bookmark:_Toc57458941'><a
+name="_Toc61862138"><![if !supportLists]><span style='mso-bidi-font-family:
+"Times New Roman"'><span style='mso-list:Ignore'>6.1.5<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Update Public</a></span></span></h3>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'><span
+style='mso-bookmark:_Toc57458941'>This function copies verified data element
+values from <b style='mso-bidi-font-weight:normal'>Preload</b> to the <b
+style='mso-bidi-font-weight:normal'>Public</b> Subsystem. This normally is
+performed once a month. The system prompts for confirmation before continuing.<o:p></o:p></span></span></p>
+
+<h3><span style='mso-bookmark:_Toc57458917'><span style='mso-bookmark:_Toc57458941'><a
+name="_Toc61862139"><![if !supportLists]><span style='mso-bidi-font-family:
+"Times New Roman"'><span style='mso-list:Ignore'>6.1.6<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Update Greensheets</a></span></span></h3>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'><span
+style='mso-bookmark:_Toc57458941'>This function copies verified data element
+values from <b style='mso-bidi-font-weight:normal'>Preload</b> to the <b
+style='mso-bidi-font-weight:normal'>Greensheets</b> Subsystem. This normally is
+performed once at the end of each program year. The system prompts for
+confirmation before continuing.<o:p></o:p></span></span></p>
+
+<h3><span style='mso-bookmark:_Toc57458917'><span style='mso-bookmark:_Toc57458941'><a
+name="_Toc61862140"><![if !supportLists]><span style='mso-bidi-font-family:
+"Times New Roman"'><span style='mso-list:Ignore'>6.1.7<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Job Status</a></span></span></h3>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2120" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:468pt;height:240.2pt;
+  z-index:14;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image046.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<span style='mso-bookmark:_Toc57458917'>The Job Status function displays the
+status of the database updates submitted from the System Administrator Control
+Panel. While the Job Id is unique to a specific batch job, the Reference Id
+refers to the request, since up to five jobs may be submitted at one time from
+the Control Panel. In the example below, a Lowest Level Update and an </span><span
+style='mso-bookmark:_Toc57458917'><span class=SystemName><span
+style='font-size:11.0pt'>S1</span></span>-to-</span><span style='mso-bookmark:
+_Toc57458917'><span class=SystemName><span style='font-size:11.0pt'>S2</span></span>
+Update were requested together, with Reference Id 26, but submitted as Job Ids
+27 and 28. </span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'>The link at the
+right side of each line displays logged information about the job. The
+information logged, shown below, depends on the particular job.</span></p>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2119" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:468pt;height:238.65pt;
+  z-index:13;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left;mso-position-vertical:top;
+  mso-position-vertical-relative:line' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image047.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<span style='mso-bookmark:_Toc57458917'>In this example, an immediate update of
+lowest-level elements is begun, logs each step, and terminates.</span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458917'><o:p>&nbsp;</o:p></span></p>
+
+<span style='mso-bookmark:_Toc57458917'></span>
+
+<h2 style='page-break-before:always'><a name="_Toc61862141"></a><a
+name="_Toc57458921"><span style='mso-bookmark:_Toc61862141'><![if !supportLists]><span
+style='mso-list:Ignore'>6.2<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><![endif]>Budget Interface</span></a></h2>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2121" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:482.4pt;height:224.65pt;
+  z-index:15;mso-wrap-distance-top:4.3pt;mso-wrap-distance-bottom:4.3pt;
+  mso-position-horizontal:left;mso-position-vertical:top' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image048.wmz" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<o:p></o:p></p>
+
+<p class=MsoNormal>The Budget Interface enables FNS budget analysts to enter
+estimated or corrected values, or to add information not provided by grantees.
+The interface is similar to that for on-demand reporting: All functions require
+the selection of a <b>Location</b>, one or two <b>Times</b>, or one or more <b>Elements</b>;
+at least two out of three are usually available to select.</p>
+
+<p class=MsoNormal>After selections are made, the current values are displayed,
+with an indication of the source(s) of the values: <b>pending data process</b>
+(user estimate not yet posted), <b>system estimate</b>, <b>user estimate</b>,
+or a combination of <b>system and user estimates</b>. Values without indicators
+are from <b>regular submissions</b>. Any changes made here are not reflected in
+reports until the NDB system administrator updates the database.</p>
+
+<h3><a name="_Toc61862142"></a><a name="_Toc57458922"><span style='mso-bookmark:
+_Toc61862142'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.1<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Update Lowest-Level Data</span></a></h3>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2155" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:475.05pt;height:113.55pt;
+  z-index:23;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image049.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+The Lowest-Level Data Update provides direct access to the primary data
+elements of the NDB data warehouse. For a single location, and any six months (consecutive
+or not), up to 10 elements may be inspected and changed together.</p>
+
+<p class=MsoNormal>To update data elements, select a location, one or two
+months (first and last), and elements. Element selection is by program. Click
+the “Get Data” button to retrieve the selected elements.</p>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2156" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:474.9pt;height:131.55pt;
+  z-index:24;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left;mso-position-vertical:top' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image050.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+To update an element, click the “Edit” link. The element’s values become
+available to change. After making a change, click “Update” to make it
+permanent, “Cancel” to return to the element display, or “Edit” to move
+directly to another element without making any changes.</p>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2157" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:474.9pt;height:95.55pt;
+  z-index:25;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left;mso-position-vertical:top' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image051.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+</p>
+
+<h3><a name="_Toc61862143"></a><a name="_Toc57458923"><span style='mso-bookmark:
+_Toc61862143'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.2<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]></span></a><span class=SpellE><span
+style='mso-bookmark:_Toc57458923'><span style='mso-bookmark:_Toc61862143'>BLS</span></span></span><span
+style='mso-bookmark:_Toc57458923'><span style='mso-bookmark:_Toc61862143'> Data
+Monthly US</span></span></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2158" type="#_x0000_t75" style='position:absolute;
+ margin-left:0;margin-top:-31.75pt;width:149.55pt;height:274.15pt;z-index:26;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:left' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image052.png" o:title=""/>
+ <w:wrap type="square" side="right"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one month and one element, for data provided by
+the Bureau of Labor Statistics. The location is, of course, the entire U.S. Up
+to 12 consecutive months may be updated together, using the “Change <span
+class=GramE>From</span> Time.” Click “Get Data” to continue.</p>
+
+<p class=MsoNormal style='margin-top:0in'><v:shape id="_x0000_s2159" type="#_x0000_t75"
+ style='position:absolute;margin-left:434.8pt;margin-top:-37.75pt;width:168.9pt;
+ height:139.85pt;z-index:27;mso-wrap-distance-top:18pt;
+ mso-wrap-distance-bottom:18pt;mso-position-horizontal:right;
+ mso-position-horizontal-relative:margin' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image053.png" o:title=""/>
+ <w:wrap type="square" side="left" anchorx="margin"/>
+ <w:anchorlock/>
+</v:shape>Current values for the element are displayed, indicating the source
+of the value. After making any changes, click “Update” to store them.<br
+clear=all style='mso-special-character:line-break'>
+</p>
+
+<h3><a name="_Toc61862144"></a><a name="_Toc57458924"><span style='mso-bookmark:
+_Toc61862144'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.3<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Census Data - Annual State</span></a></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2160" type="#_x0000_t75" style='position:absolute;
+ margin-left:425.8pt;margin-top:-48.35pt;width:191.75pt;height:90.7pt;
+ z-index:28;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image054.png" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape>This function accepts up to 10 states, one year, and up to 10
+elements, for state data provided by the U.S. Census. Between 1 and 12
+consecutive years may be updated together, using the “Change <span class=GramE>From</span>
+Time:” The selected year is the <u>latest one</u> in the range. Click “Get
+Data” to continue.</p>
+
+<p class=MsoNormal style='margin-top:0in'><v:shape id="_x0000_s2161" type="#_x0000_t75"
+ style='position:absolute;margin-left:0;margin-top:8.65pt;width:191.75pt;
+ height:126pt;z-index:29;mso-position-horizontal:left' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image055.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape>Any current values for the element are displayed, with indication of
+the source of the value. After making any changes, click “Update” to store
+them.<br clear=all style='mso-special-character:line-break'>
+</p>
+
+<h3><a name="_Toc61862145"></a><a name="_Toc57458925"><span style='mso-bookmark:
+_Toc61862145'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.4<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Census Data - Annual US</span></a></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2162" type="#_x0000_t75" style='position:absolute;
+ margin-left:416.8pt;margin-top:-4.8pt;width:133.6pt;height:116.3pt;z-index:30;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image056.png" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one year and up to 10 elements, for data
+provided by the U.S. Census. The location is the entire U.S. Up to 12
+consecutive months may be updated together, using the “Change <span
+class=GramE>From</span> Time.” The selected year is the <u>latest one</u> in
+the range. Click “Get Data” to continue.</p>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2163" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:475.6pt;height:133.6pt;
+  z-index:31;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image057.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+Any current values for the element are displayed, with indication of the source
+of the value. After making any changes, click “Update” to store them.</p>
+
+<h3 style='page-break-before:always'><a name="_Toc61862146"></a><a
+name="_Toc57458926"><span style='mso-bookmark:_Toc61862146'><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.2.5<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Census Data - Quarterly US</span></a></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2164" type="#_x0000_t75" style='position:absolute;
+ margin-left:416.8pt;margin-top:-28.3pt;width:192pt;height:110.75pt;z-index:32;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image058.png" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one quarter and up to 10 elements, for data
+provided by the U.S. Census. The location is the entire U.S. Up to 12
+consecutive quarters may be updated together, using the “Change <span
+class=GramE>From</span> Time.” The selected quarter is the <u>latest one</u> in
+the range. Click “Get Data” to continue.<br clear=all style='mso-special-character:
+line-break'>
+</p>
+
+<p class=MsoNormal><v:shape id="_x0000_s2099" type="#_x0000_t75" style='position:absolute;
+ margin-left:0;margin-top:.85pt;width:189.35pt;height:125.05pt;z-index:9;
+ mso-position-horizontal:left' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image059.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape>Any current values for the element are displayed, with indication of
+the source of the value. After making any changes, click “Update” to store
+them.<br clear=all style='mso-special-character:line-break'>
+</p>
+
+<h3><a name="_Toc61862147"></a><a name="_Toc57458927"><span style='mso-bookmark:
+_Toc61862147'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.6<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Child Nutrition Other Costs</span></a></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2091" type="#_x0000_t75" style='position:absolute;
+ margin-left:416.8pt;margin-top:.3pt;width:122.4pt;height:43.75pt;z-index:6;
+ mso-position-horizontal:right;mso-position-vertical-relative:line'
+ o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image060.png" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one year and one element, for data provided by
+the FNS Child Nutrition Program. The location is the entire program. Click “Get
+Data” to continue.</p>
+
+<p class=MsoNormal><v:shape id="_x0000_s2098" type="#_x0000_t75" style='position:absolute;
+ margin-left:0;margin-top:9.05pt;width:279.35pt;height:237.85pt;z-index:8;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:left;mso-position-vertical-relative:line'
+ o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image061.png" o:title=""/>
+ <w:wrap type="square" side="right"/>
+ <w:anchorlock/>
+</v:shape>Any current values for the element are displayed, with indication of
+the source of the value. Each month of the selected fiscal year is shown, and
+may be updated. After making any changes, click “Update” to store them. A
+picture of this output is shown here.<br clear=all style='mso-special-character:
+line-break'>
+</p>
+
+<h3 style='page-break-after:auto'><a name="_Toc61862148"></a><a
+name="_Toc57458928"><span style='mso-bookmark:_Toc61862148'><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.2.7<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Food Distribution Other Costs</span></a></h3>
+
+<p class=MsoNormal style='page-break-after:avoid'><v:shape id="_x0000_s2090"
+ type="#_x0000_t75" style='position:absolute;margin-left:428.7pt;margin-top:-14.4pt;
+ width:128.9pt;height:45.9pt;z-index:5;mso-wrap-distance-top:4.3pt;
+ mso-wrap-distance-bottom:4.3pt;mso-position-horizontal:right;
+ mso-position-horizontal-relative:margin' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image062.png" o:title=""/>
+ <w:wrap type="square" side="left" anchorx="margin"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one year and one element, for data provided by
+the FNS Food Distribution Program. The location is the entire program. Click
+“Get Data” to continue.</p>
+
+<p class=MsoNormal>Any current values for the element are displayed, with
+indication of the source of the value. This display is in the same format as
+that for Child Nutrition Other Costs: Each month of the selected fiscal year is
+shown, and may be updated. After making any changes, click “Update” to store
+them.</p>
+
+<h3><a name="_Toc61862149"></a><a name="_Toc57458929"><span style='mso-bookmark:
+_Toc61862149'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.8<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Food Program Administration Costs</span></a></h3>
+
+<p class=MsoNormal>This function accepts one year and one element, for updating
+FT FNS Food Program Administrative Costs. The location is the entire agency.
+Click “Get Data” to continue.<v:shape id="_x0000_s2102" type="#_x0000_t75"
+ style='position:absolute;margin-left:0;margin-top:-17.05pt;width:179.3pt;
+ height:65.05pt;z-index:10;mso-wrap-distance-top:4.3pt;
+ mso-wrap-distance-bottom:4.3pt;mso-position-horizontal:left;
+ mso-position-horizontal-relative:text;mso-position-vertical-relative:text'
+ o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image063.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape></p>
+
+<p class=MsoNormal>Any current values for the element are displayed, with
+indication of the source of the value. This display is in the same format as
+that for Child Nutrition Other Costs: Each month of the selected fiscal year is
+shown, and may be updated. After making any changes, click “Update” to store
+them.</p>
+
+<h3><a name="_Toc61862150"></a><a name="_Toc57458930"><span style='mso-bookmark:
+_Toc61862150'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.9<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Food Stamp Program Block Grant Data</span></a></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2093" type="#_x0000_t75" style='position:absolute;
+ margin-left:425.8pt;margin-top:-2.5pt;width:177.1pt;height:62.85pt;z-index:7;
+ mso-wrap-distance-top:4.3pt;mso-wrap-distance-bottom:4.3pt;
+ mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image064.png" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one year and one element, for Food Stamp
+Program Block Grant Data. The location is the entire program. Up to 12
+consecutive months may be updated together, using the “Change <span
+class=GramE>From</span> Time.” Click “Get Data” to continue.</p>
+
+<p class=MsoNormal>Any current values for the element are displayed, with
+indication of the source of the value. After making any changes, click “Update”
+to store them.</p>
+
+<h3><a name="_Toc61862151"></a><a name="_Toc57458931"><span style='mso-bookmark:
+_Toc61862151'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.10<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Food Stamp Program Other Costs</span></a></h3>
+
+<p class=MsoNormal>This function accepts one year and one element, for data
+provided by the FNS Food Stamp Program. The location is the entire program.
+Click “Get Data” to continue.<v:shape id="_x0000_s2086" type="#_x0000_t75"
+ style='position:absolute;margin-left:0;margin-top:-9.35pt;width:97.2pt;
+ height:45.4pt;z-index:1;mso-wrap-distance-top:4.3pt;
+ mso-wrap-distance-bottom:4.3pt;mso-position-horizontal:left;
+ mso-position-horizontal-relative:text;mso-position-vertical-relative:text'
+ o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image065.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape></p>
+
+<p class=MsoNormal>Any current values for the element are displayed, with
+indication of the source of the value. This display is in the same format as
+that for Child Nutrition Other Costs: Each month of the selected fiscal year is
+shown, and may be updated. After making any changes, click “Update” to store
+them.</p>
+
+<h3><a name="_Toc61862152"></a><a name="_Toc57458932"><span style='mso-bookmark:
+_Toc61862152'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.11<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>WIC Other Costs</span></a></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2103" type="#_x0000_t75" style='position:absolute;
+ margin-left:425.8pt;margin-top:-2.1pt;width:120.95pt;height:51.25pt;z-index:11;
+ mso-wrap-distance-top:4.3pt;mso-wrap-distance-bottom:4.3pt;
+ mso-position-horizontal:right;mso-position-horizontal-relative:margin'
+ o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image066.png" o:title=""/>
+ <w:wrap type="square" side="left" anchorx="margin"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one month and one element, for data provided by
+the FNS Women, Infants, and Children Program. The location is the entire
+program. Up to 12 consecutive months may be updated together, using the “Change
+<span class=GramE>From</span> Time.” Click “Get Data” to continue.</p>
+
+<p class=MsoNormal><v:shape id="_x0000_s2087" type="#_x0000_t75" style='position:absolute;
+ margin-left:425.8pt;margin-top:0;width:146.15pt;height:127.4pt;z-index:2;
+ mso-wrap-distance-top:4.3pt;mso-wrap-distance-bottom:4.3pt;
+ mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image067.png" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape>Any current values for the element are displayed, with indication of
+the source of the value. After making any changes, click “Update” to store
+them.</p>
+
+<h3><a name="_Toc61862153"></a><a name="_Toc57458933"><span style='mso-bookmark:
+_Toc61862153'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.12<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]></span></a><span class=SpellE><span
+style='mso-bookmark:_Toc57458933'><span style='mso-bookmark:_Toc61862153'>FDPIR</span></span></span><span
+style='mso-bookmark:_Toc57458933'><span style='mso-bookmark:_Toc61862153'>
+Other Costs</span></span></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2088" type="#_x0000_t75" style='position:absolute;
+ margin-left:0;margin-top:16.85pt;width:131.05pt;height:49.15pt;z-index:3;
+ mso-wrap-distance-top:4.3pt;mso-wrap-distance-bottom:4.3pt;
+ mso-position-horizontal:left' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image068.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape>This function accepts one month and one element, for data provided by
+the FNS Food Distribution Program on Indian Reservations. The location is the
+entire program. Click “Get Data” to continue.</p>
+
+<p class=MsoNormal>Any current values for the element are displayed, with
+indication of the source of the value. This display is in the same format as
+that for Child Nutrition Other Costs: Each month of the selected fiscal year is
+shown, and may be updated. After making any changes, click “Update” to store
+them.</p>
+
+<h3><a name="_Toc61862154"></a><a name="_Toc57458934"><span style='mso-bookmark:
+_Toc61862154'><![if !supportLists]><span style='mso-bidi-font-family:"Times New Roman"'><span
+style='mso-list:Ignore'>6.2.13<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]></span></a><span class=SpellE><span
+style='mso-bookmark:_Toc57458934'><span style='mso-bookmark:_Toc61862154'>CSFP</span></span></span><span
+style='mso-bookmark:_Toc57458934'><span style='mso-bookmark:_Toc61862154'>
+Other Costs</span></span></h3>
+
+<p class=MsoNormal>This function accepts one month and one element, for data
+provided by the FNS Commodity Supplemental Food Program. The location is the
+entire program. Click “Get Data” to continue.<v:shape id="_x0000_s2089" type="#_x0000_t75"
+ style='position:absolute;margin-left:0;margin-top:12.6pt;width:124.55pt;
+ height:43.8pt;z-index:4;mso-wrap-distance-top:4.3pt;
+ mso-wrap-distance-bottom:4.3pt;mso-position-horizontal:left;
+ mso-position-horizontal-relative:text;mso-position-vertical-relative:text'
+ o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image069.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape></p>
+
+<p class=MsoNormal>Any current values for the element are displayed, with
+indication of the source of the value. This display is in the same format as
+that for Child Nutrition Other Costs: Each month of the selected fiscal year is
+shown, and may be updated. After making any changes, click “Update” to store
+them.</p>
+
+<h2 style='page-break-before:always'><a name="_Toc61862155"><![if !supportLists]><span
+style='mso-list:Ignore'>6.3<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><![endif]>Element Management</a></h2>
+
+<h3><a name="_Toc61862156"><![if !supportLists]><span style='mso-bidi-font-family:
+"Times New Roman"'><span style='mso-list:Ignore'>6.3.1<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Update Data Definition</a></h3>
+
+<p class=MsoNormal>The Update Data Definition function enables the maintenance
+of detailed definitions for each of the data elements available in NDB Version
+8.0. Each definition can be in one of three states, as indicated on the
+selection tree: <span class=GramE>blank&nbsp;</span><sub><v:shape id="_x0000_i1291"
+ type="#_x0000_t75" style='width:12.75pt;height:10.5pt'>
+ <v:imagedata src="NDB8UG%206%20Admin_files/image070.png" o:title="buttonDelete"/>
+</v:shape></sub>, updated and awaiting confirmation&nbsp;<sub><v:shape id="_x0000_i1292"
+ type="#_x0000_t75" style='width:9.75pt;height:11.25pt'>
+ <v:imagedata src="NDB8UG%206%20Admin_files/image071.png" o:title="buttonQuestion"/>
+</v:shape></sub>, and confirmed&nbsp;<sub><v:shape id="_x0000_i1293" type="#_x0000_t75"
+ style='width:15.75pt;height:10.5pt'>
+ <v:imagedata src="NDB8UG%206%20Admin_files/image072.png" o:title="buttonCheck"/>
+</v:shape></sub>.</p>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2166" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:475.1pt;height:289.25pt;
+  z-index:33;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+  mso-position-horizontal:left' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image073.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+As soon as an element is selected, its definition appears in a box on the
+right, along with a Note field. After a change to either the Definition or the
+Note, clicking the “Update” button commits the change and produces a
+confirmation.</p>
+
+<p class=MsoNormal>The next time the element tree is expanded, the element is
+marked with <span class=GramE>a&nbsp;</span><sub><v:shape id="_x0000_i1294"
+ type="#_x0000_t75" style='width:12pt;height:11.25pt'>
+ <v:imagedata src="NDB8UG%206%20Admin_files/image071.png" o:title="buttonQuestion"/>
+</v:shape></sub>, indicating that its new definition needs to be confirmed.
+When that element is selected, it appears with a “Confirm” button. After
+clicking, the definition is now confirmed, and the element appears with <span
+class=GramE>a&nbsp;</span><sub><v:shape id="_x0000_i1295" type="#_x0000_t75"
+ style='width:15.75pt;height:10.5pt'>
+ <v:imagedata src="NDB8UG%206%20Admin_files/image072.png" o:title="buttonCheck"/>
+</v:shape></sub>.</p>
+
+<h3 style='page-break-before:always'><a name="_Toc61862157"></a><a
+name="_Toc57458938"><span style='mso-bookmark:_Toc61862157'><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.3.2<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]></span></a><o:wrapblock><v:shape id="_x0000_s2105"
+  type="#_x0000_t75" style='position:absolute;left:0;text-align:left;
+  margin-left:-3.6pt;margin-top:0;width:475.2pt;height:273.85pt;z-index:-27;
+  mso-wrap-distance-top:2.15pt;mso-wrap-distance-bottom:2.15pt' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image074.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<span style='mso-bookmark:_Toc57458938'><span style='mso-bookmark:_Toc61862157'>Data
+Element Definition Summary</span></span></h3>
+
+<p class=MsoNormal>The Data Element Definition Summary Displays the status of
+element definitions and of the changes made to them. When an element definition
+is updated, it must then also be reviewed, and then confirmed. This summary
+shows the number of elements in each state, for each program.</p>
+
+<p class=MsoNormal><o:p>&nbsp;</o:p></p>
+
+<h2 style='page-break-before:always'><a name="_Toc57458942"></a><a
+name="_Toc61862158"><span style='mso-bookmark:_Toc57458942'><![if !supportLists]><span
+style='mso-list:Ignore'>6.4<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span><![endif]></span></a><o:wrapblock><v:shape id="_x0000_s2123"
+  type="#_x0000_t75" style='position:absolute;left:0;text-align:left;
+  margin-left:0;margin-top:0;width:482.4pt;height:70.55pt;z-index:17;
+  mso-wrap-distance-top:4.3pt;mso-wrap-distance-bottom:4.3pt;
+  mso-position-horizontal:center' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image075.wmz" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<span style='mso-bookmark:_Toc61862158'><span style='mso-bookmark:_Toc57458942'>Manage
+User Accounts</span></span><span style='mso-bookmark:_Toc57458942'></span></h2>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458942'>System
+administrators in NDB manage user accounts with these functions. Although they
+may have the same user IDs, NDB user accounts are entirely unrelated to
+accounts on FSPIIS and SNPIIS. Each user is assigned to a specific FNS region,
+or to HQ. In addition, each user belongs to one or more user groups, which
+define the features and privileges available to the user.</span></p>
+
+<h3><span style='mso-bookmark:_Toc57458942'><a name="_Toc57458918"></a><a
+name="_Toc61862159"></a><a name="_Toc57458919"><span style='mso-bookmark:_Toc61862159'><span
+style='mso-bookmark:_Toc57458918'><![if !supportLists]><span style='mso-bidi-font-family:
+"Times New Roman"'><span style='mso-list:Ignore'>6.4.1<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>List Users</span></span></a><span
+style='mso-bookmark:_Toc57458918'></span></span></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2168" type="#_x0000_t75" style='position:absolute;
+ margin-left:184.5pt;margin-top:0;width:235.7pt;height:103.4pt;z-index:35;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image076.png" o:title=""/>
+ <w:wrap type="square" side="left"/>
+ <w:anchorlock/>
+</v:shape><span style='mso-bookmark:_Toc57458942'><span style='mso-bookmark:
+_Toc57458918'></span></span><o:wrapblock><v:shape id="_x0000_s2167" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:-7.75pt;width:475.1pt;
+  height:304pt;z-index:34;mso-wrap-distance-top:5.75pt;
+  mso-wrap-distance-bottom:5.75pt;mso-position-horizontal:left' o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image077.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<span style='mso-bookmark:_Toc57458942'><span style='mso-bookmark:_Toc57458918'>The
+List Users function provides the main interface for managing user accounts.
+Both the user group and the region may be selected as options. In addition,
+sophisticated searches are available by user ID and user name, including
+wildcard searches. An example is shown at right.</span></span></p>
+
+<h3><span style='mso-bookmark:_Toc57458942'><span style='mso-bookmark:_Toc57458918'><a
+name="_Toc61862160"><![if !supportLists]><span style='mso-bidi-font-family:
+"Times New Roman"'><span style='mso-list:Ignore'>6.4.2<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Add New User</a></span></span></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2169" type="#_x0000_t75" style='position:absolute;
+ margin-left:134.05pt;margin-top:-.7pt;width:185.25pt;height:238.75pt;
+ z-index:36;mso-position-horizontal:right' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image078.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape><span style='mso-bookmark:_Toc57458942'>The “Add New User” button
+links to this function. All fields are mandatory, except the email address. A
+region must be selected, and at least one user group.</span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458942'>After completing all
+fields, click the “Save &amp; New” button to create another user account, or
+the “Save” button to continue editing the new account.</span></p>
+
+<h3><span style='mso-bookmark:_Toc57458942'><a name="_Toc61862161"><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.4.3<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Edit User</a></span></h3>
+
+<p class=MsoNormal><o:wrapblock><v:shape id="_x0000_s2172" type="#_x0000_t75"
+  style='position:absolute;margin-left:0;margin-top:0;width:184.95pt;height:81.85pt;
+  z-index:37;mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt'
+  o:allowoverlap="f">
+  <v:imagedata src="NDB8UG%206%20Admin_files/image079.png" o:title=""/>
+  <w:wrap type="topAndBottom"/>
+  <w:anchorlock/>
+ </v:shape></o:wrapblock><br style='mso-ignore:vglayout' clear=ALL>
+<span style='mso-bookmark:_Toc57458942'>To modify a user account, first list
+it, then click the “edit” link. The Edit User function enables the user
+account’s name, e-mail address, and region to be changed. Also, user group
+memberships may be updated.</span></p>
+
+<p class=MsoNormal><span style='mso-bookmark:_Toc57458942'>After completing all
+fields, click the “Save” button to commit the changes, or click the “Save &amp;
+New” button to go to the Add New User function.</span></p>
+
+<h3><span style='mso-bookmark:_Toc57458942'><a name="_Toc61862162"><![if !supportLists]><span
+style='mso-bidi-font-family:"Times New Roman"'><span style='mso-list:Ignore'>6.4.4<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]>Reset User Password</a><o:p></o:p></span></h3>
+
+<p class=MsoNormal><v:shape id="_x0000_s2173" type="#_x0000_t75" style='position:absolute;
+ margin-left:0;margin-top:-37.75pt;width:189.45pt;height:90.2pt;z-index:38;
+ mso-wrap-distance-top:5.75pt;mso-wrap-distance-bottom:5.75pt;
+ mso-position-horizontal:left' o:allowoverlap="f">
+ <v:imagedata src="NDB8UG%206%20Admin_files/image080.png" o:title=""/>
+ <w:wrap type="square"/>
+ <w:anchorlock/>
+</v:shape><span style='mso-bookmark:_Toc57458942'>To reset a user’s password,
+click the “reset password” link in a user list. Enter the new password in both
+of the boxes required, and click, “Reset Password.”</span></p>
+
+</div>
+
+</body>
+
+</html>

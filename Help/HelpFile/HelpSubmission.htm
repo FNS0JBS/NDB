@@ -1,0 +1,81 @@
+<html>
+	<head>
+		<title>Ndb 8.0 - User Guide - Submission</title>
+		<link href="../../stylesheets/default.css" type="text/css" rel="StyleSheet">
+	</head>
+	<body style="MARGIN: 5px;FONT-SIZE: 68%">
+<h1><a name="Submission">3 Submission</a></h1>
+<h2><a name="Forms">3.1 Forms</a></h2>
+The National Data Bank contains a complete history of all submissions. The Submission Search enables the retrieval of submissions in the format in which they were submitted, i.e., the same versions of the same forms. The result is a list of submissions. The selected submission opens as an Excel spreadsheet in a new window, or it can be presented in Extensible Markup Language (XML) format.
+The results shown above are the submissions retrieved by the two search examples shown below. One search used the General Search, and one used the Expert search, but the results are equivalent. The columns shown identify the form and agency, the time, the type and revision of the submission, and its status, plus the workflow history from SNPIIS: the date of the grantee’s signature, the date received by FNS, and the date it was posted (and by whom).
+
+<h3><a name="General Search">3.1.1 Forms General Search</a></h3><br>
+<img src="images/Submission_03.png"><br><br>
+The Forms General Search quickly retrieves submissions by program and form for a specified agency. After the Program is selected, the Form list displays only the forms used by the selected program. After the Form is selected, the Agency Code list displays only entities that would submit the selected form, and Program Year only lists years valid for that form.
+Unless the “Include Estimated Submissions” box is checked, only actual submissions are retrieved. After all selections are complete, click Search to retrieve submissions. Up to 100 can be listed. To view a submission, simply click on its listing.
+
+<h3><a name="Expert Search">3.1.2 Forms Expert Search</a></h3><br>
+The Forms Expert Search provides a more flexible query capability. Instead of selection lists, it provides fields that accept any values. In particular, it accepts “wildcard” characters in any field except Form.
+<br><br><img src="images/Submission_05.png"><br><br>
+There are two wildcard characters. The percent sign (%) can match zero to any number of characters, while the underscore (_) matches exactly one. For example, as shown in the illustration, “51%” matches any agency code within state code 51 (Virginia). To retrieve only submissions for Septembers of recent years, enter “200_09” in ForCYMonth. Unless the “Include Estimated Submissions” box is checked, only actual submissions are retrieved.
+<br><br><img src="images/Submission_06.png"><br><br>
+The results set, like that shown above, may be sorted by any of the headings that have arrows beside them. Click on a heading to sort by that column, and a second time to reverse the sort order. Since only 10 rows are displayed, additional page number links are shown at the bottom. A maximum of 100 items can be retrieved.
+
+<h3><a name="Estimate Submission">3.1.3 Estimated Submissions</a></h3>
+<br><br><img src="images/Submission_07.png"><br><br>
+In order to provide consistent reporting for FNS budget analysts, NDB Version 8.0 includes an extensive estimation capability. When a value is needed from a form that not yet been submitted by a grantee, NDB estimates the values, using a specific set of rules. These rules are described in detail in Section Error! Reference source not found., “Form Estimation Rules.”
+Once an actual form has posted, it replaces the estimate as a new revision, and is used in its place going forward.
+In the example at right, the “Include Estimated Submissions” box is checked, and a Submission Type of “estimated” specified. This search returns only estimated submissions of FNS-10 from 2003.
+
+<h3><a name="Summary">3.1.4 Summary Search</a></h3>
+<br><br><img src="images/Submission_08.png"><br><br>
+The Submission Summary Search produces a combined form that aggregates submissions at the levels selected. The result is a total all of the current submissions from that entity, presented using the submitted form itself.
+The first selection to make is Program (or project), then Form (the selection list shows all of the forms used by that program). Next, select the Location to summarize: U.S., Region, State, or Agency. A drop-down selection list displays only the entities (states or agencies) that participate in the selected program. The Time selection displays only the relevant reporting times for the selected form.
+After making all choices, click “Search” to produce an aggregated form in an Excel spreadsheet. Click “Get XML” to return results in Extensible Markup Language format.
+
+<h3><a name="History">3.1.5 Form History</a></h3>
+<br><br><img src="images/Submission_09.png"><br><br>
+The Form History Detail Search lists all versions of a form, as it has been used by a project.
+To use it, first select the Form. The second list displays the projects that have used that form. After the Search button is clicked, the screen lists the versions of the selected form. If selected, a blank form of that version is shown in an Excel spreadsheet.
+
+<h3><a name="OverDue Submission">3.1.6 OverDue Submission</a></h3>
+OverDue Submission
+
+<h2><a name="Agency">3.2 Agency</a></h2>
+<h3><a name="Agency Search">3.2.1 Agency Search</a></h3>
+<br><br><img src="images/Submission_11.png"><br><br>
+The Agency Properties page enables the user to “drill down” to locate grantees at the state or lower level. The Agency Code drop-down list always displays the agencies within the state shown above it.
+To limit which agencies are shown, click the “FSP” or “SNP” button.
+Below the agency, the Project list shows the programs and projects in which the selected agency participates.
+When the “Search” button is clicked, the page displays information about the agency, including a list of the forms that the agency submits as a participant in the selected project. (If the list has more than one page, there are links to them at the bottom.)
+
+<h3><a name="Master Directory">3.2.2 Agency Master Directory</a></h3>
+<br><br><img src="images/Submission_12.png"><br><br>
+To create a custom Master directory, first select either a Food Stamp Program reporting point type or a Special Nutrition Program agency type, and then a fiscal year.
+Select a region or a state; selecting a region provides a list of that region’s states. Click the “Get Report” button. The directory opens in a separate Excel spreadsheet.
+
+<h2><a name="Reports">3.3 Output Reports</a></h2>
+The following reports were formerly run on the mainframe, and were recreated for NDB 8.0.
+
+<h3><a name="FSP17">3.3.1 FSP National Summary Report (FSP-17)</a></h3>
+The Food Stamp Program National Summary Report is produced for the selected month. It includes FNS-46 and FNS-388 data. The result is a multi-tabbed Excel workbook.
+
+<h3><a name="WIC131">3.3.2 WIC Expenditure Report (WIC-131)</a></h3>
+The WIC Expenditure Report is produced for the selected month, and state or region, listing individual grantees. The result is an Excel spreadsheet.
+
+<h3><a name="SNAR123">3.3.3 WIC Program Participation and Expenditures by State (SNAR-123)</a></h3>
+The WIC Program Participation and Expenditures Report is produced for the selected month, and provides results for all states, summarized by region. The result is an Excel spreadsheet.
+
+<h3><a name="Rate Report">3.3.4 Rate Report</a></h3>
+Rate Report
+
+&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>
+
+	</body>
+</html>

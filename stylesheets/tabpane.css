@@ -1,0 +1,98 @@
+/* CSS Document */
+.tabPane {
+	WIDTH: 100%;
+	POSITION: relative;
+	/* background-color: #3366CC;*/
+}
+.dynamic-tabPane-control .tabRow .tab {
+	BORDER-RIGHT: #78acff 1px solid; /*rgb(120,172,255)*/ 
+	BORDER-TOP: #78acff 1px solid;
+	BORDER-LEFT: #78acff 1px solid;
+	BORDER-BOTTOM: /*rgb(234,242,255) 0px solid;*/ #78acff 0px solid;
+	PADDING-RIGHT: 10px;
+	PADDING-LEFT: 10px;
+	PADDING-BOTTOM: 6px;
+	PADDING-TOP: 4px;
+	DISPLAY: inline;
+	font-size: 100%;
+	Z-INDEX: 1;
+	BACKGROUND: #eaf2ff; /*rgb(234,242,255);*/
+	FLOAT: left;
+	MARGIN: 1px -6px -2px 0px; /*1px -5px 1px 5px;*/
+	CURSOR: pointer;
+	FONT-FAMILY: Verdana, Helvetica, Arial;
+	POSITION: relative;
+	TOP: 0px
+}
+
+.tabSeparator {
+	BACKGROUND: white;
+	DISPLAY: block;
+	width: 10px;
+	FLOAT: left;
+}
+
+.dynamic-tabPane-control .tabRow .selected {
+	BORDER-RIGHT: #78acff 1px solid;
+	BORDER-TOP: #78acff 1px solid;
+	BORDER-LEFT: #78acff 1px solid;
+	BORDER-BOTTOM: #78acff 0px solid; /*rgb(120,172,255) 0px solid;*/
+	PADDING-RIGHT: 10px;
+	PADDING-LEFT: 10px;
+	PADDING-BOTTOM: 7px;
+	PADDING-TOP: 3px;
+	Z-INDEX: 3;
+	BACKGROUND: white;
+	MARGIN: 1px -6px -2px 0px; /*1px -6px -2px 0px;*/
+	TOP: 0px;
+}
+
+.dynamic-tabPane-control .tabRow .tab A {
+	CURSOR: pointer;
+	COLOR: #5c6164; /*rgb(0,66,174)*/
+	FONT-FAMILY: Verdana, Helvetica, Arial;
+	TEXT-DECORATION: none
+}
+
+.dynamic-tabPane-control .tabRow .hover A {
+	COLOR: rgb(0,66,174);
+}
+
+.dynamic-tabPane-control .tabRow .selected A {
+	FONT-WEIGHT: bold;
+	COLOR: black;
+}
+
+.dynamic-tabPane-control .tabPage {
+	CLEAR: both;
+	BORDER-RIGHT: #78acff 1px solid;
+	BORDER-TOP: #78acff 1px solid;
+	BORDER-LEFT: #78acff 1px solid;
+	BORDER-BOTTOM: #78acff 1px solid;
+	PADDING-RIGHT: 10px;
+	PADDING-LEFT: 10px;
+	PADDING-BOTTOM: 10px;
+	PADDING-TOP: 10px;
+	Z-INDEX: 2;
+	BACKGROUND: white;
+	COLOR: black;
+	FONT-FAMILY: Verdana, Helvetica, Arial;
+	POSITION: relative;
+	TOP: 0px
+}
+
+.dynamic-tabPane-control .tabRow {
+	Z-INDEX: 1;
+	BACKGROUND: white;/*rgb(234,242,255); */
+	WIDTH: 100%;
+	WHITE-SPACE: nowrap;
+	HEIGHT: 25px;
+}
+
+.dynamic-tabPane-control .tabPage {
+    min-height: 200px;
+}
+
+.dynamic-tabPane-control .tabPage .dynamic-tabPane-control .tabPage {
+	HEIGHT: 100px;
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="generator" content="Adobe RoboHelp 2015" />
+<meta name="OriginalFile" content="NDB_8.2_User_Manual_version_1.3.docx" />
+<title>8.3.1 Update Data Definition</title>
+<link rel="stylesheet" href="NDB_8.2_User_Manual_version_1.3.css" type="text/css" />
+<link rel="stylesheet" href="../RHStyleMapping.css" type="text/css" />
+<script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript" src="../whver.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whlang.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js" charset="utf-8"></script>
+
+</head>
+<body link="blue" vlink="purple"><script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.gbWhTopic)
+{
+	var strUrl = document.location.href;
+	var bc = 0;
+	var n = strUrl.toLowerCase().indexOf("bc-");
+	if(n != -1)
+	{
+		document.location.replace(strUrl.substring(0, n));
+		bc = strUrl.substring(n+3);
+	}
+
+	if (window.addTocInfo)
+	{
+	addTocInfo("8.0 Administration\n8.3 Element Management\n8.3.1 Update Data Definition");
+addAvenueInfo("Untitled","NDB_8.2_User_Manual_version_1.2/8_3_Element_Management.htm","NDB_8.2_User_Manual_version_1.2/8_3_2_Data_Element_Definition_Summary.htm");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	
+	document.write("<p style=\"text-align:right\"> ");
+AddMasterBreadcrumbs("../index.htm", "", ">", "Home", "1_0_Introduction.htm");
+document.write("<a href=\"8_0_Administration.htm\">8.0 Administration<\/a> > <a href=\"8_3_Element_Management.htm\">8.3 Element Management<\/a> > 8.3.1 Update Data Definition<\/p>");
+
+}
+else
+	if (window.gbIE4)
+		document.location.reload();
+
+onLoadHandler = function()
+{
+  if (window.setRelStartPage)
+	{
+	setTimeout("setRelStartPage('../index.htm');", 1)
+
+    setTimeout("UpdateBreadCrumbsMarker();", 1);
+	}
+}
+
+if (window.addEventListener){  
+	window.addEventListener('load', onLoadHandler, false);   
+} else if (window.attachEvent){  
+	window.attachEvent('onload', onLoadHandler);  
+}
+
+function onSetStartPage()
+{
+  autoSync(1);
+  sendSyncInfo();
+  sendAveInfoOut();
+}
+//-->
+//]]></script>
+<script type="text/javascript" src="../ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<p class="WD_Heading3">8.3.1<span style=" font:7.0pt 'Times New Roman';"><font size="1" style="font-size:7pt;">&#160;&#160;&#160;&#160;&#160;&#160;</font></span> Update Data Definition</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;"><img border="0" width="747" height="219" src="image253.jpg" alt="" /></p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The <b><span style=" font-family:'Verdana' ,'sans-serif';">Update Data Definition</span></b> function enables the maintenance of detailed definitions for each of the data elements available in <a href="javascript:TextPopup(this)" id="HotSpot25812" class="glossterm">NDB</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot25812', 'POPUP25812');
+//]]></script><span class="glosstext" id="POPUP25812" style="display: none;"> National Data Bank</span> Version 8.2.  Each definition can be in one or three states, as indicated on the selection tree: blank <a href="javascript:locationGroup.removeCriteria('-4');" title="Delete this criteria"><span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif'; text-decoration:none; text-underline:none;"><font size="1" style="font-size:8pt;"><img border="0" width="14" height="11" src="image254.png" alt="buttonDelete" /></font></span></a>, updated and awaiting confirmation <span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif'; color:blue;"><font size="1" color="blue" style="font-size:8.000000pt;"><img border="0" width="14" height="13" src="image255.png" alt="buttonQuestion" /></font></span><span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:8pt;">,</font></span> and confirmed <a href="javascript:void 0;"><span style=" font-size:10.0pt; font-family:'Verdana' ,'sans-serif'; text-decoration:none; text-underline:none;"><font size="2" style="font-size:10pt;"><img border="0" width="23" height="15" src="image023.png" alt="buttonCheck" /></font></span></a>.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;"><img border="0" width="829" height="351" src="image257.jpg" alt="SNAP Admin Data Definition 1" /></p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">As soon as an <a href="javascript:TextPopup(this)" id="HotSpot14569" class="glossterm">element</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot14569', 'POPUP14569');
+//]]></script><span class="glosstext" id="POPUP14569" style="display: none;"> NDB basic data element.&#160; All NDB reports are specified by element, a time, and a location</span> is selected, its definition appears in a box on the right, along with a Note field.  After making a change to either the Definition or Note, click on <span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:8pt;"><img border="0" width="95" height="25" src="image201.jpg" alt="" /></font></span>&#160;to commit the change and produce a confirmation.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The next <a href="javascript:TextPopup(this)" id="HotSpot33393" class="glossterm">time</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot33393', 'POPUP33393');
+//]]></script><span class="glosstext" id="POPUP33393" style="display: none;"> For NDB reports, the time could be a year, a quarter, or a month.&#160; Times for reports are always program months</span> the element tree is expanded, the element is marked with a question mark <span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif'; color:blue;"><font size="1" color="blue" style="font-size:8.000000pt;"><img border="0" width="14" height="13" src="image258.png" alt="buttonQuestion" /></font></span><span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:8pt;">&#160;</font></span>indicating that its new definition needs to be confirmed.&#160; When that element is selected, it appears with <img border="0" width="88" height="32" src="image260.png" alt="" />.&#160; Click on <img border="0" width="88" height="32" src="image260.png" alt="" />&#160;to confirm the definition and the element appears with a checked box <a href="javascript:void 0;"><span style=" font-size:10.0pt; font-family:'Verdana' ,'sans-serif'; text-decoration:none; text-underline:none;"><font size="2" style="font-size:10pt;"><img border="0" width="23" height="15" src="image023.png" alt="buttonCheck" /></font></span></a>.</p>
+<script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+
+
+highlightSearch();
+//-->
+//]]></script>
+</body>
+</html>

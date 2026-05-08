@@ -1,0 +1,1518 @@
+using System;
+using System.Collections;
+using System.Collections.Specialized;
+using System.Data;
+using System.Data.SqlClient;
+using System.Text;
+using System.Diagnostics;
+using SoftArtisans.OfficeWriter.ExcelWriter;
+using Ndb8.Business.Query;
+using Ndb8.DataAccess;
+using Ndb8.Common;
+
+namespace Ndb8.Business {
+
+	public class NdbSNCT015R1 : NdbReport {
+		int reportYear, monthCount;
+		string CYMonthStart, CYMonthEnd, FYHeader;
+		string reportDate, reportTime;
+		ArrayList monthArray = new ArrayList();
+		ArrayList SAArray = new ArrayList();
+		ArrayList SAIndexArray = new ArrayList();
+		ArrayList DAArray = new ArrayList();
+		ArrayList newStateArray = new ArrayList();
+		ArrayList worksheetNameArray = new ArrayList();
+		StringDictionary codeRow = new StringDictionary();
+		DataTable dtCommGroupSAMonthly, dtCommGroupSATotal;
+		DataTable dtCommGroupStateMonthly, dtCommGroupStateTotal;
+		DataTable dtCommGroupRegionMonthly, dtCommGroupRegionTotal;
+		DataTable dtCommGroupUSMonthly, dtCommGroupUSTotal;
+		DataTable dtSAMonthly, dtSATotal;
+		DataTable dtStateMonthly, dtStateTotal;
+		DataTable dtRegionMonthly, dtRegionTotal;
+		DataTable dtUSMonthly, dtUSTotal;
+		//int footnote2RowIndex = 0;
+		//bool showFootnote2;
+
+		const int SQL_SA_MONTHLY = 0;
+		const int SQL_SA_TOTAL = 1;
+		const int SQL_STATE_MONTHLY = 2;
+		const int SQL_STATE_TOTAL = 3;
+		const int SQL_REGION_MONTHLY = 4;
+		const int SQL_REGION_TOTAL = 5;
+		const int SQL_US_MONTHLY = 6;
+		const int SQL_US_TOTAL = 7;
+
+		string[] monthName = new string[] {"October","November","December","January","February","March",
+											"April","May","June","July","August","September"};
+
+		public NdbSNCT015R1() 
+		{
+			this.ReportName = "SNCT015R1";
+		}
+
+		public override SAExcelApplication GenerateWorkBook() {
+			DataSet  ds;
+			DataView dv, dvTotal, dvCommodityGroup, dvStateCommodityGroup, dvState;
+			string sql, regionId, regionName, regionShortName, regionLabel, stateName, stateAbbrev, worksheetName = "";
+			string emptyRegion = "", emptyState = "";
+			int timeStrYear;
+
+			sql = "SELECT RegionId, Name, Shortname from TRegion";
+			DataSet dsRegion = SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, sql);
+			DataTable dtRegion = dsRegion.Tables[0];
+
+			string timeStr = this.TimeIn.Split(new Char[]{','})[0];
+			timeStrYear = Convert.ToInt32(timeStr.Substring(0,4));
+			if (timeStr.Length == 4)
+			{
+				string cutoff = lookup.GetReportCutOffTime("SNCT015R1", NdbConstant.DB_ANALYSIS).ToString();
+				int cutoffYear = Convert.ToInt32(cutoff.Substring(0,4));
+				int cutoffMonth = Convert.ToInt32(cutoff.Substring(4));
+				int cutoffFY = cutoffYear;
+				if (cutoffMonth >= 10) cutoffFY++;
+
+				reportYear = timeStrYear;
+
+				if (reportYear == cutoffFY)
+				{
+					/*
+					 * If the report year is the current fiscal year,
+					 * then run report up to the current cutoff month.
+					 */
+					CYMonthStart = (reportYear-1) + "10";
+					CYMonthEnd = cutoff;
+					if (10 <= cutoffMonth)
+					{
+						monthCount = cutoffMonth - 9;
+
+						for (int i=10; i<=cutoffMonth; i++)
+							monthArray.Add((reportYear-1) + i.ToString());
+					}
+					else
+					{
+						monthCount = cutoffMonth + 3;
+
+						monthArray.Add((reportYear-1) + "10");
+						monthArray.Add((reportYear-1) + "11");
+						monthArray.Add((reportYear-1) + "12");
+						for (int i=1; i<=cutoffMonth; i++)
+							monthArray.Add(timeStrYear + "0" + i.ToString());
+					}
+					DateTime dt = new DateTime(cutoffYear, cutoffMonth, 1);
+				}
+				else
+				{
+					/*
+					 * If the report year is prior to the current fiscal year,
+					 * then run report for all 12 months.
+					 */
+					CYMonthStart = (reportYear-1) + "10";
+					CYMonthEnd = reportYear + "09";
+					monthCount = 12;
+
+					monthArray.Add((reportYear-1) + "10");
+					monthArray.Add((reportYear-1) + "11");
+					monthArray.Add((reportYear-1) + "12");
+					for (int i=1; i<=9; i++)
+						monthArray.Add(timeStrYear + "0" + i.ToString());
+				}
+			}
+			else if (timeStr.Length == 6)
+			{
+				/*
+				 * Exact fiscal year and month is selected.
+				 */
+				int month = Convert.ToInt32(timeStr.Substring(4,2));
+				if (10 <= month)
+				{
+					reportYear = timeStrYear + 1;
+//					CYMonthStart = timeStrYear + "10";
+//					monthCount = month - 9;
+//					CER 1799 
+					CYMonthStart = timeStrYear + month.ToString();
+					monthCount = 1;
+//
+//					for (int i=10; i<=month; i++)
+//						monthArray.Add(timeStrYear + i.ToString());
+//					CER 1799 
+					monthArray.Add(timeStrYear + month.ToString());
+				}
+				else
+				{
+					reportYear = timeStrYear;
+//					CER 1799
+//					CYMonthStart = (reportYear-1) + "10";
+//					monthCount = month + 3;
+					CYMonthStart = reportYear + "0" + month.ToString();
+					monthCount = 1;
+
+//					CER 1799
+//					monthArray.Add((reportYear-1) + "10");
+//					monthArray.Add((reportYear-1) + "11");
+//					monthArray.Add((reportYear-1) + "12");
+//					for (int i=1; i<=month; i++)
+//						monthArray.Add(timeStrYear + "0" + i.ToString());
+					monthArray.Add(timeStrYear + "0" + month.ToString());
+				}
+				CYMonthEnd = timeStr;
+			}
+			FYHeader = "FISCAL YEAR " + reportYear.ToString();
+
+
+			xlApp = new SAExcelApplication();
+			xlApp.Open(System.Web.HttpContext.Current.Request.MapPath(".") + "/template/SNCT015R1.xlsx", false);
+
+			reportDate = "Date:  " + DateTimeConversion.UTCConversion.ConvertUTCToEST().ToString("MM/dd/yyyy");
+			reportTime = "Time:  " + DateTimeConversion.UTCConversion.ConvertUTCToEST().ToString("HH:mm:ss") + "   ";
+
+			string locationStr = this.LocationIn.Split(new Char[]{','})[0];
+
+			sql = "EXEC POutputReportSNCT015R1 " +
+				"@Database=" + SqlAccess.SqlDB_Analysis + ", " +
+				"@LocationId=" + locationStr + ", " +
+				"@FY=" + reportYear + ", " +
+				"@CYMonthStart=" + CYMonthStart + ", " +
+				"@CYMonthEnd=" + CYMonthEnd;
+			ds = SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, sql);
+
+			if (locationStr == "X")
+			{
+//				/******************************************
+//				 * ALL - include States, Regions, and US
+//				 *****************************************/
+//				DataSet dsState;
+//				emptyRegion = "Location:  ALL";
+//				emptyState = "";
+//
+//				//
+//				// Loop through each region and individual states within region
+//				//
+//				for (int regionIndex = -8; regionIndex <= -2; regionIndex++)
+//				{
+//					regionId = regionIndex.ToString();
+//					sql = "SELECT R.RegionId, R.Name, R.Shortname, S.StateId, S.Shortname FROM TRegion R INNER JOIN TState S ON R.RegionId = S.RegionId AND R.RegionId = " + regionId;
+//					dsState = SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, sql);
+//					regionName = dsState.Tables[0].Rows[0][1].ToString().Replace(" Region", "");
+//					regionLabel = "Region:  " + regionName;
+//					regionShortName = dsState.Tables[0].Rows[0][2].ToString();
+//
+//					ds = GetForm152Data(regionId, SQL_STATE_MONTHLY);
+//					if (monthArray.Count > 1)
+//					{
+//						dsTotal = GetForm152Data(regionId, SQL_STATE_TOTAL);
+//					}
+//					CategorizeAgencyId(ds);
+//					for (int i = 0; i < SAArray.Count; i++)
+//					{
+//						for (int j = 0; j < monthArray.Count; j++)
+//						{
+//							ds.Tables[0].DefaultView.RowFilter = "(AgencyId = '" + SAArray[i].ToString() + "' AND " +
+//								" CYMonth = " + monthArray[j].ToString() +
+//								") OR " +
+//								"(AgencyId IS NULL AND " +
+//								monthArray[j].ToString() + " >= CYMonthStart AND " +
+//								monthArray[j].ToString() + " <= CYMonthEnd" +
+//								")";						   
+//							dv = ds.Tables[0].DefaultView;
+//							FYHeader = monthName[j].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+//							BindData(regionLabel, worksheetName, reportDate, reportTime, dv, SQL_STATE_MONTHLY, monthArray[j].ToString());
+//						}
+//					
+//						if (monthArray.Count > 1)
+//						{
+//							dsTotal.Tables[0].DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "'";
+//							dvTotal = dsTotal.Tables[0].DefaultView;
+//							FYHeader = "OCT - " + monthName[monthArray.Count-1].ToString().ToUpper().Substring(0,3) + " " + monthArray[monthArray.Count-1].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+//							BindData(regionLabel, worksheetName, reportDate, reportTime, dvTotal, SQL_STATE_TOTAL, "");
+//						}
+//					}
+//
+//					GenerateRegionTotals(regionId, regionName, regionShortName, reportDate, reportTime);
+//				}
+//
+//				GenerateUSTotals(reportDate, reportTime);
+			}
+			else if (locationStr == "0")
+			{
+				/**********
+				 * US
+				 *********/
+				emptyRegion = "National";
+
+				dtCommGroupUSMonthly = ds.Tables[0];
+				dtCommGroupUSTotal = ds.Tables[1];
+				dtUSMonthly = ds.Tables[2];
+				dtUSTotal = ds.Tables[3];
+				GenerateUSTotals(reportDate, reportTime);
+			}			
+			else if (Convert.ToInt32(locationStr) < 0) 
+			{
+				/**********
+				 * Region
+				 *********/
+				regionId = locationStr;
+				sql = "SELECT R.RegionId, R.Name, R.Shortname, S.StateId, S.Shortname FROM TRegion R INNER JOIN TState S ON R.RegionId = S.RegionId AND R.RegionId = " + regionId;
+				DataSet dsState = SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, sql);
+				regionName = dsState.Tables[0].Rows[0][1].ToString().Replace(" Region", "");
+				regionLabel = "Region:  " + regionName;
+				emptyRegion = regionLabel;
+				regionShortName = dsState.Tables[0].Rows[0][2].ToString();
+
+				dtCommGroupSAMonthly = ds.Tables[0];
+				dtCommGroupSATotal = ds.Tables[1];
+				dtCommGroupStateMonthly = ds.Tables[2];
+				dtCommGroupStateTotal = ds.Tables[3];
+				dtCommGroupRegionMonthly = ds.Tables[4];
+				dtCommGroupRegionTotal = ds.Tables[5];
+				dtSAMonthly = ds.Tables[6];
+				dtSATotal = ds.Tables[7];
+				dtStateMonthly = ds.Tables[8];
+				dtStateTotal = ds.Tables[9];
+				dtRegionMonthly = ds.Tables[10];
+				dtRegionTotal = ds.Tables[11];
+				if (dtCommGroupSAMonthly.Rows.Count > 0)
+				{
+					CategorizeAgencyId(dtSAMonthly);
+                    int seq = 1;
+					for (int i = 0; i < SAArray.Count; i++)
+					{
+						stateAbbrev = GetStateAbbr(dsState, SAArray[i].ToString().Substring(0,2));
+						//string stateNameIndexed = stateAbbrev + "_" + DAArray[i];
+                        string stateNameIndexed = stateAbbrev + "_" + (DAArray[i].ToString().Trim().Length == 0 ? seq++ : DAArray[i]);
+						for (int j = 0; j < monthArray.Count; j++)
+						{
+							dtCommGroupSAMonthly.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "' AND " +
+								                                         "CYMonth = " + monthArray[j].ToString();
+							dvCommodityGroup = dtCommGroupSAMonthly.DefaultView;
+							//
+							dtSAMonthly.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "' AND " +
+								                                "CYMonth = " + monthArray[j].ToString();
+							dv = dtSAMonthly.DefaultView;
+							//
+//							CER 1799
+							int k = int.Parse(monthArray[0].ToString().Substring(4, 2));
+							if (k >= 10)
+								k = k - 10;
+							else
+								k = k + 2;
+	
+							if (monthArray.Count > 1)
+								k = j;
+
+//							FYHeader = monthName[j].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+//							worksheetName = stateNameIndexed + " (" + monthName[j].ToString().Substring(0,3) + ")";
+
+							FYHeader = monthName[k].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+                            worksheetName = stateNameIndexed + " (" + monthName[k].ToString().Substring(0, 3) + ")";
+
+							BindData(regionLabel, worksheetName, reportDate, reportTime, dvCommodityGroup, dv, SQL_SA_MONTHLY, monthArray[j].ToString());
+						}
+						if (monthArray.Count > 1)
+						{
+							dtCommGroupSATotal.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "'";
+							dvCommodityGroup = dtCommGroupSATotal.DefaultView;
+							//
+							dtSATotal.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "'";
+							dvTotal = dtSATotal.DefaultView;
+							//
+							FYHeader = "OCT - " + monthName[monthArray.Count-1].ToString().ToUpper().Substring(0,3) + " " + monthArray[monthArray.Count-1].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+							//worksheetName = stateNameIndexed + " Total";
+                            worksheetName = stateAbbrev + "_" + (stateNameIndexed.Trim().Length < 4 ? (seq++).ToString() : stateNameIndexed.Trim().Substring(3)) + " Total";
+							BindData(regionLabel, worksheetName, reportDate, reportTime, dvCommodityGroup, dvTotal, SQL_SA_TOTAL, "");
+						}
+
+						/*
+						 * State
+						 */
+						if (Convert.ToBoolean(newStateArray[i]))
+						{
+							for (int k = 0; k < monthArray.Count; k++)
+							{
+								dtCommGroupStateMonthly.DefaultView.RowFilter = "StateId = " + SAArray[i].ToString().Substring(0,2) + " AND " +
+									                                            "CYMonth = " + monthArray[k].ToString();
+								dvStateCommodityGroup = dtCommGroupStateMonthly.DefaultView;
+								//
+								dtStateMonthly.DefaultView.RowFilter = "StateId = " + SAArray[i].ToString().Substring(0,2) + " AND " +
+									                                   "CYMonth = " + monthArray[k].ToString();
+								dvState = dtStateMonthly.DefaultView;
+								//
+
+//								CER 1799
+								int l = int.Parse(monthArray[0].ToString().Substring(4, 2));
+								if (l >= 10)
+									l = l - 10;
+								else
+									l = l + 2;
+								if (monthArray.Count > 1)
+									l = k;
+
+//								FYHeader = monthName[k].ToUpper() + " " + monthArray[k].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+//								worksheetName = stateAbbrev + " (" + monthName[k].ToString().Substring(0,3) + ")";
+//								CER 1799
+								FYHeader = monthName[l].ToUpper() + " " + monthArray[k].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+								worksheetName = stateAbbrev + " (" + monthName[l].ToString().Substring(0,3) + ")";
+
+								BindData(regionLabel, worksheetName, reportDate, reportTime, dvStateCommodityGroup, dvState, SQL_STATE_MONTHLY, monthArray[k].ToString());
+							}
+
+							if (monthArray.Count > 1)
+							{
+								dtCommGroupStateTotal.DefaultView.RowFilter = "StateId = " + SAArray[i].ToString().Substring(0,2);
+								dvStateCommodityGroup = dtCommGroupStateTotal.DefaultView;
+								//
+								dtStateTotal.DefaultView.RowFilter = "StateId = " + SAArray[i].ToString().Substring(0,2);
+								dvState = dtStateTotal.DefaultView;
+								//
+								FYHeader = "OCT - " + monthName[monthArray.Count-1].ToString().ToUpper().Substring(0,3) + " " + monthArray[monthArray.Count-1].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+								worksheetName = stateAbbrev + " Total";
+								BindData(regionLabel, worksheetName, reportDate, reportTime, dvStateCommodityGroup, dvState, SQL_STATE_TOTAL, "");
+							}
+						}
+					}
+				}
+
+				GenerateRegionTotals(regionId, regionName, regionShortName, reportDate, reportTime);
+//
+//				GenerateUSTotals(reportDate, reportTime);
+			}
+			else if (Convert.ToInt32(locationStr) > 0) 
+			{
+				/**********
+				 * State
+				 *********/
+				sql = "SELECT R.RegionId, R.Name, R.Shortname, S.Name, S.Shortname FROM TRegion R INNER JOIN TState S ON R.RegionId = S.RegionId AND S.StateId = " + locationStr;
+				DataSet dsState = SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, sql);
+				regionId = dsState.Tables[0].Rows[0][0].ToString();
+				regionName = dsState.Tables[0].Rows[0][1].ToString().Replace(" Region", "");
+				regionLabel = "Region:  " + regionName;
+				emptyRegion = regionLabel;
+				regionShortName = dsState.Tables[0].Rows[0][2].ToString();
+				stateName = dsState.Tables[0].Rows[0][3].ToString();
+				emptyState = "State:  " + stateName;
+				stateAbbrev = dsState.Tables[0].Rows[0][4].ToString();
+
+				dtCommGroupSAMonthly = ds.Tables[0];
+				dtCommGroupSATotal = ds.Tables[1];
+				dtCommGroupStateMonthly = ds.Tables[2];
+				dtCommGroupStateTotal = ds.Tables[3];
+				dtCommGroupRegionMonthly = ds.Tables[4];
+				dtCommGroupRegionTotal = ds.Tables[5];
+				dtSAMonthly = ds.Tables[6];
+				dtSATotal = ds.Tables[7];
+				dtStateMonthly = ds.Tables[8];
+				dtStateTotal = ds.Tables[9];
+				dtRegionMonthly = ds.Tables[10];
+				dtRegionTotal = ds.Tables[11];
+
+				/*
+				 * Individual SA's
+				 */
+				if (dtCommGroupSAMonthly.Rows.Count > 0)
+				{
+					CategorizeAgencyId(dtSAMonthly);
+                    int seq = 1;
+					for (int i = 0; i < SAArray.Count; i++)
+					{
+						//string stateNameIndexed = stateAbbrev + SAIndexArray[i];
+                        string stateNameIndexed = stateAbbrev + "_" + (DAArray[i].ToString().Trim().Length == 0 ? seq++ : DAArray[i]);
+						for (int j = 0; j < monthArray.Count; j++)
+						{
+							dtCommGroupSAMonthly.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "' AND " +
+								                                         "CYMonth = " + monthArray[j].ToString();
+							dvCommodityGroup = dtCommGroupSAMonthly.DefaultView;
+							//
+							dtSAMonthly.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "' AND " +
+								                                "CYMonth = " + monthArray[j].ToString();
+							dv = dtSAMonthly.DefaultView;
+							//
+//							CER 1799
+							int k = int.Parse(monthArray[0].ToString().Substring(4, 2));
+							if (k >= 10)
+								k = k - 10;
+							else
+								k = k + 2;
+
+							if(monthArray.Count > 1)
+								k = j;
+
+							FYHeader = monthName[k].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+							worksheetName = stateNameIndexed + " (" + monthName[k].ToString().Substring(0,3) + ")";
+
+							if ((dv.Count == 1) && (dv[0][0] == DBNull.Value))
+							{
+								string stateLabel = "State: " + dv[0][2].ToString() + " - " +
+																dv[0][4].ToString() + " " +
+																dv[0][3].ToString();
+								SetEmptySheet(worksheetName, regionLabel, stateLabel, reportDate, reportTime, SQL_SA_MONTHLY);
+							}
+							else
+							{
+								BindData(regionLabel, worksheetName, reportDate, reportTime, dvCommodityGroup, dv, SQL_SA_MONTHLY, monthArray[j].ToString());
+							}
+						}
+				
+						if (monthArray.Count > 1)
+						{
+							dtCommGroupSATotal.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "'";
+							dvCommodityGroup = dtCommGroupSATotal.DefaultView;
+							//
+							dtSATotal.DefaultView.RowFilter = "AgencyId = '" + SAArray[i].ToString() + "'";
+							dvTotal = dtSATotal.DefaultView;
+							//
+							FYHeader = "OCT - " + monthName[monthArray.Count-1].ToString().ToUpper().Substring(0,3) + " " + monthArray[monthArray.Count-1].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+							worksheetName = stateNameIndexed + " Total";
+							if ((dvTotal.Count == 1) && (dvTotal[0][4] == DBNull.Value))
+							{
+								string stateLabel = "State: " + dvTotal[0][1].ToString() + " - " +
+																dvTotal[0][3].ToString() + " " +
+																dvTotal[0][2].ToString();
+								SetEmptySheet(worksheetName, regionLabel, stateLabel, reportDate, reportTime, SQL_SA_TOTAL);
+							}
+							else
+							{
+								BindData(regionLabel, worksheetName, reportDate, reportTime, dvCommodityGroup, dvTotal, SQL_SA_TOTAL, "");
+							}
+						}
+					}
+
+					/*
+					 * State
+					 */
+					if (SAArray.Count > 1)
+					{
+						for (int i = 0; i < monthArray.Count; i++)
+						{
+							dtCommGroupStateMonthly.DefaultView.RowFilter = "CYMonth = " + monthArray[i].ToString();
+							dvCommodityGroup = dtCommGroupStateMonthly.DefaultView;
+							//
+							dtStateMonthly.DefaultView.RowFilter = "CYMonth = " + monthArray[i].ToString();
+							dv = dtStateMonthly.DefaultView;
+							//
+//							CER 1799
+							int k = int.Parse(monthArray[0].ToString().Substring(4, 2));
+							if (k >= 10)
+								k = k - 10;
+							else
+								k = k + 2;
+
+							if(monthArray.Count > 1 )
+								k = i;
+
+							FYHeader = monthName[k].ToUpper() + " " + monthArray[i].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+							worksheetName = stateAbbrev + " (" + monthName[k].ToString().Substring(0,3) + ")";
+
+							if ((dv.Count == 1) && (dv[0][0] == DBNull.Value))
+							{
+								string stateLabel = "State: " + dv[0][1].ToString();
+								SetEmptySheet(worksheetName, regionLabel, stateLabel, reportDate, reportTime, SQL_STATE_MONTHLY);
+							}
+							else
+							{
+								BindData(regionLabel, worksheetName, reportDate, reportTime, dvCommodityGroup, dv, SQL_STATE_MONTHLY, monthArray[i].ToString());
+							}
+						}
+
+						if (monthArray.Count > 1)
+						{
+							dvCommodityGroup = dtCommGroupStateTotal.DefaultView;
+							dvTotal = dtStateTotal.DefaultView;
+							FYHeader = "OCT - " + monthName[monthArray.Count-1].ToString().ToUpper().Substring(0,3) + " " + monthArray[monthArray.Count-1].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+							worksheetName = stateAbbrev + " Total";
+							if ((dvTotal.Count == 1) && (dvTotal[0][1] == DBNull.Value))
+							{
+								string stateLabel = "State: " + dvTotal[0][0].ToString();
+								SetEmptySheet(worksheetName, regionLabel, stateLabel, reportDate, reportTime, SQL_STATE_TOTAL);
+							}
+							else
+							{
+								BindData(regionLabel, worksheetName, reportDate, reportTime, dvCommodityGroup, dvTotal, SQL_STATE_TOTAL, "");
+							}
+						}
+					}
+				}
+
+				GenerateRegionTotals(regionId, regionName, regionShortName, reportDate, reportTime);
+
+//				GenerateUSTotals(reportDate, reportTime);
+			}
+
+
+			/*
+			 * Assign sequential numbers (1)...(n) to Excel worksheets having the location 
+			 * (i.e. region or state) name
+			 */
+			int index = 0;
+			for (int i = 0; i < worksheetNameArray.Count-1; i++)
+			{
+				if (worksheetNameArray[i].ToString() == worksheetNameArray[i+1].ToString())
+				{
+					index++;
+					worksheetNameArray[i] += " (" + index.ToString() + ")";
+					if ((i+1) == (worksheetNameArray.Count-1))
+					{
+						index++;
+						worksheetNameArray[i+1] += " (" + index.ToString() + ")";
+					}
+				}
+				else
+				{
+					if ((i > 0) && (worksheetNameArray[i-1].ToString().IndexOf(worksheetNameArray[i].ToString()) >= 0))
+					{
+						index++;
+						worksheetNameArray[i] += " (" + index.ToString() + ")";
+					}
+					index = 0;
+				}
+			}
+
+			if (worksheetNameArray.Count == 0)
+			{
+				SAWorksheet sheet = xlApp.Worksheets[1];
+				sheet.Cells[2,1].Value = emptyRegion;
+				sheet.Cells[3,1].Value = emptyState;
+				sheet.Cells[4,2].Value = FYHeader;
+				sheet.Cells[1,8].Value = reportDate;
+				sheet.Cells[2,8].Value = reportTime;
+				sheet.Cells[10,1].Value = "  No data found for the selected criteria";
+				sheet.Cells[10,1].Format.Font.Bold = 1;
+				sheet.Cells[10,1].Format.WrapText = 0;
+
+				sheet.PageSetup.HeaderMargin = 0.25;
+				sheet.PageSetup.LeftHeader = @"&""Arial""&09&B&I&UInternal Use Only.  Not Authorized For Release.";
+				sheet.PageSetup.LeftFooter = FOOTER_LEFT;
+				sheet.PageSetup.CenterFooter = FOOTER_CENTER;
+				//sheet.PageSetup.RightFooter = FOOTER_RIGHT + DateTimeConversion.UTCConversion.ConvertUTCToEST().ToString("MM/dd/yyyy hh:mm:ss tt");
+			}
+			else
+			{
+				for (int i = 0; i < worksheetNameArray.Count; i++)
+				{
+					SAWorksheet sheet = xlApp.Worksheets[i+1];
+					sheet.Name = worksheetNameArray[i].ToString();
+					sheet.PageSetup.HeaderMargin = 0.25;
+					sheet.PageSetup.LeftHeader = @"&""Arial""&09&B&I&UInternal Use Only.  Not Authorized For Release.";
+					sheet.PageSetup.LeftFooter = FOOTER_LEFT;
+					sheet.PageSetup.CenterFooter = FOOTER_CENTER;
+					//sheet.PageSetup.RightFooter = FOOTER_RIGHT + DateTimeConversion.UTCConversion.ConvertUTCToEST().ToString("MM/dd/yyyy hh:mm:ss tt");
+					sheet.PageSetup.SetPrintTitleRows(1,8);
+				}
+
+				/*
+				 * The last worksheet is the original, blank report template.  
+				 * Hide this blank worksheet.
+				 */
+				xlApp.Worksheets[xlApp.Worksheets.Count].Visible = 0;
+			}
+
+			return xlApp;
+		}
+
+
+		private void CategorizeAgencyId (DataTable dt)
+		{
+			string agencyId, distributionAgencyId;
+
+			SAArray.Clear();
+
+			/*
+			 * Loop through DataSet to pick out distinct AgencyId(s) and
+			 * store the distinct AgencyId(s) in SAArray.
+			 */
+			for (int i = 0; i < dt.Rows.Count; i++)
+			{
+				agencyId = dt.Rows[i][3].ToString().Trim();
+				distributionAgencyId = dt.Rows[i][6].ToString().Trim();
+				if (agencyId != "")
+				{
+					if (!SAArray.Contains(agencyId))
+					{
+						SAArray.Add(agencyId);
+                        //DAArray.Add(distributionAgencyId);
+
+                        using (NdbSNCT002R1 fc = new NdbSNCT002R1())
+                        {
+                            DAArray.Add(fc.GetSoldToCodeBYDAId(reportYear, distributionAgencyId));
+                        }
+					}
+				}
+			}
+
+			/*
+			 * Loop through SAArray and assign sequential number (1, 2, etc.) to
+			 * AgencyIDs that belong to the same state.   Such sequential indexing 
+			 * is used to construct unique worksheet names that will be shown in 
+			 * Excel workbook.
+			 */
+			int index = 0;
+			if (SAArray.Count == 1)
+			{
+				SAIndexArray.Add("");
+				newStateArray.Add(true);
+			}
+			else
+			{
+				for (int i = 0; i < (SAArray.Count-1); i++)
+				{
+					if (SAArray[i].ToString().Substring(0,2) == SAArray[i+1].ToString().Substring(0,2))
+					{
+						index++;
+						SAIndexArray.Add("_" + index.ToString());
+						newStateArray.Add(false);
+						if ((i+1) == (SAArray.Count-1))
+						{
+							index++;
+							SAIndexArray.Add("_" + index.ToString());
+							newStateArray.Add(true);
+						}
+					}
+					else
+					{
+						SAIndexArray.Add("");
+						newStateArray.Add(true);
+
+						if ((i+1) == (SAArray.Count-1))
+						{
+							SAIndexArray.Add("");
+							newStateArray.Add(true);
+						}
+
+						index = 0;
+					}
+				}
+			}
+		}
+
+
+		private void BindCommodity(SAWorksheet sheet, DataView dv, int sqlType, string CYMonth)
+		{
+			int rowIndex = 10;
+			string formulaGrandTotal = "";
+
+			string originalRowFilter = dv.RowFilter;
+
+			codeRow.Clear();
+
+			/*
+			 * Load Commodity Name and Code for groups under Bonus
+			 */
+			if (originalRowFilter == "")
+				dv.RowFilter = "EntitlementCategoryCode = 'B'";
+			else
+				dv.RowFilter = originalRowFilter + " AND EntitlementCategoryCode = 'B'";
+
+			if (dv.Count > 0)
+			{
+				rowIndex = BindCommodityGroup(sheet, dv, "Bonus", rowIndex, sqlType);
+				formulaGrandTotal = "$Col$" + rowIndex + ",";
+				rowIndex += 2;
+			}
+			/*
+			 * Load Commodity Name and Code for groups under Entitlement
+			 */
+			if (originalRowFilter == "")
+				dv.RowFilter = "EntitlementCategoryCode = 'E'";
+			else
+				dv.RowFilter = originalRowFilter + " AND EntitlementCategoryCode = 'E'";
+			if (dv.Count > 0)
+			{
+				rowIndex = BindCommodityGroup(sheet, dv, "Entitlement", rowIndex, sqlType);
+				formulaGrandTotal += "$Col$" + rowIndex + ",";
+				rowIndex += 2;
+			}
+			/*
+			 * Load Commodity Name and Code for groups under Free
+			 */ 
+			if (originalRowFilter == "")
+				dv.RowFilter = "EntitlementCategoryCode = 'F'";
+			else
+				dv.RowFilter = originalRowFilter + " AND EntitlementCategoryCode = 'F'";
+			if (dv.Count > 0)
+			{
+				rowIndex = BindCommodityGroup(sheet, dv, "Free", rowIndex, sqlType);
+				formulaGrandTotal += "$Col$" + rowIndex + ",";
+				rowIndex += 2;
+			}
+			/*
+			 * Restore original RowFilter value for dv
+			 */
+			dv.RowFilter = originalRowFilter;
+			/*
+			 * Create the grand total row of Entitlement, Free, and Bonus.
+			 */
+			if (formulaGrandTotal != "")
+			{
+				formulaGrandTotal = formulaGrandTotal.Substring(0, formulaGrandTotal.Length-1);  // Remove trailing comma
+				formulaGrandTotal = "=IF(SUM(" + formulaGrandTotal + ")<>0,SUM(" + formulaGrandTotal + "),\"\")";
+				sheet.Cells.MergeCells(rowIndex, 1, 1, 2);
+				sheet.Cells[rowIndex,1].Value = "Total";
+				sheet.Cells[rowIndex,1].Format.Font.Bold = 1;
+				sheet.Cells[rowIndex,1].Format.HorizontalAlignment = SACellHorizontalAlignment.sahaCenter;
+				sheet.Cells[rowIndex,4].Format.Number = "#,##0";
+				sheet.Cells[rowIndex,4].Formula = formulaGrandTotal.Replace("$Col$", "D");
+				//sheet.Cells[rowIndex,5].Style.Number = 4;
+				sheet.Cells[rowIndex,5].Format.Number = "#,##0.00";
+				sheet.Cells[rowIndex,5].Formula = formulaGrandTotal.Replace("$Col$", "E");
+				for (int col = 1; col <= 5; col++)
+					sheet.Cells[rowIndex,col].Format.BackgroundColor = sheet.Cells[6,1].Format.BackgroundColor;
+			}
+//			/*
+//			 * Footnote
+//			 */
+//			rowIndex += 3;
+//			sheet.Cells[rowIndex,1].Value = "1/   This report is based on cost per unit and will not match SNCT002-R1 which is based upon cost per pound";
+//			footnote2RowIndex = rowIndex + 1;
+		}
+
+
+		private int BindCommodityGroup(SAWorksheet sheet, DataView dv, string commodityGroup, int rowIndex, int sqlType)
+		{
+			int prevGroupId = -1;
+			string prevGroupName = "";
+			int groupRowStart = rowIndex;
+			ArrayList groupTotalRowArray = new ArrayList();
+			string key;
+
+			foreach (DataRowView dataRow in dv)
+			{
+				if ((prevGroupId == -1) ||
+					((prevGroupId != -1) && (prevGroupId == Convert.ToInt32(dataRow[1]))))
+				{
+					//Commodity Short Title
+					sheet.Cells[rowIndex,1].Value = dataRow[4].ToString();	
+					//Commodity Package Size
+					sheet.Cells[rowIndex,2].Value = dataRow[5].ToString() + "/" +
+						                            dataRow[6].ToString();
+					//Commodity Code
+					sheet.Cells[rowIndex,3].Value = dataRow[3].ToString();	
+					sheet.Cells[rowIndex,3].Format.HorizontalAlignment = SACellHorizontalAlignment.sahaCenter;
+					sheet.Cells[rowIndex,3].Format.Number = "49";
+					// Ending Inventory (Units)
+					sheet.Cells[rowIndex,4].Format.Number = "#,##0";
+					// Ending Inventory (Dollars)
+					sheet.Cells[rowIndex,5].Style.Number = "#,##0.00";
+
+					key = dataRow[0].ToString() + dataRow[1].ToString() + dataRow[3].ToString();
+					codeRow[key] = rowIndex.ToString();
+					prevGroupId = Convert.ToInt32(dataRow[1]);
+					prevGroupName = Convert.ToString(dataRow[2]).Trim();
+					rowIndex++;
+				}
+				else
+				{
+					/*
+					 * Current row in DataView starts a new commodity group.
+					 * Create a "Group Total" row for the previous commodity group.
+					 */
+					sheet.Cells.MergeCells(rowIndex, 1, 1, 2);
+					sheet.Cells[rowIndex,1].Value = "Group Total:  " + prevGroupName;
+					sheet.Cells[rowIndex,1].Format.Font.Bold = 1;
+					sheet.Cells[rowIndex,1].Format.HorizontalAlignment = SACellHorizontalAlignment.sahaCenter;
+					sheet.Cells[rowIndex,4].Format.Number = "#,##0";
+                    sheet.Cells[rowIndex,4].Formula = "=IF(SUM(D" + groupRowStart + ":D"+ (rowIndex-1) + ")<>0,SUM(D" + groupRowStart + ":D" + (rowIndex-1) + "),\"\")";
+					sheet.Cells[rowIndex,5].Format.Number = "#,##0.00";
+					sheet.Cells[rowIndex,5].Formula = "=IF(SUM(E" + groupRowStart + ":E"+ (rowIndex-1) + ")<>0,SUM(E" + groupRowStart + ":E" + (rowIndex-1) + "),\"\")";
+					for (int col = 1; col <= 5; col++)
+						sheet.Cells[rowIndex,col].Format.set_BorderLineStyle(SACellBorderIndex.sabpTop, SABorderLineStyle.sadgDotted);
+					prevGroupId = Convert.ToInt32(dataRow[1]);
+					prevGroupName = Convert.ToString(dataRow[2]).Trim();
+					groupTotalRowArray.Add(rowIndex);
+					rowIndex = rowIndex + 2;
+					/*
+					 * Write the current row in DataView, which starts a new commodity group.
+					 */
+					groupRowStart = rowIndex;
+					sheet.Cells[rowIndex,1].Value = dataRow[4].ToString();	
+					sheet.Cells[rowIndex,2].Value = dataRow[5].ToString() + "/" +
+													dataRow[6].ToString();
+					sheet.Cells[rowIndex,3].Value = dataRow[3].ToString();	
+					sheet.Cells[rowIndex,3].Format.HorizontalAlignment = SACellHorizontalAlignment.sahaCenter;
+					sheet.Cells[rowIndex,3].Format.Number = "49";
+					sheet.Cells[rowIndex,4].Format.Number = "#,##0";
+					sheet.Cells[rowIndex,5].Style.Number = "#,##0.00";
+
+					prevGroupId = Convert.ToInt32(dataRow[1]);
+					prevGroupName = Convert.ToString(dataRow[2]).Trim();
+					key = dataRow[0].ToString() + dataRow[1].ToString() + dataRow[3].ToString();
+					codeRow[key] = rowIndex.ToString();
+					rowIndex++;
+				}
+			}
+
+			/*
+			 * At the end of the DataView; create the last Group Total row.
+			 */
+			sheet.Cells.MergeCells(rowIndex, 1, 1, 2);
+			sheet.Cells[rowIndex,1].Value = "Group Total:  " + prevGroupName;
+			sheet.Cells[rowIndex,1].Format.Font.Bold = 1;
+			sheet.Cells[rowIndex,1].Format.HorizontalAlignment = SACellHorizontalAlignment.sahaCenter;
+			sheet.Cells[rowIndex,4].Format.Number = "#,##0";
+			sheet.Cells[rowIndex,4].Formula = "=IF(SUM(D" + groupRowStart + ":D"+ (rowIndex-1) + ")<>0,SUM(D" + groupRowStart + ":D" + (rowIndex-1) + "),\"\")";
+			sheet.Cells[rowIndex,5].Style.Number = "#,##0.00";
+			sheet.Cells[rowIndex,5].Formula = "=IF(SUM(E" + groupRowStart + ":E"+ (rowIndex-1) + ")<>0,SUM(E" + groupRowStart + ":E" + (rowIndex-1) + "),\"\")";
+			for (int col = 1; col <= 5; col++)
+				sheet.Cells[rowIndex,col].Format.set_BorderLineStyle(SACellBorderIndex.sabpTop, SABorderLineStyle.sadgDotted);
+			groupTotalRowArray.Add(rowIndex);
+
+			/*
+			 * Create the Excel SUM() formula that calculates the sum total for Entitlement,
+			 * Free, or Bonus.
+			 */
+			string formulaEFBTotal = "";
+			for (int i = 0; i < groupTotalRowArray.Count; i++)
+				formulaEFBTotal += "$Col$" + groupTotalRowArray[i].ToString() + ",";
+			formulaEFBTotal = "=IF(SUM(" + formulaEFBTotal.Substring(0, formulaEFBTotal.Length-1) + ")<>0,SUM(" + formulaEFBTotal.Substring(0, formulaEFBTotal.Length-1) + "),\"\")";
+
+			/*
+			 * Create the total row for Entitlement, Free, or Bonus.
+			 */
+			rowIndex = rowIndex + 2;
+			sheet.Cells.MergeCells(rowIndex, 1, 1, 2);
+			sheet.Cells[rowIndex,1].Value = commodityGroup + " Total";
+			sheet.Cells[rowIndex,1].Format.Font.Bold = 1;
+			sheet.Cells[rowIndex,1].Format.HorizontalAlignment = SACellHorizontalAlignment.sahaCenter;
+			sheet.Cells[rowIndex,4].Format.Number = "#,##0";
+			sheet.Cells[rowIndex,4].Formula = formulaEFBTotal.Replace("$Col$", "D");
+			sheet.Cells[rowIndex,5].Style.Number = "#,##0.00";
+			sheet.Cells[rowIndex,5].Formula = formulaEFBTotal.Replace("$Col$", "E");
+			for (int col = 1; col <= 5; col++)
+				sheet.Cells[rowIndex,col].Format.BackgroundColor = sheet.Cells[6,1].Format.BackgroundColor;
+
+			return rowIndex;
+		}
+
+
+		private bool BindData(string region, string worksheetName, string reportDate, string reportTime,
+							  DataView dvCommodityGroup, DataView dv, int sqlType, string CYMonth)
+			{
+			SAWorksheet sheet;
+
+			worksheetNameArray.Add(worksheetName);
+			sheet = createOneSheet();
+
+			BindCommodity(sheet, dvCommodityGroup, sqlType, CYMonth);
+
+			// Report Header
+			sheet.Cells[2,1].Value = region;
+			sheet.Cells[4,2].Value = FYHeader;
+			sheet.Cells[1,8].Value = reportDate;
+			sheet.Cells[2,8].Value = reportTime;
+
+			int colEntitlementCategoryCode = 0, colFoodGroupId = 0, colCommodityCode = 0;
+			int colElementId = 0, colUnits = 0, colDollars = 0;//colCYMonth = 0, 
+//			int colPrice = 0, colPerUnitCost = 0;
+			if (sqlType == SQL_SA_MONTHLY)
+			{
+				DataRowView row = dv[0];
+                using (NdbSNCT002R1 fc = new NdbSNCT002R1())
+                {
+                    sheet.Cells[3, 1].Value = "State:  " + row[4].ToString() + " - " + fc.GetSoldToCodeBYDAId(reportYear, row[6].ToString()) + " " + row[5].ToString();
+                }
+
+				colEntitlementCategoryCode = 0;
+				colFoodGroupId = 1;
+				colCommodityCode = 2;
+//				colCYMonth = 7;
+				colElementId = 8;
+				colUnits = 9;
+				colDollars = 10;
+//				colPrice = 11;
+//				colPerUnitCost = 12;
+			}
+			else if (sqlType == SQL_SA_TOTAL)
+			{
+				DataRowView row = dv[0];
+                //sheet.Cells[3,1].Value = "State:  " + row[1].ToString() + " - " +
+                //                                      row[3].ToString() + " " + row[2].ToString();	
+
+                using (NdbSNCT002R1 fc = new NdbSNCT002R1())
+                {
+                    sheet.Cells[3, 1].Value = "State:  " + row[1].ToString() + " - " + fc.GetSoldToCodeBYDAId(reportYear, row[3].ToString()) + " " + row[2].ToString();
+                }
+
+				colElementId = 4;
+				colEntitlementCategoryCode = 5;
+				colFoodGroupId = 6;
+				colCommodityCode = 7;
+				colUnits = 8;
+				colDollars = 9;
+			}
+			else if (sqlType == SQL_STATE_MONTHLY)
+			{
+				DataRowView row = dv[0];
+				sheet.Cells[3,1].Value = "State:  " + row[3].ToString();	
+
+				colEntitlementCategoryCode = 0;
+				colFoodGroupId = 1;
+				colCommodityCode = 2;
+//				colCYMonth = 4;
+				colElementId = 5;
+				colUnits = 6;
+				colDollars = 7;
+//				colPrice = 8;
+//				colPerUnitCost = 9;
+			}
+			else if (sqlType == SQL_STATE_TOTAL)
+			{
+				DataRowView row = dv[0];
+				sheet.Cells[3,1].Value = "State:  " + row[0].ToString();	
+
+				colElementId = 1;
+				colEntitlementCategoryCode = 2;
+				colFoodGroupId = 3;
+				colCommodityCode = 4;
+				colUnits = 5;
+				colDollars = 6;
+			}
+			else if ((sqlType == SQL_REGION_MONTHLY) ||
+				     (sqlType == SQL_US_MONTHLY))
+			{
+				sheet.Cells[3,1].Value = "";
+
+//				colCYMonth = 0;
+				colElementId = 1;
+				colEntitlementCategoryCode = 2;
+				colFoodGroupId = 3;
+				colCommodityCode = 4;
+				colUnits = 5;
+				colDollars = 6;
+//				colPerUnitCost = 7;
+			}
+			else if ((sqlType == SQL_REGION_TOTAL) ||
+				     (sqlType == SQL_US_TOTAL))
+			{
+				sheet.Cells[3,1].Value = "";
+
+				colElementId = 0;
+				colEntitlementCategoryCode = 1;
+				colFoodGroupId = 2;
+				colCommodityCode = 3;
+				colUnits = 4;
+				colDollars = 5;
+			}
+			else  
+			{
+				//Hide the Reporting Unit field for Regional or National Total worksheet
+				sheet.Cells[4,1].Value = "";
+				sheet.Cells[4,2].Value = "";
+				sheet.Cells[5,2].Value = "";
+
+//				colCYMonth = 0;
+				colElementId = 1;
+			}
+
+			//showFootnote2 = true;
+			foreach (DataRowView dataRow in dv)
+			{
+				string key = dataRow[colEntitlementCategoryCode].ToString() + 
+							 dataRow[colFoodGroupId].ToString() + 
+							 dataRow[colCommodityCode].ToString();
+				if (codeRow.ContainsKey(key))
+				{
+					int row = Convert.ToInt32(codeRow[key]);
+					if ((sqlType == SQL_SA_MONTHLY) || (sqlType == SQL_STATE_MONTHLY) ||
+						(sqlType == SQL_REGION_MONTHLY))
+					{
+						//sheet.Cells[row,8].Value = Convert.ToDouble(dataRow[colPrice]);
+						//sheet.Cells[row,9].Value = Convert.ToDouble(dataRow[colPerUnitCost]);
+					}
+					switch(dataRow[colElementId].ToString())
+					{
+						/*
+						 * ElementId dictates the column in which data should appear in the worksheet.
+						 * CommodityId, as stored in the codeRow StringDictionary object, is 
+						 * translated into the row number in which data should appear.
+						 */
+						case "16018":	sheet.Cells[row,4].Value = Convert.ToDouble(dataRow[colUnits]); 
+										sheet.Cells[row,5].Value = Convert.ToDouble(dataRow[colDollars]); 
+										//showFootnote2 = false;
+										break;
+					}
+				}
+
+////				if ((sqlType == SQL_MONTHLY) &&
+////				    (Convert.ToBoolean(row[7])) &&
+////				    (sheet.Cells[11+rowOffset,2].Value.ToString() == ""))
+////				{
+////					sheet.Cells[11+rowOffset,2].Value = "*";
+////					sheet.Cells[24,2].Value = "*";
+////					sheet.Cells[31,1].Value = "*  Estimated -- prior month data used for one or more state agencies";
+////				}
+			}
+
+//			if (showFootnote2)
+//			{
+//				sheet.Cells[6,4].Value = sheet.Cells[6,4].Value.ToString() + "\n2/";
+//				sheet.Cells[footnote2RowIndex,1].Value = "2/   State warehouses issue only to ITO's not participants";
+//			}
+
+			return true;
+		}
+
+
+		private void SetEmptySheet(string worksheetName, string regionLabel, string stateLabel, string reportDate, string reportTime, int sqlType)
+		{
+			SAWorksheet sheet;
+
+			worksheetNameArray.Add(worksheetName);
+			sheet = createOneSheet();
+
+			sheet.Name = worksheetName;
+			sheet.Cells[2,1].Value = regionLabel;
+			sheet.Cells[3,1].Value = stateLabel;
+			sheet.Cells[4,2].Value = FYHeader;
+			sheet.Cells[1,5].Value = reportDate;
+			sheet.Cells[2,5].Value = reportTime;
+			switch(sqlType)
+			{
+				case SQL_SA_MONTHLY:
+				case SQL_SA_TOTAL:			sheet.Cells[12,1].Value = "  No activity for this ITO";
+											break;
+				case SQL_STATE_MONTHLY:
+				case SQL_STATE_TOTAL:		sheet.Cells[12,1].Value = "  No activity for this state";
+											break;
+				case SQL_REGION_MONTHLY:
+				case SQL_REGION_TOTAL:		sheet.Cells[12,1].Value = "  No activity for this region";
+											break;
+				case SQL_US_MONTHLY:
+				case SQL_US_TOTAL:			sheet.Cells[12,1].Value = "  No activity at the national level";
+											break;
+			}
+			sheet.Cells[12,1].Format.Font.Bold = 1;
+			sheet.Cells[12,1].Format.WrapText = 0;
+
+			sheet.Cells[6,4].Value = sheet.Cells[6,4].Value.ToString() + "\n2/";
+			sheet.Cells[16,1].Value = "1/   This report is based on cost per unit and will not match SNCT002-R1 which is based upon cost per pound";
+			sheet.Cells[17,1].Value = "2/   State warehouses issue only to ITO's not participants";
+
+			sheet.PageSetup.HeaderMargin = 0.25;
+			sheet.PageSetup.LeftHeader = @"&""Arial""&09&B&I&UInternal Use Only.  Not Authorized For Release.";
+			sheet.PageSetup.LeftFooter = FOOTER_LEFT;
+			sheet.PageSetup.CenterFooter = FOOTER_CENTER;
+			//sheet.PageSetup.RightFooter = FOOTER_RIGHT + DateTimeConversion.UTCConversion.ConvertUTCToEST().ToString("MM/dd/yyyy hh:mm:ss tt");
+		}
+
+
+		private void GenerateRegionTotals(string regionId, string regionName, string regionShortName, 
+										  string reportDate, string reportTime)
+		{
+			string regionCaption, worksheetName;
+			DataView dv, dvCommodityGroup;
+			
+			if (dtCommGroupRegionMonthly.Rows.Count > 0)
+			{
+				for (int j = 0; j < monthArray.Count; j++)
+				{
+					dtCommGroupRegionMonthly.DefaultView.RowFilter = "CYMonth = " + monthArray[j].ToString();
+					dvCommodityGroup = dtCommGroupRegionMonthly.DefaultView;
+					//
+					dtRegionMonthly.DefaultView.RowFilter = "CYMonth = " + monthArray[j].ToString();						   
+					dv = dtRegionMonthly.DefaultView;
+					//
+					regionCaption = "Region:  " + regionName ;
+//					CER 1799
+					int l = int.Parse(monthArray[0].ToString().Substring(4, 2));
+					if (l >= 10)
+						l = l - 10;
+					else
+						l = l + 2;
+
+					if (monthArray.Count > 1)
+						l = j;
+
+//					worksheetName = regionShortName + " (" + monthName[j].ToString().Substring(0,3) + ")";
+//					FYHeader = monthName[j].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+					worksheetName = regionShortName + " (" + monthName[l].ToString().Substring(0,3) + ")";
+					FYHeader = monthName[l].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+
+					if ((dvCommodityGroup.Count == 0) || (dv.Count == 0))
+						SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_REGION_MONTHLY);
+					else if (IsDataViewEmpty(dv, 3))
+						SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_REGION_MONTHLY);
+					else
+						BindData(regionCaption, worksheetName, reportDate, reportTime, dvCommodityGroup, dv, SQL_REGION_MONTHLY, monthArray[j].ToString());
+				}
+				
+				if (monthArray.Count > 1)
+				{
+					dvCommodityGroup = dtCommGroupRegionTotal.DefaultView;
+					dv = dtRegionTotal.DefaultView;
+
+					regionCaption = "Region:  " + regionName ;
+					worksheetName = regionShortName + " Total";
+					FYHeader = "OCT - " + monthName[monthArray.Count-1].ToString().ToUpper().Substring(0,3) + " " + monthArray[monthArray.Count-1].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+					if ((dvCommodityGroup.Count == 0) || (dv.Count == 0))
+						SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_REGION_TOTAL);
+					else if (IsDataViewEmpty(dv, 2))
+						SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_REGION_TOTAL);
+					else
+						BindData(regionCaption, worksheetName, reportDate, reportTime, dvCommodityGroup, dv, SQL_REGION_TOTAL, "");
+				}
+			}
+
+//			ds = GetForm153IsEstimateData(regionId);
+//			if (ds.Tables[0].Rows.Count > 0)
+//			{
+//				SetEstimateForTotalWorksheet(ds);
+//			}
+		}
+
+		
+		private void GenerateUSTotals(string reportDate, string reportTime)
+		{
+			string regionCaption, worksheetName;
+			DataView dv, dvCommodityGroup;
+
+			for (int j = 0; j < monthArray.Count; j++)
+			{
+				dtCommGroupUSMonthly.DefaultView.RowFilter = "CYMonth = " + monthArray[j].ToString();
+				dvCommodityGroup = dtCommGroupUSMonthly.DefaultView;
+				//
+				dtUSMonthly.DefaultView.RowFilter = "CYMonth = " + monthArray[j].ToString();						   
+				dv = dtUSMonthly.DefaultView;
+				//
+				regionCaption = "National";
+//				CER 1799
+				int k = int.Parse(monthArray[0].ToString().Substring(4, 2));
+				if (k >= 10)
+					k = k - 10;
+				else
+					k = k + 2;
+
+				if (monthArray.Count > 1)
+					k = j;
+
+//				worksheetName = "US (" + monthName[j].ToString().Substring(0,3) + ")";
+//				FYHeader = monthName[j].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+				worksheetName = "US (" + monthName[k].ToString().Substring(0,3) + ")";
+				FYHeader = monthName[k].ToUpper() + " " + monthArray[j].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+
+				if ((dvCommodityGroup.Count == 0) || (dv.Count == 0))
+					SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_US_MONTHLY);
+				else if (IsDataViewEmpty(dv, 3))
+					SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_US_MONTHLY);
+				else
+					BindData(regionCaption, worksheetName, reportDate, reportTime, dvCommodityGroup, dv, SQL_US_MONTHLY, monthArray[j].ToString());
+			}
+				
+			if (monthArray.Count > 1)
+			{
+				dvCommodityGroup = dtCommGroupUSTotal.DefaultView;
+				dv = dtUSTotal.DefaultView;
+				
+				regionCaption = "National";
+				worksheetName = "US Total";
+				FYHeader = "OCT - " + monthName[monthArray.Count-1].ToString().ToUpper().Substring(0,3) + " " + monthArray[monthArray.Count-1].ToString().Substring(0,4) + "  FISCAL YEAR " + reportYear.ToString();
+				if ((dvCommodityGroup.Count == 0) || (dv.Count == 0))
+					SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_US_TOTAL);
+				else if (IsDataViewEmpty(dv, 2))
+					SetEmptySheet(worksheetName, regionCaption, "", reportDate, reportTime, SQL_US_TOTAL);
+				else
+					BindData(regionCaption, worksheetName, reportDate, reportTime, dvCommodityGroup, dv, SQL_US_TOTAL, "");
+			}
+
+			
+//			ds = GetForm153IsEstimateData("ALL");
+//			if (ds.Tables[0].Rows.Count > 0)
+//			{
+//				SetEstimateForTotalWorksheet(ds);
+//			}
+		}
+        
+
+		private string GetRegionName(DataTable dtRegion, string regionId)
+		{
+			string RegionName = "";
+
+			if (dtRegion.Rows.Count > 0)
+			{
+				for (int i=0; i<dtRegion.Rows.Count; i++)
+				{
+					if (dtRegion.Rows[i][0].ToString() == regionId)
+					{
+						RegionName = dtRegion.Rows[i][1].ToString();
+						break;
+					}
+				}
+			}
+
+			return RegionName;
+		}
+
+		private string GetRegionShortName(DataTable dtRegion, string regionId)
+		{
+			string Name = "";
+
+			if (dtRegion.Rows.Count > 0)
+			{
+				for (int i=0; i<dtRegion.Rows.Count; i++)
+				{
+					if (dtRegion.Rows[i][0].ToString() == regionId)
+					{
+						Name = dtRegion.Rows[i][2].ToString();
+						break;
+					}
+				}
+			}
+
+			return Name;
+		}
+
+
+		private string GetStateAbbr(DataSet dsState, string stateId)
+		{
+			for (int i = 0; i < dsState.Tables[0].Rows.Count; i++)
+			{
+				if (Convert.ToInt32(dsState.Tables[0].Rows[i][3].ToString()) ==
+					Convert.ToInt32(stateId))
+				{
+					return dsState.Tables[0].Rows[i][4].ToString();
+				}
+			}
+
+			return "";
+		}
+
+	
+		private bool IsDataViewEmpty(DataView dv, int colIndex)
+		{
+			for (int row=0; row<dv.Count; row++)
+				if (dv[row][colIndex] != DBNull.Value)
+					return false;
+
+			return true;
+		}
+
+
+		private SAWorksheet createOneSheet() 
+		{
+			/*
+			 * 1) Round 1
+			 *    Copy blank report template (worksheet[1]).
+			 *    Blank template now becomes worksheet[2].
+			 *    Return worksheet[1] to be populated with data.
+			 * 2) Round 2
+			 *    Copy blank report template, which is now worksheet[2].
+			 *    Blank template now becomes worksheet[3].
+			 *    Return worksheet[2] to be populated with data.
+			 */
+			xlApp.Worksheets[worksheetNameArray.Count].Copy();
+
+			SAWorksheet sheet = xlApp.Worksheets[worksheetNameArray.Count]; 
+			sheet.ShowGridlines = 0;
+
+			/*
+			 * Re-initialize new worksheet
+			 */
+			for (int row = 11; row <= 500; row++)
+				for (int col = 1; col <= 11; col++)
+				{
+					sheet.Cells[row,col].ClearContents();
+                    //sheet.Cells[row,col].Format.Font.Bold = 0;
+				}
+
+			return sheet; 
+		}
+
+		private void SetEstimateForTotalWorksheet(DataSet ds)
+		{
+			SAWorksheet sheet = xlApp.Worksheets[worksheetNameArray.Count]; 
+
+			for (int i=0; i<ds.Tables[0].Rows.Count; i++)
+			{
+				switch(ds.Tables[0].Rows[i][0].ToString().Substring(4))
+				{
+					case "10":	sheet.Cells[11,2].Value = "*"; break;
+					case "11":	sheet.Cells[12,2].Value = "*"; break;
+					case "12":	sheet.Cells[13,2].Value = "*"; break;
+					case "01":	sheet.Cells[14,2].Value = "*"; break;
+					case "02":	sheet.Cells[15,2].Value = "*"; break;
+					case "03":	sheet.Cells[16,2].Value = "*"; break;
+					case "04":	sheet.Cells[17,2].Value = "*"; break;
+					case "05":	sheet.Cells[18,2].Value = "*"; break;
+					case "06":	sheet.Cells[19,2].Value = "*"; break;
+					case "07":	sheet.Cells[20,2].Value = "*"; break;
+					case "08":	sheet.Cells[21,2].Value = "*"; break;
+					case "09":	sheet.Cells[22,2].Value = "*"; break;
+				}
+			}
+
+			sheet.Cells[24,2].Value = "*";
+			sheet.Cells[31,1].Value = "*  Estimated -- prior month data used for one or more state agencies";
+		}
+
+
+		protected override void GetTimeList() 
+		{
+//			
+//			string timeStr = this.TimeIn.Split(new Char[]{','})[0];
+//			string reportHeader = timeStr;
+//			int reportYear = Convert.ToInt32(reportHeader.Substring(0,4));
+//
+//			timeArray = new string[DataColumnNumber];
+//			timeList = "";
+//			for(int i=0;i<DataColumnNumber;i++){
+//				timeArray[i] = reportHeader.Replace(reportYear.ToString(), (reportYear-5+i).ToString());
+//				timeList += timeArray[i] + "," ;
+//			}
+//
+//			timeList = timeList.Remove(timeList.LastIndexOf(","),1);
+		}
+
+
+		protected override void GetLocationList() {
+//			//this.LocationList = "0";
+//			string[] locationIn = this.LocationIn.Split(new Char[] {','});
+//			this.LocationList = locationIn[0].ToString();
+		}
+
+
+		private DataSet GetCommodityGroup(string location, int sqlType)
+		{
+			StringBuilder sql = new StringBuilder(@"
+					SELECT $Columns$
+					FROM VSNCT013R1CommodityList CL
+						 INNER JOIN $DB$..TMeasure016$FY$ M
+								   ON M.LookupId = CL.CommodityCode
+								   AND M.CYMonth BETWEEN CL.CYMonthStart and CL.CYMonthEnd
+								   AND M.CYMonth BETWEEN $CYMonthStart$ AND $CYMonthEnd$
+								   AND M.ElementId IN (16005,16008,16010,16011,16012,16013,16014,16015,16019,16021,16022)
+								   AND M.AgencyId IN
+										(SELECT APFW.AgencyId
+										 FROM TAgency_Program_FormWhen APFW
+										 INNER JOIN TAgency A 
+													ON APFW.AgencyId = A.AgencyId
+													AND APFW.FormId = '152'
+													AND APFW.ProgramId = 'FDPIR'
+													AND APFW.CYMonthStart <= $CYMonthEnd$
+													AND APFW.CYMonthEnd >= $CYMonthStart$
+										 INNER JOIN TState S 
+													ON A.StateId = S.StateId
+													$LocationSQL$
+										)
+						INNER JOIN TAgency A
+								   ON A.AgencyId = M.AgencyId
+						INNER JOIN TState S
+								   ON S.StateId = A.StateId
+                    $OrderBy$
+			");
+
+
+			if (location == "ALL")
+			{
+				switch(sqlType)
+				{
+					case SQL_US_MONTHLY:	 sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, M.CYMonth ");
+											 sql.Replace("$LocationSQL$", "");
+											 sql.Replace("$OrderBy$", "ORDER BY M.CYMonth, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+					case SQL_US_TOTAL:		 sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit ");
+											 sql.Replace("$LocationSQL$", "");
+											 sql.Replace("$OrderBy$", "ORDER BY CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+				}
+			}
+			else if (Convert.ToInt32(location) < 0)	//Region
+			{
+				switch(sqlType)
+				{
+					case SQL_SA_MONTHLY:	 sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, M.AgencyId, M.CYMonth ");
+											 sql.Replace("$LocationSQL$", " AND S.RegionId = " + location.ToString());
+											 sql.Replace("$OrderBy$", "ORDER BY M.AgencyId, M.CYMonth, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+					case SQL_SA_TOTAL:		 sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, M.AgencyId ");
+											 sql.Replace("$LocationSQL$", " AND S.RegionId = " + location.ToString());
+											 sql.Replace("$OrderBy$", "ORDER BY M.AgencyId, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+					case SQL_STATE_MONTHLY:	 sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, S.StateId, M.CYMonth ");
+											 sql.Replace("$LocationSQL$", " AND S.RegionId = " + location.ToString());
+											 sql.Replace("$OrderBy$", "ORDER BY S.StateId, M.CYMonth, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+					case SQL_STATE_TOTAL:	 sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, S.StateId ");
+											 sql.Replace("$LocationSQL$", " AND S.RegionId = " + location.ToString());
+											 sql.Replace("$OrderBy$", "ORDER BY S.StateId, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+					case SQL_REGION_MONTHLY: sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, M.CYMonth ");
+											 sql.Replace("$LocationSQL$", " AND S.RegionId = " + location.ToString());
+											 sql.Replace("$OrderBy$", "ORDER BY M.CYMonth, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+					case SQL_REGION_TOTAL:	 sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit ");
+											 sql.Replace("$LocationSQL$", " AND S.RegionId = " + location.ToString());
+											 sql.Replace("$OrderBy$", "ORDER BY CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											 break;
+				}
+			}
+			else	//State
+			{
+				switch(sqlType)
+				{
+					case SQL_SA_MONTHLY:	sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, M.AgencyId, M.CYMonth ");
+											sql.Replace("$LocationSQL$", " AND S.StateId = " + location.ToString());
+											sql.Replace("$OrderBy$", "ORDER BY M.AgencyId, M.CYMonth, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											break;
+					case SQL_SA_TOTAL:		sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, M.AgencyId ");
+											sql.Replace("$LocationSQL$", " AND S.StateId = " + location.ToString());
+											sql.Replace("$OrderBy$", "ORDER BY M.AgencyId, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											break;
+					case SQL_STATE_MONTHLY:	sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit, M.CYMonth ");
+											sql.Replace("$LocationSQL$", " AND S.StateId = " + location.ToString());
+											sql.Replace("$OrderBy$", "ORDER BY M.CYMonth, CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											break;
+					case SQL_STATE_TOTAL:	sql.Replace("$Columns$", "DISTINCT CL.EntitlementCategoryCode, CL.FoodGroupId, CL.FoodGroupName, CL.CommodityCode, CL.CommodityShortname, CL.PackageSize, CL.MeasureUnit ");
+											sql.Replace("$LocationSQL$", " AND S.StateId = " + location.ToString());
+											sql.Replace("$OrderBy$", "ORDER BY CL.EntitlementCategoryCode, CL.FoodGroupId, CL.CommodityCode");
+											break;
+				}
+			}
+			sql.Replace("$DB$", SqlAccess.SqlDB_Analysis);
+			sql.Replace("$FY$", reportYear.ToString());
+			sql.Replace("$CYMonthStart$", CYMonthStart);
+			sql.Replace("$CYMonthEnd$", CYMonthEnd);
+
+			DataSet ds = SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, sql.ToString());
+			return ds;
+		}
+
+		
+		private DataSet GetForm153IsEstimateData(string location)
+		{
+			StringBuilder sql = new StringBuilder(@"
+					SELECT DISTINCT M.CYMonth
+					FROM $DB$..TMeasure016 M
+					WHERE M.CYMonth BETWEEN $CYMonthStart$ AND $CYMonthEnd$
+					AND M.ElementId IN (16008,16011,16012,16013,16014,16015,16010,16019,16021,16022)
+					AND M.AgencyId IN
+						(SELECT APFW.AgencyId
+						 FROM TAgency_Program_FormWhen APFW
+						      INNER JOIN TAgency A 
+										 ON APFW.AgencyId = A.AgencyId
+										 AND APFW.FormId = '152'
+										 AND APFW.ProgramId = 'FDPIR'
+										 AND APFW.CYMonthStart <= $CYMonthEnd$
+										 AND APFW.CYMonthEnd >= $CYMonthStart$
+							  INNER JOIN TState S 
+										 ON A.StateId = S.StateId
+										 $LocationSQL$
+						)
+					AND ((M.IsSystemEstimate = 1) OR (M.IsUserEstimate = 1))
+					ORDER BY M.CYMonth
+			");
+
+
+			if (location == "ALL")
+			{
+				sql.Replace("$LocationSQL$", "");
+			}
+			else if (Convert.ToInt32(location) < 0)	//Region
+			{
+				sql.Replace("$LocationSQL$", " AND S.RegionId = " + location.ToString());
+			}
+			sql.Replace("$DB$", SqlAccess.SqlDB_Analysis);
+			sql.Replace("$CYMonthStart$", CYMonthStart);
+			sql.Replace("$CYMonthEnd$", CYMonthEnd);
+
+			DataSet ds = SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, sql.ToString());
+			return ds;
+		}                 
+	}
+}

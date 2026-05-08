@@ -1,0 +1,196 @@
+<html>
+	<head>
+		<title>Ndb 8.0 - User Guide - Submission</title>
+		<link href="../../stylesheets/default.css" type="text/css" rel="StyleSheet">
+	</head>
+	<body style="MARGIN: 5px;FONT-SIZE: 68%">
+<h1>4 Databases and Reports</h1>
+The primary function of NDB 8.0 is on-demand reporting. The same sets of reports are available from each data warehouse within NDB by clicking on their tab: Internal, Preload, Public, Greensheets, and Year-End.
+<h3><a name="Internal">Internal</a></h3>
+The Internal database is the most current, and includes submission-level data.
+<h3><a name="Preload">Preload</a></h3>
+Preload is a subset of Internal data that is “releasable,” to be verified before public dissemination.
+<h3><a name="Public">Public</a></h3>
+The Public database is migrated from Preload after verification.
+<h3><a name="Greensheets">Greensheets</a></h3>
+Greensheets data is...
+<h3><a name="YearEnd">YearEnd</a></h3>
+The Year End database is a snapshot of the data that is made for year-end reporting.
+
+<h2><a name="Common">4.1 Common Characteristics</a></h2>
+<br><br><img src="images/Database_02.png"><br><br>
+Each reporting database tab includes the same options:
+
+The Manifest describes when the database was last updated, and how current is its data. The Release Notes provide other details. Links are provided to prior months’ Release Notes.<br><br>
+
+All reports require the selection of a Location, a Time, or one or more Elements; at least two out of three are usually available to select.
+
+<li>The custom-element, state-level (SC) reports provide the most flexibility. Several accommodate as many as 21 specified reporting elements.
+
+<li>The fixed-element (SF) reports have their elements pre-specified. The user chooses the time and location.
+
+<li>The custom-element, sub-state-level (SS) reports are very similar to the SC reports, except that they report on individual grantees (below the state level).
+
+<li>The Key Data (KD) reports have predefined elements, and most provide a choice of locations and times.<br><br>
+
+Last, NDB 8.0 provides the ability to save specifications for a report for later use.
+
+After the menu for a specific report type is selected, the system shows a sample of each report whenever the mouse cursor “hovers” over its name.
+
+After all of the criteria for the report are complete, click the “Get Report” button. The output opens in a new window as an Excel workbook with one or more tabs.
+
+<h2><a name="Report Criteria">4.2 Report Criteria</a></h2>
+<br><br><img src="images/Database_03.png"><br><br>
+Each report selection page lists the criteria needed on the right: Location, Time, or Element. As criteria are selected, they are listed here, and the box on the <img src="images/Database_04.png">corresponding tab is checked. A small box <img src="images/Database_05.png"> appears to the right of each choice. Clicking the small box deletes that selection.<br><br>
+
+All selection criteria in NDB 8.0 are listed within “selection trees.” These trees are very similar to the folder trees in Windows Explorer. Each tree branch expands, down to the lowest level, and more than one branch can be open at one time.<br><br>
+
+For a given report, there are two or three tabs on which to make selections: Location, Time, and Element. The tabs may be completed in any order. All listed tree items that appear in blue in a browser window are valid links, and should be clicked to make a choice. Clicking on the box beside a folder expands it or closes it. An icon with a circle shows at the lowest level.<br><br>
+
+<img src="images/Database_09.png"><br><br>
+At the top of the Location tree is the entire United States. Below it are the FNS regions, which expand to each region’s states, and (for some reports) individual grantees. All items in this menu are clickable, so the same report may be run for a state, a region, or the entire United States.<br><br>
+
+<img src="images/Database_10.png"><br><br>
+The Time tree lists the years from 1989 to the present. Years can expand, either to months, or to quarters and then months. When reporting on FNS-366A submissions for the current year, a checkbox allows reporting of the 366A future-year forecast data.<br><br>
+
+Although not all data was collected by FNS as far back as 1989, all years are always available for selection. It is often helpful to check the form’s history when a report produces unexpected results.<br><br>
+
+<img src="images/Database_11.png"><br><br>
+Reporting Elements are central to NDB, and NDB Version 8.0 increases the number of available elements to more than 4,500. Elements can be selected by FNS form as well as by program, and either way, the tree expands further to display more-specific elements. Some forms expand further for selection by row and column. Expand each level to “drills down” to lower-level elements.<br><br>
+
+Selectable elements are links, shown by most browsers in blue, and the lowest-level elements are indicated by a different icon: and are followed by a  question mark. Clicking on the question mark <img src="images/Database_12.png"> opens a new window that displays the element’s definition and notes.<br><br>
+
+As shown in the example at right, most of the same elements can be found both by form and by program, though this is not always the case. In addition, some categories are selectable but are not the lowest level: They summarize the elements below them in the tree.<br><br>
+
+For reports that accept more than a single element, as many as 21 selections may be listed on the right side, with two or three icons beside each. Clicking on the up <img src="images/Database_13.png"> or down <img src="images/Database_14.png"> arrow moves the selection up or down in the list (and changes their order in the report), while clicking on the box <img src="images/Database_05.png"> removes it.<br><br>
+
+<h2><a name="SC">4.3 Custom-Element State-Level Reports (SC)</a></h2>
+<br><br><img src="images/Database_15.png"><br><br>
+The custom-element reports are listed below. They are produced in an Excel workbook.<br><br>
+
+  <table width="95%" border="0" style="border-style:solid;border-width:2px;border-color:black">
+	  <tr style="border-style:solid">
+		  <th bgcolor="#999999" style="font-weight:bold;color:white;" width="50px">SC</th>
+			<th bgcolor="#999999" style="font-weight:bold;color:white;">Report Description</th>
+		</tr>
+	  <tr><td bgcolor="#dddddd">1</td><td bgcolor="#dddddd">Specify up to 21 elements for a given month, for a state or region.</td></tr>
+	  <tr><td bgcolor="#dddddd">1S</td><td bgcolor="#dddddd">Specify up to 21 elements for a given month, to sub-state level.</td></tr>
+	  <tr><td bgcolor="#dddddd">2</td><td bgcolor="#dddddd">Specify up to 21 elements: annual summary for a given year, at state level.</td></tr>
+	  <tr><td bgcolor="#dddddd">2S</td><td bgcolor="#dddddd">Specify up to 21 elements: annual summary for a given year, to sub-state level.</td></tr>
+	  <tr><td bgcolor="#dddddd">3</td><td bgcolor="#dddddd">Specify up to 21 elements for a given period for all states, listed by region.</td></tr>
+	  <tr><td bgcolor="#dddddd">4</td><td bgcolor="#dddddd">Specify up to 21 elements for a given period for all states.</td></tr>
+	  <tr><td bgcolor="#dddddd">5</td><td bgcolor="#dddddd">Single-element annual summary for a given year for all states, listed by region.</td></tr>
+	  <tr><td bgcolor="#dddddd">6</td><td bgcolor="#dddddd">Single-element annual summary for a given year for all states.</td></tr>
+	  <tr><td bgcolor="#dddddd">7</td><td bgcolor="#dddddd">Single-element trend analysis for a given period for all states, listed by region.</td></tr>
+	  <tr><td bgcolor="#dddddd">8</td><td bgcolor="#dddddd">Single-element trend analysis for a given period for all states, listed alphabetically.</td></tr>
+	  <tr><td bgcolor="#dddddd">9</td><td bgcolor="#dddddd">Single-element trend analysis for a given month for all regions.</td></tr>
+	  <tr><td bgcolor="#dddddd">10</td><td bgcolor="#dddddd">Single-element monthly change analysis for a given set of months for all states.</td></tr>
+	  <tr><td bgcolor="#dddddd">11</td><td bgcolor="#dddddd">Single-element monthly change analysis for a given set of months for all states, listed by region.</td></tr>
+	</table>
+
+
+<h2><a name="SF">4.4 Fixed-Element Reports (SF)</a></h2>
+<br><br><img src="images/Database_16.png"><br><br>
+
+The fixed-element reports are listed below. They are produced in an Excel workbook.<br><br>
+
+  <table width="95%" border="0" style="border-style:solid;border-width:2px;border-color:black">
+	  <tr style="border-style:solid">
+		  <th bgcolor="#999999" style="font-weight:bold;color:white;">SF</th>
+			<th bgcolor="#999999" style="font-weight:bold;color:white;">Report Description</th>
+		</tr>
+	  <tr><td bgcolor="#dddddd">1</td><td bgcolor="#dddddd">Birdseye Report for a given month, for a state or region.</td></tr>
+	  <tr><td bgcolor="#dddddd">2</td><td bgcolor="#dddddd">Summary of all programs for a given month, for a state or region.</td></tr>
+	  <tr><td bgcolor="#dddddd">3</td><td bgcolor="#dddddd">Annual summary of all programs for a given year, for a state or region.</td></tr>
+	  <tr><td bgcolor="#dddddd">4</td><td bgcolor="#dddddd">Summary of all programs for given period, for all regions, and US total.</td></tr>
+	  <tr><td bgcolor="#dddddd">5</td><td bgcolor="#dddddd">Summary of all programs for given period, for all states within a region.</td></tr>
+	  <tr><td bgcolor="#dddddd">6</td><td bgcolor="#dddddd">Key Data Birdseye Report for a given month, for a state or region.</td></tr>
+	  <tr><td bgcolor="#dddddd">7</td><td bgcolor="#dddddd">PCIMS Report for a given year, for a state or region.</td></tr>
+  </table>
+
+
+<h2><a name="SS">4.5 Custom-Element Sub-State-Level Reports (SS)</a></h2>
+<br><br><img src="images/Database_17.png"><br><br>
+
+The custom-element sub-state-level reports are listed below. They are produced in an Excel workbook.<br><br>
+
+  <table width="95%" border="0" style="border-style:solid;border-width:2px;border-color:black">
+	  <tr style="border-style:solid">
+		  <th bgcolor="#999999" style="font-weight:bold;color:white;" width="50px">SS</th>
+			<th bgcolor="#999999" style="font-weight:bold;color:white;">Report Description</th>
+		</tr>
+	  <tr><td bgcolor="#dddddd">1</td><td bgcolor="#dddddd">Specify up to 21 elements: monthly annual summary for a given year, for all agencies, listed by region.</td></tr>
+	  <tr><td bgcolor="#dddddd">2</td><td bgcolor="#dddddd">Specify up to 21 elements: for a given period, for all agencies by region.</td></tr>
+	  <tr><td bgcolor="#dddddd">3</td><td bgcolor="#dddddd">Single-element trend analysis for a given period, for all agencies, listed by region.</td></tr>
+		<tr><td bgcolor="#dddddd">4</td><td bgcolor="#dddddd">Single-element cross-section sensitivity analysis for a given period, for all agencies, listed by region and a specified change threshold.</td></tr>
+	  <tr><td bgcolor="#dddddd">5</td><td bgcolor="#dddddd">Single-element continuous sensitivity analysis for a given period, for all agencies, listed by region.</td></tr>
+	  <tr><td bgcolor="#dddddd">6</td><td bgcolor="#dddddd">Single-element monthly annual summary for a given year, for all agencies in state order.</td></tr>
+	  <tr><td bgcolor="#dddddd">7</td><td bgcolor="#dddddd">Specify up to 21 elements for a given period, for all agencies in state order.</td></tr>
+	  <tr><td bgcolor="#dddddd">8</td><td bgcolor="#dddddd">Single-element trend analysis for a given period, for all agencies, listed by state.</td></tr>
+	</table>
+
+<h2><a name="KD">4.6 Key Data Reports (KD)</a></h2>
+The Key Data reports are listed below. They are produced in an Excel workbook. All reports are for a specific year, and a state, region, or the U.S. The KDALL option creates a workbook with each report in a separate, tabbed spreadsheet.<br><br>
+
+  <table width="95%" border="0" style="border-style:solid;border-width:2px;border-color:black">
+	  <tr style="border-style:solid">
+		  <th bgcolor="#999999" style="font-weight:bold;color:white;" width="50px">KD</th>
+			<th bgcolor="#999999" style="font-weight:bold;color:white;">Report Description</th>
+		</tr>
+	  <tr><td bgcolor="#dddddd">ALL</td><td bgcolor="#dddddd">Contains all reports, in an Excel workbook.</td></tr>
+	  <tr><td bgcolor="#dddddd">1</td><td bgcolor="#dddddd">Total FNS Costs—All Programs.</td></tr>
+	  <tr><td bgcolor="#dddddd">2</td><td bgcolor="#dddddd">Food Stamp Program (Excludes Puerto Rico).</td></tr>
+	  <tr><td bgcolor="#dddddd">3</td><td bgcolor="#dddddd">School Program Operations—October Data.</td></tr>
+	  <tr><td bgcolor="#dddddd">4</td><td bgcolor="#dddddd">National School Lunch Program—Participation and Lunches Served.</td></tr>
+	  <tr><td bgcolor="#dddddd">5</td><td bgcolor="#dddddd">National School Lunch Program—Total Lunches Served.</td></tr>
+	  <tr><td bgcolor="#dddddd">6</td><td bgcolor="#dddddd">National School Lunch Program—Program Cost.</td></tr>
+	  <tr><td bgcolor="#dddddd">7</td><td bgcolor="#dddddd">Commodity Schools.</td></tr>
+	  <tr><td bgcolor="#dddddd">8</td><td bgcolor="#dddddd">School Breakfast Program—Participation and Breakfasts Served.</td></tr>
+	  <tr><td bgcolor="#dddddd">9</td><td bgcolor="#dddddd">School Breakfast Program—Program Totals.</td></tr>
+	  <tr><td bgcolor="#dddddd">10</td><td bgcolor="#dddddd">School Breakfast Program—Program Costs ($).</td></tr>
+	  <tr><td bgcolor="#dddddd">11</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Homes and Centers.</td></tr>
+	  <tr><td bgcolor="#dddddd">12</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Type of Centers.</td></tr>
+	  <tr><td bgcolor="#dddddd">13a</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Type of Meal Served: Homes & Centers.</td></tr>
+	  <tr><td bgcolor="#dddddd">13b</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Type of Meal Served: Breakfasts & Lunches.</td></tr>
+	  <tr><td bgcolor="#dddddd">13c</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Type of Meal Served: Suppers & Snacks.</td></tr>
+	  <tr><td bgcolor="#dddddd">13d</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Type of Meal Served: Totals.</td></tr>
+	  <tr><td bgcolor="#dddddd">14</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Type of Meal Payment.</td></tr>
+	  <tr><td bgcolor="#dddddd">15a</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Child Care Program Cost.</td></tr>
+	  <tr><td bgcolor="#dddddd">15b</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Adult Care Total Meals Served.</td></tr>
+	  <tr><td bgcolor="#dddddd">15c</td><td bgcolor="#dddddd">Child and Adult Care Food Program—Adult Care Participation and Cost.</td></tr>
+	  <tr><td bgcolor="#dddddd">15d</td><td bgcolor="#dddddd">Child and Adult Care Food Program (Summary).</td></tr>
+	  <tr><td bgcolor="#dddddd">16a</td><td bgcolor="#dddddd">Summer Food Service Program—Type of Meal Served.</td></tr>
+	  <tr><td bgcolor="#dddddd">16b</td><td bgcolor="#dddddd">Summer Food Service Program—Program Cost.</td></tr>
+	  <tr><td bgcolor="#dddddd">17</td><td bgcolor="#dddddd">Child Nutrition Programs—Cash Payments.</td></tr>
+	  <tr><td bgcolor="#dddddd">18</td><td bgcolor="#dddddd">Child Nutrition Programs—Total FNS Cost.</td></tr>
+	  <tr><td bgcolor="#dddddd">19</td><td bgcolor="#dddddd">Special Milk Program—Half Pints Served Per Month.</td></tr>
+	  <tr><td bgcolor="#dddddd">20</td><td bgcolor="#dddddd">Special Milk Program—Program Totals.</td></tr>
+	  <tr><td bgcolor="#dddddd">21</td><td bgcolor="#dddddd">Special Supplemental Nutrition Program (WIC).</td></tr>
+	  <tr><td bgcolor="#dddddd">22</td><td bgcolor="#dddddd">Commodity Supplemental Food Program (CSFP).</td></tr>
+	  <tr><td bgcolor="#dddddd">23</td><td bgcolor="#dddddd">Food Donation Program—Food Distribution Program on Indian Reservations (IR).</td></tr>
+	  <tr><td bgcolor="#dddddd">24</td><td bgcolor="#dddddd">Nutrition Services Incentive Program (formerly NPE)—No longer collected by FNS</td></tr>
+	  <tr><td bgcolor="#dddddd">25a</td><td bgcolor="#dddddd">FNS Commodity Distribution Entitlements—Food and Cash-In-Lieu.</td></tr>
+	  <tr><td bgcolor="#dddddd">25b</td><td bgcolor="#dddddd">FNS Commodity Distribution Entitlements—Food and Cash-In-Lieu.</td></tr>
+	  <tr><td bgcolor="#dddddd">26</td><td bgcolor="#dddddd">Total FNS and USDA Commodity Distribution Entitlements.</td></tr>
+	  <tr><td bgcolor="#dddddd">27a</td><td bgcolor="#dddddd">USDA Surplus Commodities (Bonus & TEFAP Foods)—Federal Cost: CN & SF Programs.</td></tr>
+	  <tr><td bgcolor="#dddddd">27b</td><td bgcolor="#dddddd">USDA Surplus Commodities (Bonus & TEFAP Foods)—Federal Cost.</td></tr>
+	  <tr><td bgcolor="#dddddd">28</td><td bgcolor="#dddddd">Total USDA Donated Foods—Entitlements, Bonus Commodities and TEFAP Foods.</td></tr>
+	  <tr><td bgcolor="#dddddd">29a</td><td bgcolor="#dddddd">USDA Expenditures—All Programs.</td></tr>
+	  <tr><td bgcolor="#dddddd">29b</td><td bgcolor="#dddddd">USDA Expenditures—All Programs, Continued.</td></tr>
+	  <tr><td bgcolor="#dddddd">29c</td><td bgcolor="#dddddd">USDA Expenditures—All Programs, Continued.</td></tr>
+	</table>
+
+
+
+
+&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;<p>&nbsp;<p>&nbsp;<p>&nbsp;
+<p>&nbsp;
+<p>&nbsp;
+<p>
+
+	</body>
+</html>
+

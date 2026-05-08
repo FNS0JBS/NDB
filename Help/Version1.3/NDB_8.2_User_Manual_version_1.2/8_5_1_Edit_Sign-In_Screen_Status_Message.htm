@@ -1,0 +1,124 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="generator" content="Adobe RoboHelp 2015" />
+<meta name="OriginalFile" content="NDB_8.2_User_Manual_version_1.3.docx" />
+<title>8.5.1 Edit Sign-In Screen Status Message</title>
+<link rel="stylesheet" href="NDB_8.2_User_Manual_version_1.3.css" type="text/css" />
+<link rel="stylesheet" href="../RHStyleMapping.css" type="text/css" />
+<script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript" src="../whver.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whlang.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js" charset="utf-8"></script>
+
+</head>
+<body link="blue" vlink="purple"><script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.gbWhTopic)
+{
+	var strUrl = document.location.href;
+	var bc = 0;
+	var n = strUrl.toLowerCase().indexOf("bc-");
+	if(n != -1)
+	{
+		document.location.replace(strUrl.substring(0, n));
+		bc = strUrl.substring(n+3);
+	}
+
+	if (window.addTocInfo)
+	{
+	addTocInfo("8.0 Administration\n8.5 Utilities\n8.5.1 Edit Sign-In Screen Status Message");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	
+	document.write("<p style=\"text-align:right\"> ");
+AddMasterBreadcrumbs("../index.htm", "", ">", "Home", "1_0_Introduction.htm");
+document.write("<a href=\"8_0_Administration.htm\">8.0 Administration<\/a> > <a href=\"8_5_Utilities.htm\">8.5 Utilities<\/a> > 8.5.1 Edit Sign-In Screen Status Message<\/p>");
+
+}
+else
+	if (window.gbIE4)
+		document.location.reload();
+
+onLoadHandler = function()
+{
+  if (window.setRelStartPage)
+	{
+	setTimeout("setRelStartPage('../index.htm');", 1)
+
+    setTimeout("UpdateBreadCrumbsMarker();", 1);
+	}
+}
+
+if (window.addEventListener){  
+	window.addEventListener('load', onLoadHandler, false);   
+} else if (window.attachEvent){  
+	window.attachEvent('onload', onLoadHandler);  
+}
+
+function onSetStartPage()
+{
+  autoSync(1);
+  sendSyncInfo();
+  sendAveInfoOut();
+}
+//-->
+//]]></script>
+<script type="text/javascript" src="../ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<p class="WD_Heading3">8.5.1<span style=" font:7.0pt 'Times New Roman';"><font size="1" style="font-size:7pt;">&#160;&#160;&#160;&#160;&#160;&#160;</font></span> Edit Sign-In Screen Status Message</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The <a href="javascript:TextPopup(this)" id="HotSpot25079" class="glossterm">NDB</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot25079', 'POPUP25079');
+//]]></script><span class="glosstext" id="POPUP25079" style="display: none;"> National Data Bank</span> 8.2 Sign-In screen contains a message block that informs application users of the latest status of NDB’s nightly data load, as shown below.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;"><img border="0" width="830" height="290" src="image301.jpg" alt="" /></p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The <b><span style=" font-family:'Verdana' ,'sans-serif';">Edit Sign-In Screen Status Message</span></b> utility page, available under the Admin/Utilities menu and shown below, allows system administrators to edit the message text that appears in the message block.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;"><img border="0" width="822" height="466" src="image303.jpg" alt="" /></p>
+<p class="WD_Normal" style=" margin-bottom:6.0pt;">When the NDB data load is being successfully completed every night, under normal circumstances, system administrators should perform the following tasks: Click on the <img border="0" width="95" height="25" src="image304.jpg" alt="" />&#160;box to clear all textboxes and select <img border="0" width="75" height="19" src="image306.jpg" alt="" />, and click <span style=" font-size:6.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:6pt;"><img border="0" width="95" height="25" src="image307.jpg" alt="" /></font></span>.&#160; When the system administrator does these actions, the system automatically refreshes the text message shown on the Sign-In page to indicate successful nightly data load.&#160;</p>
+<p class="WD_Normal" style=" margin-bottom:6.0pt;">If the Normal setting is saved with message text in the textboxes, then the system treats the text as a static, customized message, which will display as is until administrators change it.&#160; Saving the Normal option with all textboxes cleared enables the default status message to display on the Sign-In page with all date values automatically filled in.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">In the event NDB data load fails due to unforeseen circumstances, administrators can select <img border="0" width="141" height="23" src="image309.jpg" alt="" />, edit the default error message in the textboxes if desired, and <span style=" font-size:6.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:6pt;"><img border="0" width="95" height="25" src="image307.jpg" alt="" /></font></span><span style=" font-size:6.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:6pt;">&#160;</font></span>the “error” setting.&#160; The Error message displays on the Sign-In page to inform application users of data errors.&#160; Note that the error message text set via the “Data Load Error” option is static, thus administrators should update the message text regularly in order to keep the information current.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">Administrators can select <img border="0" width="140" height="23" src="image311.jpg" alt="" />when issues are resolved and NDB nightly data load resumes normal operation.&#160; Similar to selecting the other two radio buttons, pre-defined message text appears in the textboxes, and administrators can edit and then save the text.&#160; Message text set via the “Data Load Fixed” option is static, so administrators should switch the setting to “Normal” (usually after a day) to activate the automated status message for normal condition.</p>
+<script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+
+
+highlightSearch();
+//-->
+//]]></script>
+</body>
+</html>

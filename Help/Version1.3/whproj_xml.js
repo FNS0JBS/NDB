@@ -1,0 +1,1 @@
+gXMLBuffer ="<?xml version='1.0' encoding='utf-8' ?>  <project homepage=\"NDB_8.2_User_Manual_version_1.2/1_0_Introduction.htm\" langid=\"1033\" datapath=\"whxdata\" toc=\"whtoc.xml\" fts=\"whfts.xml\" glossary=\"whglo.xml\" brs=\"whbrs.xml\" >  </project>";

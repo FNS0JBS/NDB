@@ -1,0 +1,133 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="generator" content="Adobe RoboHelp 2015" />
+<meta name="OriginalFile" content="NDB_8.2_User_Manual_version_1.3.docx" />
+<title>2.3 Data Flow</title>
+<link rel="stylesheet" href="NDB_8.2_User_Manual_version_1.3.css" type="text/css" />
+<link rel="stylesheet" href="../RHStyleMapping.css" type="text/css" />
+<script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript" src="../whver.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whlang.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js" charset="utf-8"></script>
+
+</head>
+<body link="blue" vlink="purple"><script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.gbWhTopic)
+{
+	var strUrl = document.location.href;
+	var bc = 0;
+	var n = strUrl.toLowerCase().indexOf("bc-");
+	if(n != -1)
+	{
+		document.location.replace(strUrl.substring(0, n));
+		bc = strUrl.substring(n+3);
+	}
+
+	if (window.addTocInfo)
+	{
+	addTocInfo("2.0 Overview\n2.3 Data Flow");
+addAvenueInfo("Untitled","NDB_8.2_User_Manual_version_1.2/2_2_Logical.htm","NDB_8.2_User_Manual_version_1.2/3_0_Databases_And_Reports.htm");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	
+	document.write("<p style=\"text-align:right\"> ");
+AddMasterBreadcrumbs("../index.htm", "", ">", "Home", "1_0_Introduction.htm");
+document.write("<a href=\"2_0_Overview.htm\">2.0 Overview<\/a> > 2.3 Data Flow<\/p>");
+
+}
+else
+	if (window.gbIE4)
+		document.location.reload();
+
+onLoadHandler = function()
+{
+  if (window.setRelStartPage)
+	{
+	setTimeout("setRelStartPage('../index.htm');", 1)
+
+    setTimeout("UpdateBreadCrumbsMarker();", 1);
+	}
+}
+
+if (window.addEventListener){  
+	window.addEventListener('load', onLoadHandler, false);   
+} else if (window.attachEvent){  
+	window.attachEvent('onload', onLoadHandler);  
+}
+
+function onSetStartPage()
+{
+  autoSync(1);
+  sendSyncInfo();
+  sendAveInfoOut();
+}
+//-->
+//]]></script>
+<script type="text/javascript" src="../ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<p class="WD_Heading2">2.3<span style="font:7.0pt 'Times New Roman';"><font size="1" style="font-size:7pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</font></span> Data Flow</p>
+<p class="WD_Normal" style="margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in;">Figure 3 depicts the detailed data flows among the individual databases that comprise <a href="javascript:TextPopup(this)" id="HotSpot40497" class="glossterm">NDB</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot40497', 'POPUP40497');
+//]]></script><span class="glosstext" id="POPUP40497" style="display: none;"> National Data Bank</span> 8.2.  The data originate in <a href="javascript:TextPopup(this)" id="HotSpot11284" class="glossterm">FPRS</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot11284', 'POPUP11284');
+//]]></script><span class="glosstext" id="POPUP11284" style="display: none;"> Food Programs Reporting System; developed to replace FSPIIS and SNPIIS.</span> server and are loaded daily to the database named <b><span style=" font-family:'Arial' ,'sans-serif';">FPRS</span></b> in NDB server.&#160; These data, already in a relational structure, are loaded into database <b><span style=" font-family:'Arial' ,'sans-serif';">D2I</span></b>.</p>
+<p class="WD_Normal" style=" margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in;">From there, the data flows to the integrated data warehouses, which use a “star” structure.&#160; The first data warehouse, <b><span style=" font-family:'Arial' ,'sans-serif';">S1</span></b>, contains a restructured subset of most of the data contained in <b><span style=" font-family:'Arial' ,'sans-serif';">D2I</span></b>, plus external data from other Government sources.&#160; Estimated submissions for <b><span style=" font-family:'Arial' ,'sans-serif';">S1</span></b> are created at this point, and they are used for planning until the actual submissions override them.&#160; Up to this point, only budget analysts have access to this information.</p>
+<p class="WD_Normal" style=" margin-top:12.0pt; margin-right:0in; margin-bottom:3.0pt; margin-left:0in;">The second data warehouse, <b><span style=" font-family:'Arial' ,'sans-serif';">S2</span></b>, holds the “<a href="javascript:TextPopup(this)" id="HotSpot60867" class="glossterm">Preload</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot60867', 'POPUP60867');
+//]]></script><span class="glosstext" id="POPUP60867" style="display: none;"> This NDB database provides access to preliminary data that has been certified by the State Agencies and posted by the Regional Offices.&#160; The database is mainly used by authorized Budget and Program Staff to review and evaluate data accuracy prior to releasing the data to the Public Use database.</span>” database.  It contains a smaller subset of <a href="javascript:TextPopup(this)" id="HotSpot25387" class="glossterm">submission</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot25387', 'POPUP25387');
+//]]></script><span class="glosstext" id="POPUP25387" style="display: none;"> A reporting form from a grantee for a particular program and reporting period, sent through FPRS, and posted to NDB.&#160; There may be several revisions for a given submission.</span> data, but the same reporting elements as <b><span style=" font-family:'Arial' ,'sans-serif';">S1</span></b>.  The Preload database is used by a small set of users to verify the accuracy of the submitted data.  Once the verification is complete, the verified Preload data are then used to update, S3, <a href="javascript:TextPopup(this)" id="HotSpot41737" class="glossterm">Public Use</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot41737', 'POPUP41737');
+//]]></script><span class="glosstext" id="POPUP41737" style="display: none;"> Data in this NDB database is releasable to the general public.&#160; It is the official source of Food and Nutrition Service (FNS) participation and program data submitted by grantees.</span> database, which is available to the rest of <a href="javascript:TextPopup(this)" id="HotSpot11165" class="glossterm">FNS</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot11165', 'POPUP11165');
+//]]></script><span class="glosstext" id="POPUP11165" style="display: none;"> Food and Nutrition Service is an agency of USDA, with 1 national headquarters, 7 regional, and 59 field offices.&#160;&#160; Includes the Supplemental Nutrition Assistance Program (SNAP), Food Distribution Program, Child Nutrition Programs, and Women, Infants and Children (WIC) Program.</span>.</p>
+<p class="WD_Normal" style=" margin-top:12.0pt; margin-right:0in; margin-bottom:6.0pt; margin-left:0in;"><img border="0" width="830" height="628" src="image010.jpg" alt="SystemOverview NDB8" /></p>
+<p class="WD_Caption" style=" margin-top:6.0pt;"><a name="Figure_3_NDB_8_2_Logical" id="Figure_3_NDB_8_2_Logical"><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">Figure</font></span></a> <span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">3</font></span><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">: NDB 8.2 Logical Databases and Data Migration</font></span><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;"></font></span></p>
+<b><span style=" font-size:14.0pt; font-family:'Times New Roman' ,'serif'; text-transform:uppercase;"><font size="4" style="font-size:14pt;"><br clear="all" /></font></span></b>
+<script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+
+
+highlightSearch();
+//-->
+//]]></script>
+</body>
+</html>

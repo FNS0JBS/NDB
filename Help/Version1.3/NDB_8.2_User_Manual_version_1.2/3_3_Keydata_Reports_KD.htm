@@ -1,0 +1,490 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="generator" content="Adobe RoboHelp 2015" />
+<meta name="OriginalFile" content="NDB_8.2_User_Manual_version_1.3.docx" />
+<title>3.3 Keydata Reports (KD)</title>
+<link rel="stylesheet" href="NDB_8.2_User_Manual_version_1.3.css" type="text/css" />
+<link rel="stylesheet" href="../RHStyleMapping.css" type="text/css" />
+<script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript" src="../whver.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whlang.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js" charset="utf-8"></script>
+
+</head>
+<body link="blue" vlink="purple"><script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.gbWhTopic)
+{
+	var strUrl = document.location.href;
+	var bc = 0;
+	var n = strUrl.toLowerCase().indexOf("bc-");
+	if(n != -1)
+	{
+		document.location.replace(strUrl.substring(0, n));
+		bc = strUrl.substring(n+3);
+	}
+
+	if (window.addTocInfo)
+	{
+	addTocInfo("3.0 Databases And Reports\n3.3 Keydata Reports (KD)");
+addAvenueInfo("Untitled","NDB_8.2_User_Manual_version_1.2/3_2_2_Recall_Saved_Specs.htm","NDB_8.2_User_Manual_version_1.2/3_4_Standard_Fixed-Element_Reports_SF.htm");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	
+	document.write("<p style=\"text-align:right\"> ");
+AddMasterBreadcrumbs("../index.htm", "", ">", "Home", "1_0_Introduction.htm");
+document.write("<a href=\"3_0_Databases_And_Reports.htm\">3.0 Databases And Reports<\/a> > 3.3 Keydata Reports (KD)<\/p>");
+
+}
+else
+	if (window.gbIE4)
+		document.location.reload();
+
+onLoadHandler = function()
+{
+  if (window.setRelStartPage)
+	{
+	setTimeout("setRelStartPage('../index.htm');", 1)
+
+    setTimeout("UpdateBreadCrumbsMarker();", 1);
+	}
+}
+
+if (window.addEventListener){  
+	window.addEventListener('load', onLoadHandler, false);   
+} else if (window.attachEvent){  
+	window.attachEvent('onload', onLoadHandler);  
+}
+
+function onSetStartPage()
+{
+  autoSync(1);
+  sendSyncInfo();
+  sendAveInfoOut();
+}
+//-->
+//]]></script>
+<script type="text/javascript" src="../ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<p class="WD_Heading2">3.3<span style=" font:7.0pt 'Times New Roman';"><font size="1" style="font-size:7pt;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</font></span> <a href="javascript:TextPopup(this)" id="HotSpot26815" class="glossterm">Keydata</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot26815', 'POPUP26815');
+//]]></script><span class="glosstext" id="POPUP26815" style="display: none;"> There are 42 predefined Key Data Reports in NDB 8.2</span> Reports (KD)</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;"><img border="0" width="376" height="722" src="image048.jpg" alt="KDReportsMenu_20090903_v1.jpg" /></p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The Keydata reports shown above are described in Table 1, below.&#160; They are produced in an Excel workbook.&#160; All reports are for a specific year, and a state, region, or the U.S.&#160; The <b><span style=" font-family:'Verdana' ,'sans-serif';">KDALL</span></b> option creates a workbook with each report in a separate, tabbed spreadsheet. For the database <b><span style=" font-family:'Verdana' ,'sans-serif';"><a href="javascript:TextPopup(this)" id="HotSpot40751" class="glossterm">Public Use</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot40751', 'POPUP40751');
+//]]></script><span class="glosstext" id="POPUP40751" style="display: none;"> Data in this NDB database is releasable to the general public.&#160; It is the official source of Food and Nutrition Service (FNS) participation and program data submitted by grantees.</span></span></b>, we have two tabs for KD Reports (ALL <a href="javascript:TextPopup(this)" id="HotSpot28922" class="glossterm">FY</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot28922', 'POPUP28922');
+//]]></script><span class="glosstext" id="POPUP28922" style="display: none;"> Fiscal Year.&#160; For the Federal Government, October 1 of a year to September 30 of the following year, e.g., FY 2004 is October 1, 2003-September 30, 2004.&#160; Sometimes referred to as Program Year</span>), through which each KD report generated will have the data for all the fiscal years starting from 1989 and for the whole United States.</p>
+<span style=" font-size:12.0pt; font-family:'Times New Roman' ,'serif';"><font size="3" style="font-size:12pt;"><br clear="all" /></font></span>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">&#160;</p>
+<table border="1" cellspacing="0" cellpadding="0" style=" margin-left:5.4pt; border:none;">
+<thead>
+<tr>
+<td width="837" colspan="2" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:solid windowtext 1.0px; border-bottom:solid windowtext 1.0px; width:502.2pt; background:silver; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><b><span style=" font-family:'Arial' ,'sans-serif';">Keydata Reports</span></b></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; background:silver; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><b><span style=" font-family:'Arial' ,'sans-serif';">KD</span></b></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; background:silver; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><b><span style=" font-family:'Arial' ,'sans-serif';">Report Description</span></b></p>
+</td>
+</tr>
+</thead>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KDALL</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Contains all Keydata reports, in an Excel workbook</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD1</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Total <a href="javascript:TextPopup(this)" id="HotSpot20758" class="glossterm">FNS</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot20758', 'POPUP20758');
+//]]></script><span class="glosstext" id="POPUP20758" style="display: none;"> Food and Nutrition Service is an agency of USDA, with 1 national headquarters, 7 regional, and 59 field offices.&#160;&#160; Includes the Supplemental Nutrition Assistance Program (SNAP), Food Distribution Program, Child Nutrition Programs, and Women, Infants and Children (WIC) Program.</span> Costs – All Programs</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD2/KD2a</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Supplemental Nutrition Assistance Program. (Excludes Puerto Rico)</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD3</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">School Program Operations – October Data</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD4</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">National School Lunch Program – Participation and Lunches Served</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD5</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">National School Lunch Program – Total Lunches Served</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD6</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">National School Lunch Program – Program Cost</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD7</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Commodity Schools</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD8</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">School Breakfast Program – Participation and Breakfasts Served</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD9</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">School Breakfast Program – Program Totals</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD10</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">School Breakfast Program – Program Cost ($)</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD11</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Child Care Homes and Centers</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD12</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Child Care Type of Centers</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD13a</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Child Care Type of Meal Served: Homes &amp; Centers</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD13b</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program - Child Care Type of Meal Served: Breakfasts &amp; Lunches</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD13c</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">
+    Child and Adult Care Food Program – Child Care Type of Meal Served: Suppers &amp; 
+    Supplements</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD13d</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Child Care Type of Meal Served: Totals</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD14</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Child Care Type of Meal Payment</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD15a</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Child Care Program Cost</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD15b</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Adult Care Total Meals Served</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD15c</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program – Adult Care Participation and Cost</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD15d</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child and Adult Care Food Program (Summary)</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD16a</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Summer Food Service Program – Type of Meal Served</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD16b</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Summer Food Service Program – Program Cost</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD17</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child Nutrition Programs – Cash Payments</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD18</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Child Nutrition Programs – Total FNS Cost</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD19</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Special Milk Program – Half Pints Served Per Month</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD20</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Special Milk Program – Program Totals</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD21</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Special Supplemental Nutrition Program (<a href="javascript:TextPopup(this)" id="HotSpot15776" class="glossterm">WIC</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot15776', 'POPUP15776');
+//]]></script><span class="glosstext" id="POPUP15776" style="display: none;"> Supplemental Nutrition Program for Women, Infants, and Children</span>)</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD22</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Commodity Supplemental Food Program (<a href="javascript:TextPopup(this)" id="HotSpot59741" class="glossterm">CSFP</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot59741', 'POPUP59741');
+//]]></script><span class="glosstext" id="POPUP59741" style="display: none;"> Commodity Supplemental Food Program, operated under SNP</span>)</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD23</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Food Donation Program – Food Distribution Program on Indian Reservations (<a href="javascript:TextPopup(this)" id="HotSpot57412" class="glossterm">FDPIR</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot57412', 'POPUP57412');
+//]]></script><span class="glosstext" id="POPUP57412" style="display: none;"> Food Distribution Program on Indian Reservations</span>)</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD25a</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">FNS Commodity Distribution Entitlements – Food and Cash-In-Lieu</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD25b</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">FNS Commodity Distribution Entitlements – Food and Cash-In-Lieu</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD26</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Total FNS and <a href="javascript:TextPopup(this)" id="HotSpot60442" class="glossterm">USDA</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot60442', 'POPUP60442');
+//]]></script><span class="glosstext" id="POPUP60442" style="display: none;"> United States Department of Agriculture, which includes: Food, Nutrition, and Consumer Services, with the Food and Nutrition Service (FNS), and the Center for Nutrition Policy and Promotion (CNPP)</span> Commodity Distribution Entitlements</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD27a</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">USDA Surplus Commodities (Bonus & <a href="javascript:TextPopup(this)" id="HotSpot12266" class="glossterm">TEFAP</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot12266', 'POPUP12266');
+//]]></script><span class="glosstext" id="POPUP12266" style="display: none;"> The Emergency Food Assistance Program</span> Foods) – Federal Cost: <a href="javascript:TextPopup(this)" id="HotSpot54290" class="glossterm">CN</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot54290', 'POPUP54290');
+//]]></script><span class="glosstext" id="POPUP54290" style="display: none;"> Child Nutrition Division</span> & SF Programs</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD27b</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">USDA Surplus Commodities (Bonus &amp; TEFAP Foods) – Federal Cost</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD28</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Total USDA Donated Foods – Entitlements, Bonus Commodities and TEFAP Foods.</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD29a</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">USDA Expenditures – All Programs</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD29b</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">USDA Expenditures – All Programs, Continued</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD29c</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">USDA Expenditures – All Programs, Continued</font></span></p>
+</td>
+</tr>
+<tr>
+<td width="97" valign="top" style=" border-left:solid windowtext 1.0px; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:58.05pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">KD30</font></span></p>
+</td>
+<td width="740" valign="top" style=" border-left:none; border-right:solid windowtext 1.0px; border-top:none; border-bottom:solid windowtext 1.0px; width:444.15pt; padding:0in 5.4pt 0in 5.4pt;">
+<p class="WD_Normal"><span style=" font-size:10.0pt; font-family:'Arial' ,'sans-serif';"><font size="2" style="font-size:10pt;">Total <a href="javascript:TextPopup(this)" id="HotSpot20238" class="glossterm">ARRA</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot20238', 'POPUP20238');
+//]]></script><span class="glosstext" id="POPUP20238" style="display: none;"> American Reconstruction and Recovery Act of 2009, “Recovery Act”</span> Expenditures</font></span></p>
+</td>
+</tr>
+</table>
+<p class="WD_Caption" style=" margin-top:6.0pt; margin-right:0in; margin-bottom:12.0pt; margin-left:0in;"><a name="Table_1_Keydata_Reports" id="Table_1_Keydata_Reports"><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">Table</font></span></a> <span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">1</font></span><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">: Keydata Reports</font></span><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;"></font></span></p>
+<b><span style=" font-size:12.0pt; font-family:'Times New Roman' ,'serif'; text-transform:uppercase;"><font size="3" style="font-size:12pt;"><br clear="all" /></font></span></b>
+<script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+
+
+highlightSearch();
+//-->
+//]]></script>
+</body>
+</html>

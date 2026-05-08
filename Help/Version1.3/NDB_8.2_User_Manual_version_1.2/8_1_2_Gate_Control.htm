@@ -1,0 +1,130 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="generator" content="Adobe RoboHelp 2015" />
+<meta name="OriginalFile" content="NDB_8.2_User_Manual_version_1.3.docx" />
+<title>8.1.2 Gate Control</title>
+<link rel="stylesheet" href="NDB_8.2_User_Manual_version_1.3.css" type="text/css" />
+<link rel="stylesheet" href="../RHStyleMapping.css" type="text/css" />
+<script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript" src="../whver.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whlang.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js" charset="utf-8"></script>
+
+</head>
+<body link="blue" vlink="purple"><script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.gbWhTopic)
+{
+	var strUrl = document.location.href;
+	var bc = 0;
+	var n = strUrl.toLowerCase().indexOf("bc-");
+	if(n != -1)
+	{
+		document.location.replace(strUrl.substring(0, n));
+		bc = strUrl.substring(n+3);
+	}
+
+	if (window.addTocInfo)
+	{
+	addTocInfo("8.0 Administration\n8.1 Database Update\n8.1.2 Gate Control");
+addAvenueInfo("Untitled","NDB_8.2_User_Manual_version_1.2/8_1_1_Data_Update_Functions.htm","NDB_8.2_User_Manual_version_1.2/8_1_3_Load_Lowest-Level_Data.htm");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	
+	document.write("<p style=\"text-align:right\"> ");
+AddMasterBreadcrumbs("../index.htm", "", ">", "Home", "1_0_Introduction.htm");
+document.write("<a href=\"8_0_Administration.htm\">8.0 Administration<\/a> > <a href=\"8_1_Database_Update.htm\">8.1 Database Update<\/a> > 8.1.2 Gate Control<\/p>");
+
+}
+else
+	if (window.gbIE4)
+		document.location.reload();
+
+onLoadHandler = function()
+{
+  if (window.setRelStartPage)
+	{
+	setTimeout("setRelStartPage('../index.htm');", 1)
+
+    setTimeout("UpdateBreadCrumbsMarker();", 1);
+	}
+}
+
+if (window.addEventListener){  
+	window.addEventListener('load', onLoadHandler, false);   
+} else if (window.attachEvent){  
+	window.attachEvent('onload', onLoadHandler);  
+}
+
+function onSetStartPage()
+{
+  autoSync(1);
+  sendSyncInfo();
+  sendAveInfoOut();
+}
+//-->
+//]]></script>
+<script type="text/javascript" src="../ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<p class="WD_Heading3">8.1.2<span style="font:7.0pt 'Times New Roman';"><font size="1" style="font-size:7pt;">&#160;&#160;&#160;&#160;&#160;&#160;</font></span> <a href="javascript:TextPopup(this)" id="HotSpot34435" class="glossterm">Gate</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot34435', 'POPUP34435');
+//]]></script><span class="glosstext" id="POPUP34435" style="display: none;"> A means of controlling the loading of new submission data by selecting individual form types</span> Control</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The <b><span style=" font-family:'Verdana' ,'sans-serif';">Gate Control</span></b> function enables the system administrator to select individual forms for updates to the <a href="javascript:TextPopup(this)" id="HotSpot23632" class="glossterm">Preload</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot23632', 'POPUP23632');
+//]]></script><span class="glosstext" id="POPUP23632" style="display: none;"> This NDB database provides access to preliminary data that has been certified by the State Agencies and posted by the Regional Offices.&#160; The database is mainly used by authorized Budget and Program Staff to review and evaluate data accuracy prior to releasing the data to the Public Use database.</span> Database from <a href="javascript:TextPopup(this)" id="HotSpot37865" class="glossterm">Analysis</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot37865', 'POPUP37865');
+//]]></script><span class="glosstext" id="POPUP37865" style="display: none;"> This NDB database provides access to the latest raw data that has been certified by the State Agencies and posted by the Regional Offices.&#160; The database is mainly used by authorized Budget and Program Staff to analyze the data submitted by the grantees.</span>.  This process is normally run overnight, but can be run immediately as well.  The checkboxes open or close the “gates” that control updates by program and <a href="javascript:TextPopup(this)" id="HotSpot3582" class="glossterm">form</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot3582', 'POPUP3582');
+//]]></script><span class="glosstext" id="POPUP3582" style="display: none;"> An FNS reporting form, either a paper form or an electronic representation in an FNS system</span> number.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The left columns of checkboxes control the overnight update: Checking these boxes prevents the corresponding forms from loading.&#160; To prevent any forms from updating Preload overnight, click on the checkbox below <b><span style=" font-family:'Verdana' ,'sans-serif';">Nightly Load</span></b>, which checks all boxes.</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;"><img border="0" width="831" height="607" src="image167.png" alt="" /></p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;"><img border="0" width="575" height="163" src="image169.jpg" alt="" /></p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">After <a href="javascript:TextPopup(this)" id="HotSpot38919" class="glossterm">submission</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot38919', 'POPUP38919');
+//]]></script><span class="glosstext" id="POPUP38919" style="display: none;"> A reporting form from a grantee for a particular program and reporting period, sent through FPRS, and posted to NDB.&#160; There may be several revisions for a given submission.</span>, the overnight settings are saved to the database and confirmation is requested for immediate updates.  An immediate-update job is started or queued, and its status is available with the <b><span style=" font-family:'Verdana' ,'sans-serif';">Job Status</span></b> function (refer to 8.1.7).&#160; Click on <span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:8pt;"><img border="0" width="95" height="25" src="image171.jpg" alt="" /></font></span>&#160;to confirm your gate control intentions or click on <span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:8pt;"><img border="0" width="95" height="25" src="image173.jpg" alt="" /></font></span><span style=" font-size:8.0pt; font-family:'Verdana' ,'sans-serif';"><font size="1" style="font-size:8pt;">&#160;</font></span>to return to the Gate Control screen and correct the settings.</p>
+<script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+
+
+highlightSearch();
+//-->
+//]]></script>
+</body>
+</html>

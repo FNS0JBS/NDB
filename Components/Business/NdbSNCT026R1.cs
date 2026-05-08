@@ -1,0 +1,1438 @@
+/*
+ * SNCT026R1
+ *
+ * Copyright (C) 2003, AcuSys Inc.
+ * All rights reserved.
+ *
+ * $Header: /Ndb8OfficeWriter8.5/Components/Business/NdbSNCT026R1.cs 4     6/07/13 12:32p Jshi $
+ * CSFP Administrative Grant Costs 
+ */
+using System;
+using System.Collections;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Web;
+using System.Web.SessionState;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.HtmlControls;
+using System.Text;
+using SoftArtisans.OfficeWriter.ExcelWriter;
+using Ndb8.Common;
+using Ndb8.Business;
+using Ndb8.DataAccess;
+using System.Timers;
+
+namespace Ndb8.Business 
+{
+	public class NdbSNCT026R1 : NdbReport 
+	{		
+		ArrayList agencyIDArray = new ArrayList();
+		ArrayList stateArray = new ArrayList();
+		Hashtable stateAgencyHT = new Hashtable();
+		ArrayList worksheetNameArray = new ArrayList();			
+		const int SELECTED_TYPE_ALL = 0;
+		const int SELECTED_TYPE_US = 1;
+		const int SELECTED_TYPE_REGION = 2;
+		const int SELECTED_TYPE_STATE = 3;
+		const int PRINTAREA_FIRSTROW = 1;
+		const int PRINTAREA_FIRSTCOL = 1;
+		const int PRINTAREA_ROWNUM = 16;
+		const int PRINTAREA_COLNUM = 8;
+
+		public NdbSNCT026R1() 
+		{
+		}
+
+		public override SAExcelApplication GenerateWorkBook() 
+		{
+			double startT, endT, T;
+			
+			startT = System.Environment.TickCount;
+
+
+			ReportWorksheet rptws = new ReportWorksheet();
+			#region define variables
+			rptws.timeStr = this.TimeIn.Split(new Char[]{','})[0];
+			rptws.reportLocation = this.LocationIn.Split(new Char[]{','})[0];
+			rptws.reportName = "SNCT026R1";
+			rptws.templateName = "SNCT026R1.xlsx";
+			// give parameters for sql query
+			rptws.databaseName = "s1..tmeasure008";
+			rptws.formID = "153";
+			rptws.programID = "CSFP";
+			// give parameters to mapping datatable with element id associated with col, row
+			rptws.elementRowColList = new ArrayList();
+			rptws.elementRowColList.Add("8530,10,3,1,4");
+			rptws.elementRowColList.Add("8031,11,3,1,4");
+			rptws.elementRowColList.Add("8032,14,3,1,4");
+			rptws.elementRowColList.Add("55012,7,2");
+			rptws.SetReport();		
+			
+			if (rptws.reportLocation == "X")
+			{
+				rptws.selectedType = SELECTED_TYPE_ALL;
+			}
+			else if (rptws.reportLocation == "0")
+			{
+				rptws.selectedType = SELECTED_TYPE_US;
+			}			
+			else if (Convert.ToInt32(rptws.reportLocation) < 0) 
+			{
+				rptws.selectedType = SELECTED_TYPE_REGION;				
+			}
+			else if (Convert.ToInt32(rptws.reportLocation) > 0) 
+			{
+				rptws.selectedType = SELECTED_TYPE_STATE;
+			}
+			
+			#endregion
+			
+			xlApp = new SAExcelApplication();
+			xlApp.Open(getTemplateFile(rptws.templateName), false);
+			GenerateWorksheet(rptws);
+
+			endT = System.Environment.TickCount;
+			
+			T = endT - startT;
+
+
+			return xlApp;
+		}
+
+
+		#region functions to get and present data in worksheet 
+		private void GenerateWorksheet(ReportWorksheet rptws)
+		{
+			DataSet ds;
+			DataView dv;
+			if (rptws.selectedType == SELECTED_TYPE_ALL)
+			{
+				/******************************************
+				 * ALL - include States, Regions, and US
+				 *****************************************/								
+				rptws.stateId = 0;	
+				rptws.regionId = 0;							
+				rptws.sqlString = rptws.GenerateReportSqlForAllWithCal().ToString();				
+				GenerateALL(rptws);
+			}
+			else if (rptws.selectedType == SELECTED_TYPE_US)
+			{
+				/**********
+				 * US
+				 *********/
+				
+				rptws.stateId = 0;	
+				rptws.regionId = 0;					
+				rptws.sqlString = rptws.GenerateReportSqlForAllWithCal().ToString();
+				ds = GetReportData(rptws);					
+				DataTable MappedDT = rptws.InnerJoinDataTable(ds.Tables[0], rptws.mappingDT,"MappingID","MappingID");
+				MappedDT.DefaultView.RowFilter = "AgencyID='00'";
+				dv = MappedDT.DefaultView;				
+				GenerateUS(rptws,dv);
+			}			
+			else if (rptws.selectedType == SELECTED_TYPE_REGION) 
+			{
+				/**********
+				 * Region
+				 *********/					
+						
+				rptws.stateId = 0;	
+				rptws.regionId = 0;					
+				rptws.sqlString = rptws.GenerateReportSqlForAllWithCal().ToString();
+				ds = GetReportData(rptws);					
+				DataTable MappedDT = rptws.InnerJoinDataTable(ds.Tables[0], rptws.mappingDT,"MappingID","MappingID");
+				MappedDT.DefaultView.RowFilter = "RegionID='" + rptws.reportLocation + "'";
+				dv = MappedDT.DefaultView;				
+				GenerateState(rptws,dv);
+				dv.RowFilter = "AgencyID='" + rptws.reportLocation + "'";	
+				GenerateRegion(rptws,dv);
+				dv.RowFilter = "AgencyID='00'";
+				GenerateUS(rptws,dv);
+			}
+			else if (rptws.selectedType == SELECTED_TYPE_STATE) 
+			{
+				/**********
+				 * State
+				 *********/
+				
+				rptws.stateId = 0;	
+				rptws.regionId = 0;					
+				rptws.sqlString = rptws.GenerateReportSqlForAllWithCal().ToString();
+				ds = GetReportData(rptws);					
+				DataTable MappedDT = rptws.InnerJoinDataTable(ds.Tables[0], rptws.mappingDT,"MappingID","MappingID");
+				MappedDT.DefaultView.RowFilter = "StateID='" + rptws.reportLocation + "'";
+				dv = MappedDT.DefaultView;				
+				rptws.regionId = GenerateState(rptws,dv);
+				dv.RowFilter = "AgencyID='" + rptws.regionId + "'";	
+				GenerateRegion(rptws,dv);
+				dv.RowFilter = "AgencyID='00'";
+				GenerateUS(rptws,dv);
+			}
+
+			GenerateWSName();
+			
+			if (worksheetNameArray.Count == 0)
+			{
+				GenerateWorksheetWithNoData(rptws);				
+			}
+			else
+			{
+				GenerateWorksheetNameAndStyle();
+			}
+		}
+
+		private DataSet GetReportData(ReportWorksheet rptws)
+		{
+			DataSet ds = getReportDataSet(rptws.sqlString);
+			return ds;
+		}
+
+		private bool PresentData(ReportWorksheet rptws, DataView dv)
+		{
+			SAWorksheet sheet;						
+			worksheetNameArray.Add(rptws.worksheetName);
+			sheet = CreateOneGenericSheet(rptws);
+
+			// Report Header			
+			FillReportHeader(sheet, rptws);			
+
+			// Report Body
+			foreach (DataRowView row in dv)
+			{					
+				if (row["MappingRow"]!=DBNull.Value && row["MappingCol"]!=DBNull.Value){
+					
+					//string x= row["ReportData"].ToString();
+					//string y = row["MappingRow"].ToString();
+					//string z = row["MappingCol"].ToString();
+					sheet.Cells[Convert.ToInt32(row["MappingRow"]),Convert.ToInt32(row["MappingCol"])].Value = row["ReportData"];
+				}				
+			}
+			return true;
+		}
+
+		private void FillReportHeader(SAWorksheet sheet, ReportWorksheet rptws)
+		{
+			sheet.Cells[2,1].Value = rptws.regionLabel;
+			sheet.Cells[3,1].Value = rptws.stateName;
+			sheet.Cells[4,1].Value = rptws.reportingUnit;
+			sheet.Cells[4,4].Value = rptws.fyHeader;
+			sheet.Cells[1,8].Value = rptws.reportDate;
+			sheet.Cells[2,8].Value = rptws.reportTime;
+		}
+
+		private void GenerateWorksheetWithNoData(ReportWorksheet rptws)
+		{
+			SAWorksheet sheet = xlApp.Worksheets[1];
+			sheet.Cells[2,1].Value = "";
+			sheet.Cells[3,1].Value = "";
+			sheet.Cells[4,1].Value = "";
+			sheet.Cells[4,4].Value = rptws.fyHeader;
+			sheet.Cells[1,11].Value = rptws.reportDate;
+			sheet.Cells[2,11].Value = rptws.reportTime;
+			for (int row=11; row<=24; row++)
+				for (int col=1; col<=11; col++)
+				{
+					sheet.Cells[row, col].ClearContents();
+				}
+			for (int col=3; col<=11; col++)
+			{
+				sheet.Cells[25, col].ClearContents();
+			}
+			sheet.Cells[12,1].Value = "  No data found for the selected criteria";
+			sheet.Cells[12,1].Format.Font.Bold = 1;
+			sheet.Cells[12,1].Format.WrapText = 0;
+
+			GenerateWorksheetStyle(sheet);
+		}
+
+		private SAWorksheet CreateOneGenericSheet(ReportWorksheet rptws) 
+		{
+            if (worksheetNameArray.Count > 1 ) 
+				xlApp.Worksheets[worksheetNameArray.Count-1].Copy(); 
+			
+			SAWorksheet sheet = xlApp.Worksheets[worksheetNameArray.Count]; 
+			sheet.PageSetup.PrintArea = sheet.Cells.get_Range(PRINTAREA_FIRSTROW,PRINTAREA_FIRSTCOL,PRINTAREA_ROWNUM,PRINTAREA_COLNUM);
+			sheet.ShowGridlines = 0;
+			/* * Re-initialize new worksheet */			
+			CleanWSCell(sheet,2,1);
+			CleanWSCell(sheet,3,1);
+			CleanWSCell(sheet,4,1);
+			CleanWSCell(sheet,4,2);
+			CleanWSCell(sheet,5,2);
+			CleanWSCell(sheet,8,3);
+			CleanWSCell(sheet,7,2);
+			rptws.cellRangeFirstRow = 10;
+			rptws.cellRangeFirstCol = 3;
+			rptws.cellRangeRowNum = 2;
+			rptws.cellRangeColNum = 4;
+			CleanWSRange(sheet,rptws.cellRangeFirstRow,rptws.cellRangeFirstCol,rptws.cellRangeRowNum,rptws.cellRangeColNum);
+			rptws.cellRangeFirstRow = 14;
+			rptws.cellRangeFirstCol = 3;
+			rptws.cellRangeRowNum = 1;
+			rptws.cellRangeColNum = 4;
+			CleanWSRange(sheet,rptws.cellRangeFirstRow,rptws.cellRangeFirstCol,rptws.cellRangeRowNum,rptws.cellRangeColNum);
+				
+			return sheet; 
+		}
+
+		#endregion
+
+		#region functions to generate State, Region or National level worksheets
+		
+		private void GenerateALL(ReportWorksheet rptws)
+		{
+			DataSet ds;
+			DataView dv;
+											
+			ds = GetReportData(rptws);
+			
+			// Inner join the mappingid ds with the above ds with data to associate data with column and row
+			DataTable MappedDT = rptws.InnerJoinDataTable(ds.Tables[0], rptws.mappingDT,"MappingID","MappingID");
+
+			for (int regionIndex = -8; regionIndex <= -1; regionIndex++)
+			{					
+				rptws.regionId = regionIndex;								
+				MappedDT.DefaultView.RowFilter = "RegionID='" + regionIndex + "'";
+				dv = MappedDT.DefaultView;
+				GenerateState(rptws,dv);
+				MappedDT.DefaultView.RowFilter = "AgencyID='" + regionIndex + "'";
+				GenerateRegion(rptws,dv);				
+			}
+			MappedDT.DefaultView.RowFilter = "AgencyID='00'";
+			dv = MappedDT.DefaultView;
+			GenerateUS(rptws,dv);			
+		}
+
+		private int GenerateState(ReportWorksheet rptws, DataView dv)
+		{
+			CategorizeAgencyIdWithStateName(dv);			
+
+			for (int i = 0; i < agencyIDArray.Count; i++)
+			{					
+				dv.RowFilter = "AgencyId = '" + agencyIDArray[i].ToString() + "'";	
+				rptws.worksheetName = stateArray[i].ToString() + "(" + dv[0]["agencyid"].ToString().Trim() + ")";
+				rptws.regionLabel = "REGION:  " + dv[0]["RegionLongName"].ToString().Replace(" Region", "");
+				rptws.stateName = "State: " + dv[0]["StateName"].ToString();
+				rptws.regionId = Convert.ToInt16(dv[0]["RegionID"].ToString());
+				rptws.reportingUnit = "Reporting Unit: " + dv[0]["agencyid"].ToString().Trim() + " " + dv[0]["AgencyName"].ToString().Trim();
+
+				PresentData(rptws, dv);
+			}
+			return rptws.regionId;
+		}
+		
+		private void GenerateRegion(ReportWorksheet rptws, DataView dv)
+		{					
+			if (dv.Count>0)
+			{
+				rptws.regionLabel = "REGION:  " + dv[0]["RegionLongName"].ToString().Replace(" Region", "");
+				rptws.worksheetName = dv[0]["RegionName"].ToString() + " Total";
+				PresentData(rptws, dv);
+			}
+		}	
+
+		private void GenerateUS(ReportWorksheet rptws, DataView dv)
+		{			
+			rptws.regionLabel = "National Total" ;
+			rptws.worksheetName = "U.S. Total";
+			PresentData(rptws, dv);		
+		}
+
+		
+		#endregion
+
+		#region Worksheet related utility functions
+		private void GenerateSquentialWSName()
+		{
+			/*
+			 * Assign sequential numbers (1)...(n) to Excel worksheets having the location 
+			 * (i.e. region or state) name
+			 */
+			
+			int index = 0;
+			for (int i = 0; i < worksheetNameArray.Count-1; i++)
+			{
+				string test1 = worksheetNameArray[i].ToString() ;
+				string test2 = worksheetNameArray[i+1].ToString();
+				if (worksheetNameArray[i].ToString() == worksheetNameArray[i+1].ToString())
+				{
+					index++;
+					worksheetNameArray[i] += " (" + index.ToString() + ")";
+					string testname = worksheetNameArray[i].ToString();
+					if ((i+1) == (worksheetNameArray.Count-1))
+					{
+						index++;
+						worksheetNameArray[i+1] += " (" + index.ToString() + ")";
+					}
+				}
+				else
+				{
+					if ((i > 0) && (worksheetNameArray[i-1].ToString().IndexOf(worksheetNameArray[i].ToString()) >= 0))
+					{
+						index++;
+						worksheetNameArray[i] += " (" + index.ToString() + ")";
+					}
+					index = 0;
+				}
+			}
+		}
+
+		private void GenerateWSName()
+		{
+			/*
+			 * if state having only one agency, remove the agency id from the sheet name, else keep it
+			 */
+			
+			for (int i = 0; i < worksheetNameArray.Count-1; i++)
+			{				
+				if (worksheetNameArray[i].ToString().IndexOf("(")>0)
+				{
+					if (worksheetNameArray[i].ToString().Substring(0,2) == worksheetNameArray[i+1].ToString().Substring(0,2))
+					{
+						
+						worksheetNameArray[i] = worksheetNameArray[i].ToString();
+						if ((i+1) == (worksheetNameArray.Count-1))
+						{							
+							worksheetNameArray[i+1] = worksheetNameArray[i+1].ToString();
+						}
+					
+					}
+					else
+					{
+					
+						if ((i > 0) && (worksheetNameArray[i-1].ToString().IndexOf(worksheetNameArray[i].ToString().Substring(0,2)) >= 0))
+						{
+							worksheetNameArray[i] = worksheetNameArray[i].ToString();
+						}
+						else 
+						{
+							worksheetNameArray[i] = worksheetNameArray[i].ToString().Substring(0,2);
+						}						
+					}
+					
+				}
+				
+				
+			}
+		}
+
+		private void GenerateWorksheetNameAndStyle()
+		{
+			for (int i = 0; i < worksheetNameArray.Count; i++)
+			{
+				SAWorksheet sheet = xlApp.Worksheets[i+1];
+				sheet.Name = worksheetNameArray[i].ToString();
+				GenerateWorksheetStyle(sheet);				
+			}
+		}
+		private void CleanWSCell(SAWorksheet sheet,int row, int col)
+		{
+			sheet.Cells[row,col].Value="";
+
+		}
+		private void CleanWSRange(SAWorksheet sheet,int firstRow, int firstCol, int rowNum, int colNum)
+		{
+			object[,] cleanRangeArray = new object[rowNum,colNum];
+			
+			for(int i = 0; i < rowNum; i++)
+			{
+				for(int j = 0;j < colNum; j++)
+				{
+					cleanRangeArray[i,j]="";					
+				}
+			}
+			SARange range = sheet.Cells.get_Range(firstRow, firstCol, rowNum, colNum);
+			range.Value = cleanRangeArray;
+		}
+	
+		private void GenerateWorksheetStyle(SAWorksheet sheet)
+		{
+			sheet.PageSetup.HeaderMargin = 0.25;
+			sheet.PageSetup.LeftHeader = @"&""Arial""&09&B&I&UInternal Use Only.  Not Authorized For Release.";
+			sheet.PageSetup.LeftFooter = FOOTER_LEFT;
+			sheet.PageSetup.CenterFooter = FOOTER_CENTER;
+		}
+
+		#endregion
+
+		#region Utility Functions
+		private DataSet getReportDataSet(string SQL)
+		{
+			return SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.Text, SQL);
+		}
+		private DataSet getReportDataSetFromSP(string SQL)
+		{
+			return SqlAccess.ExecuteDataset(NdbConfiguration.ConnectionString, CommandType.StoredProcedure, SQL);
+		}
+		private string getTemplateFile(string fileName)
+		{
+			return HttpContext.Current.Request.MapPath(".") + "/template/" + fileName;
+		}
+
+		private void CategorizeAgencyIdHashtable (DataView dv)
+		{
+			//DataTable dt = ds.Tables[0];
+			string agencyId, stateName;
+
+			stateAgencyHT.Clear();
+			foreach (DataRowView row in dv)
+			{
+				agencyId = row["AgencyID"].ToString().Trim();
+				stateName = row["StateShortName"].ToString().Trim();
+				if (agencyId!="00" && Convert.ToInt32(agencyId)>0)
+				{
+					if (!stateAgencyHT.ContainsKey(agencyId))
+					{
+						stateAgencyHT.Add(agencyId,stateName);
+					}
+				}
+			}
+		}
+
+		private void CategorizeAgencyIdWithStateName (DataView dv)
+		{
+			string agencyId, stateName;
+
+			agencyIDArray.Clear();
+			stateArray.Clear();
+			foreach (DataRowView row in dv)
+			{
+				agencyId = row["AgencyID"].ToString().Trim();
+				stateName = row["StateShortName"].ToString().Trim();
+				if (agencyId!="00" && Convert.ToInt32(agencyId)>0)
+				{
+					if (!agencyIDArray.Contains(agencyId))
+					{
+						agencyIDArray.Add(agencyId);
+						stateArray.Add(stateName);
+					}
+				}
+			}			
+		}
+		
+		private void CategorizeAgencyId (DataSet ds)
+		{
+			DataTable dt = ds.Tables[0];
+			string agencyId;
+
+			agencyIDArray.Clear();
+
+			for (int i = 0; i < dt.Rows.Count; i++)
+			{
+				agencyId = dt.Rows[i][0].ToString().Trim();
+				if (agencyId!="00" || agencyId!="")
+				{
+					if (!agencyIDArray.Contains(agencyId))
+					{
+						agencyIDArray.Add(agencyId);
+					}
+				}
+			}
+		}
+
+		private void CategorizeGPP (DataSet ds)
+		{
+			DataTable dt = ds.Tables[0];
+			string agencyId, mappingid;
+
+			agencyIDArray.Clear();
+
+			for (int i = 0; i < dt.Rows.Count; i++)
+			{
+				agencyId = dt.Rows[i][0].ToString().Trim();
+				mappingid = dt.Rows[i][2].ToString().Trim();
+				if (mappingid=="TotalPeople" || mappingid=="TotalGrant")
+				{
+					if (!agencyIDArray.Contains(agencyId))
+					{
+						agencyIDArray.Add(agencyId);
+					}
+				}
+			}
+		}
+		private string GetStateAbbr(DataSet dsState, string stateId)
+		{
+			for (int i = 0; i < dsState.Tables[0].Rows.Count; i++)
+			{
+				string stateId1 = dsState.Tables[0].Rows[i][3].ToString();
+				if (Convert.ToInt32(dsState.Tables[0].Rows[i][3].ToString()) ==
+					Convert.ToInt32(stateId))
+				{
+					return dsState.Tables[0].Rows[i][4].ToString();
+				}
+			}
+			return "";
+		}
+	
+		private bool IsDatasetNull(DataSet ds)
+		{
+			bool hasData = false; 
+
+			for (int i=0; i<ds.Tables[0].Rows.Count; i++)
+			{
+				//check the original CellValue column for NULL value
+				if (ds.Tables[0].Rows[i][3] != DBNull.Value)
+				{
+					hasData = true;
+					break;
+				}
+			}
+			return !hasData;
+		}
+		
+		protected override void GetTimeList() 
+		{			
+		}
+
+		protected override void GetLocationList() 
+		{			
+		}
+		#endregion
+
+		struct ReportWorksheet 
+		{   
+			#region declare variables
+			public int stateId, regionId, reportYear, sqlFromCYMonth, sqlToCYMonth, selectedType;
+			public int cellRangeFirstRow, cellRangeFirstCol, cellRangeRowNum, cellRangeColNum;
+			public string regionLabel;
+			public string worksheetName, templateName, reportName, reportDate, reportTime, reportLocation, reportingUnit;			
+			public string fyHeader, cyMonthStart, cyMonthEnd, timeStr;
+			public string sqlString;		
+			public string formID, programID, elementID, elementID2, databaseName, stateName;
+			public DataTable mappingDT;
+			public ArrayList elementRowColList, qtrArray;			
+			#endregion
+
+			#region functions to set report variables
+			public void SetReport()
+			{
+				SetReportCYTime(reportName);
+				reportDate = DateTimeConversion.UTCConversion.ConvertUTCToEST().ToString("MM/dd/yyyy");
+				reportTime = DateTimeConversion.UTCConversion.ConvertUTCToEST().ToString("HH:mm:ss");
+				fyHeader = "FISCAL YEAR " + reportYear.ToString();
+				PopulateQtrArray();
+				// Generate Mapping DataSet with Column and Row associated with combination of time and element id
+				mappingDT = new DataTable();
+				
+				mappingDT = GenerateMappingDataTable(PopulateMappingIDArray(qtrArray, elementRowColList));				
+			}
+
+			public void SetReportCYTime(string reportName)
+			{	
+				int timeStrYear = Convert.ToInt32(timeStr.Substring(0,4));
+				//int monthCount;
+				if (timeStr.Length == 4)
+				{
+					Ndb8.Business.Lookup lookup = new Ndb8.Business.Lookup();
+					string cutoff = lookup.GetReportCutOffTime(reportName, NdbConstant.DB_ANALYSIS).ToString();
+					int cutoffYear = Convert.ToInt32(cutoff.Substring(0,4));
+					int cutoffMonth = Convert.ToInt32(cutoff.Substring(4));
+					int cutoffFY = cutoffYear;
+					if (cutoffMonth >= 10) cutoffFY++;
+
+					reportYear = timeStrYear;
+
+					if (reportYear == cutoffFY)
+					{
+						/*
+						 * If the report year is the current fiscal year,
+						 * then run report up to the current cutoff month.
+						 */
+						cyMonthStart = (reportYear-1) + "10";
+						if ((cutoffMonth<9))
+						{
+							cyMonthEnd = reportYear + "06";
+						}
+						else if ((cutoffMonth<6))
+						{
+							cyMonthEnd = reportYear + "03";
+						}
+						else if ((cutoffMonth<12))
+						{
+							cyMonthEnd = reportYear + "09";
+						}
+						//cyMonthEnd = cutoff;					
+					}
+					else
+					{
+						/*
+						 * If the report year is prior to the current fiscal year,
+						 * then run report for all 12 months.
+						 */
+						cyMonthStart = (reportYear-1) + "10";
+						cyMonthEnd = reportYear + "09";					
+					}
+				}
+				else if (timeStr.Length == 6)
+				{
+					/*
+					 * Exact fiscal year and month is selected.
+					 */
+					int month = Convert.ToInt32(timeStr.Substring(4,2));
+					if (10 <= month)
+					{
+						reportYear = timeStrYear + 1;
+						cyMonthStart = timeStrYear + "10";
+					}
+					else
+					{
+						reportYear = timeStrYear;
+						cyMonthStart = (reportYear-1) + "10";
+					}
+					cyMonthEnd = timeStr;
+				}
+			}
+			#endregion
+			
+			#region functions to generate SQL
+			
+			public StringBuilder GenerateReportSqlForAllWithCal()
+			{
+				databaseName = "s1..tmeasure008" + cyMonthEnd.Substring(0,4);
+								
+				StringBuilder applicationSql = new StringBuilder();
+				
+				elementID = "8530,8031";
+				applicationSql.Append(GetState20AorBSqlForAll());
+				applicationSql.Append(" UNION ALL " + GetRegion20AorBSqlForAll());
+				applicationSql.Append(" UNION ALL " + GetUSA20AorBSqlForAll());
+					
+				elementID = "8032";
+				elementID2 = "8007,8008";
+				applicationSql.Append(" UNION ALL " + GetGPPUnionSqlForAll());
+
+				databaseName = "s1..tmeasure055";
+				elementID = "55012";
+				applicationSql.Append(" UNION ALL " + GetStateGrantSqlForAll());
+				applicationSql.Append(" UNION ALL " + GetRegionGrantSqlForAll());
+				applicationSql.Append(" UNION ALL " + GetUSAGrantSqlForAll());
+				
+				applicationSql.Append(" order by R.Regionid, S.ShortName, M.agencyid");
+
+				
+				string testsql = applicationSql.ToString();
+
+				return applicationSql;
+			}
+
+			public StringBuilder GetStateGPPSingleSqlForAll()
+			{
+				StringBuilder Item20CSql = new StringBuilder(@" UNION ALL select T1.agencyid, 
+					T1.div1/T2.div2 as ReportData, (Cast(CYMonth as varchar) + Cast(ElementID as varchar)) as MappingID, 
+					T1.StateName, T1.StateID, T1.StateShortName, T1.RegionName, T1.RegionID, T1.AgencyName, T1.RegionLongName 
+					from 
+					(select sum(cellvalue) as div1, 
+					M.agencyid, cymonth, elementid, 
+					S.Name as StateName, S.StateID, S.ShortName as StateShortName, R.ShortName as RegionName, R.RegionID,  A.Name as AgencyName, R.Name as RegionLongName 
+					from $DATABASENAME$ M 
+					inner join TAgency A 
+					on A.AgencyID = M.AgencyID 
+					inner join TState S 
+					on A.StateID = S.StateID 
+					INNER JOIN TRegion R ON R.RegionID = S.RegionID 
+					where elementid in ($ELEMENTID1$) and IsSystemEstimate = '0' and M.agencyid IN 
+					(SELECT APFW.AgencyId FROM TAgency_Program_FormWhen APFW INNER JOIN TAgency A 
+					ON APFW.AgencyId = A.AgencyId AND APFW.FormId = '$FORMID$' AND APFW.ProgramId = '$PROGRAMID$' 
+					INNER JOIN TState S ON A.StateId = S.StateId 
+					AND (nullif($STATEID$,0) is null or S.StateId = $STATEID$) 
+					AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$)  
+					AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+					AND APFW.CYMonthEnd >= $CYMONTHSTART$
+					 )  )  
+					and (cymonth between " + sqlFromCYMonth + @" and " +  sqlToCYMonth + @") 
+					group by M.agencyid, cymonth, elementid, R.Name, S.Name, S.StateId, A.Name, R.ShortName, R.RegionID, S.ShortName  ) as T1 
+					inner join (select sum(cellvalue) as div2, agencyid from $DATABASENAME$ 
+					where elementid in ($ELEMENTID2$) and IsSystemEstimate = '0' and agencyid IN (SELECT APFW.AgencyId 
+					FROM TAgency_Program_FormWhen APFW INNER JOIN TAgency A ON 
+					APFW.AgencyId = A.AgencyId AND APFW.FormId = '$FORMID$'  AND APFW.ProgramId = '$PROGRAMID$' 
+					INNER JOIN TState S ON A.StateId = S.StateId  
+					AND (nullif($STATEID$,0) is null or S.StateId = $STATEID$) 
+					AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+					AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+					AND APFW.CYMonthEnd >= $CYMONTHSTART$
+					 ) ) and 
+					(cymonth between  $CYMONTHSTART$ and " +  sqlToCYMonth + @") group by agencyid) as T2 
+					on T1.agencyid = T2.agencyid and div2<>0
+					");
+				
+				return Item20CSql;				
+			}
+
+			
+			public StringBuilder GetRegionGPPSingleSqlForAll()
+			{
+				StringBuilder Item20CSql = new StringBuilder(@" UNION ALL select  
+					T1.agencyid, T1.div1/T2.div2 as ReportData, (Cast(T1.CYMonth as varchar) + Cast(ElementID as varchar)) as MappingID,  
+					T1.StateName, T1.StateID, T1.StateShortName, T1.RegionName, T1.RegionID, T1.AgencyName, T1.RegionLongName  
+					from 
+					(select sum(cellvalue) as div1, Cast(R.Regionid as varchar) as agencyid, cymonth, elementid, 
+
+					'' as StateName, 0 as StateID, '' as StateShortName, R.ShortName as RegionName, R.RegionID,  '' as AgencyName, R.Name as RegionLongName  
+					from $DATABASENAME$ M
+					
+					INNER JOIN TRegion R ON R.RegionID = M.RegionID 
+					where elementid in ($ELEMENTID1$) and IsSystemEstimate = '0' and agencyid IN 
+					(SELECT APFW.AgencyId FROM TAgency_Program_FormWhen APFW INNER JOIN TAgency A 
+					ON APFW.AgencyId = A.AgencyId AND APFW.FormId = '$FORMID$' AND APFW.ProgramId = '$PROGRAMID$' 
+					INNER JOIN TState S ON A.StateId = S.StateId 
+					AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+					AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+					AND APFW.CYMonthEnd >= $CYMONTHSTART$
+					 ) )  
+					and (cymonth between " + sqlFromCYMonth + @" and " +  sqlToCYMonth + @") group by 
+					cymonth, elementid, R.Name, R.ShortName, R.RegionID 
+					) as T1 
+					inner join (select sum(cellvalue) as div2, RegionID from $DATABASENAME$ 
+					where elementid in ($ELEMENTID2$) and IsSystemEstimate = '0' and agencyid IN (SELECT APFW.AgencyId 
+					FROM TAgency_Program_FormWhen APFW INNER JOIN TAgency A ON 
+					APFW.AgencyId = A.AgencyId AND APFW.FormId = '$FORMID$'  AND APFW.ProgramId = '$PROGRAMID$' 
+					INNER JOIN TState S ON A.StateId = S.StateId 
+					AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+					AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+					AND APFW.CYMonthEnd >= $CYMONTHSTART$
+					 ) ) and 
+					(cymonth between  $CYMONTHSTART$ and " +  sqlToCYMonth + @") 
+					group by regionid) as T2 
+					on T1.regionid = T2.regionid and div2<>0
+					");
+				
+				return Item20CSql;				
+			}
+
+			public StringBuilder GetUSAGPPSingleSqlForAll()
+			{
+				StringBuilder Item20CSql = new StringBuilder(@" UNION ALL select  
+					T1.agencyid, T1.div1/T2.div2 as ReportData, (Cast(T1.CYMonth as varchar) + Cast(ElementID as varchar)) as MappingID,  
+					T1.StateName, T1.StateID, T1.StateShortName, T1.RegionName, T1.RegionID, T1.AgencyName, T1.RegionLongName  
+					from 
+					(select sum(cellvalue) as div1, '00' as agencyid, cymonth, elementid, 
+
+					'' as StateName, 0 as StateID, '' as StateShortName, '' as RegionName, '' as RegionID,  '' as AgencyName, '' as RegionLongName  
+					from $DATABASENAME$ 
+					
+					
+					where elementid in ($ELEMENTID1$) and IsSystemEstimate = '0' and agencyid IN 
+					(SELECT APFW.AgencyId FROM TAgency_Program_FormWhen APFW INNER JOIN TAgency A 
+					ON APFW.AgencyId = A.AgencyId AND APFW.FormId = '$FORMID$' AND APFW.ProgramId = '$PROGRAMID$' 
+					INNER JOIN TState S ON A.StateId = S.StateId 
+					AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+					AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+					AND APFW.CYMonthEnd >= $CYMONTHSTART$
+					 ) )  
+					and (cymonth between " + sqlFromCYMonth + @" and " +  sqlToCYMonth + @") group by 
+					cymonth, elementid  
+					) as T1 
+					inner join (select sum(cellvalue) as div2, max(cymonth) as cymonth from $DATABASENAME$ 
+					where elementid in ($ELEMENTID2$) and IsSystemEstimate = '0' and agencyid IN (SELECT APFW.AgencyId 
+					FROM TAgency_Program_FormWhen APFW INNER JOIN TAgency A ON 
+					APFW.AgencyId = A.AgencyId AND APFW.FormId = '$FORMID$'  AND APFW.ProgramId = '$PROGRAMID$' 
+					INNER JOIN TState S ON A.StateId = S.StateId 
+					AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+					AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+					AND APFW.CYMonthEnd >= $CYMONTHSTART$
+					 ) ) and 
+					(cymonth between  $CYMONTHSTART$ and " +  sqlToCYMonth + @")) as T2 
+					on T1.cymonth = T2.cymonth and div2<>0
+					");
+				
+				return Item20CSql;				
+			}
+
+						
+			public StringBuilder GetGPPUnionSqlForAll()
+			{
+				StringBuilder unionSql = new StringBuilder("");
+				int sqlCounter = 0;
+
+				for (int i = 0; i < 4; i++)
+				{
+					if (sqlCounter == 0)
+					{
+						sqlFromCYMonth = Convert.ToInt32(cyMonthStart);
+						sqlToCYMonth = sqlFromCYMonth + 2;						
+					}
+					else
+					{						
+						sqlFromCYMonth = (Convert.ToInt32(cyMonthStart.Substring(0,4))+1)*100 + (i-1)*3 + 1 ;
+						sqlToCYMonth = sqlFromCYMonth + 2;
+					}
+					
+					sqlCounter++;
+					
+					unionSql.Append(GetStateGPPSingleSqlForAll());
+					unionSql.Append(GetRegionGPPSingleSqlForAll());
+					unionSql.Append(GetUSAGPPSingleSqlForAll());
+										
+				}
+									
+				unionSql.Replace("$DATABASENAME$", databaseName);
+				unionSql.Replace("$CYMONTHSTART$", cyMonthStart);
+				unionSql.Replace("$CYMONTHEND$", cyMonthEnd);
+				unionSql.Replace("$ELEMENTID1$", elementID);
+				unionSql.Replace("$ELEMENTID2$", elementID2);
+				unionSql.Replace("$FORMID$", formID);
+				unionSql.Replace("$PROGRAMID$", programID);
+				unionSql.Replace("$STATEID$", stateId.ToString());
+				unionSql.Replace("$REGIONID$", regionId.ToString());
+
+				return unionSql.Remove(0,10);				
+			}
+
+			public StringBuilder GetState20AorBSqlForAll()
+			{
+				StringBuilder Item20AorBSql = new StringBuilder(@"
+								select M.agencyid, cellvalue as ReportData, 
+								(Cast(CYMonth as varchar) + Cast(ElementID as varchar)) as MappingID, 
+								S.Name as StateName,  S.StateID, S.ShortName as StateShortName, 
+								R.ShortName as RegionName, R.RegionID, 
+								A.Name as AgencyName, R.Name as RegionLongName from $DATABASENAME$ M 
+								inner join TAgency A 
+								on A.AgencyID = M.AgencyID 
+								inner join TState S 
+								on A.StateID = S.StateID 
+								INNER JOIN TRegion R 
+								ON R.RegionID = S.RegionID  
+								where elementid in ($ELEMENTID$)  and IsSystemEstimate = '0'
+								and cymonth between $CYMONTHSTART$ and $CYMONTHEND$ 
+								AND M.AgencyId IN 
+								(SELECT APFW.AgencyId 
+								FROM TAgency_Program_FormWhen APFW 
+								INNER JOIN TAgency A 
+								ON APFW.AgencyId = A.AgencyId 
+								AND APFW.FormId = '$FORMID$' 
+								AND APFW.ProgramId = '$PROGRAMID$' 
+								INNER JOIN TState S 
+								ON A.StateId = S.StateId 
+								AND (nullif($STATEID$,0) is null or S.StateId = $STATEID$) 
+								AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+								AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+								AND APFW.CYMonthEnd >= $CYMONTHSTART$
+								 )  
+								) 
+								");
+				Item20AorBSql.Replace("$DATABASENAME$", databaseName);
+				Item20AorBSql.Replace("$CYMONTHSTART$", cyMonthStart);
+				Item20AorBSql.Replace("$CYMONTHEND$", cyMonthEnd);
+				Item20AorBSql.Replace("$ELEMENTID$", elementID);
+				Item20AorBSql.Replace("$FORMID$", formID);
+				Item20AorBSql.Replace("$PROGRAMID$", programID);
+				Item20AorBSql.Replace("$STATEID$", stateId.ToString());
+				Item20AorBSql.Replace("$REGIONID$", regionId.ToString());
+				return Item20AorBSql;
+			}
+
+			public StringBuilder GetRegion20AorBSqlForAll()
+			{
+				StringBuilder Item20AorBSql = new StringBuilder(@"
+								select  Cast(R.Regionid as varchar) as AgencyID,  
+								sum(cellvalue) as ReportData, 
+								(Cast(CYMonth as varchar) + Cast(ElementID as varchar)) as MappingID, 
+								'' as StateName, 0 as StateID, '' as StateShortName, R.ShortName as RegionName, R.RegionID, '' as AgencyName, R.Name as RegionLongName 
+								from $DATABASENAME$ M 
+								inner join TRegion R 
+								on R.RegionID = M.RegionID	
+								where elementid in ($ELEMENTID$)  and IsSystemEstimate = '0'
+								and cymonth between $CYMONTHSTART$ and $CYMONTHEND$ 
+								AND AgencyId IN 
+								(SELECT APFW.AgencyId 
+								FROM TAgency_Program_FormWhen APFW 
+								INNER JOIN TAgency A 
+								ON APFW.AgencyId = A.AgencyId 
+								AND APFW.FormId = '$FORMID$' 
+								AND APFW.ProgramId = '$PROGRAMID$' 
+								INNER JOIN TState S 
+								ON A.StateId = S.StateId 
+								AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+								AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+								AND APFW.CYMonthEnd >= $CYMONTHSTART$
+								 )  
+								) 
+								group by R.ShortName, CYMonth, ElementID, R.RegionID, R.Name");
+				Item20AorBSql.Replace("$DATABASENAME$", databaseName);
+				Item20AorBSql.Replace("$CYMONTHSTART$", cyMonthStart);
+				Item20AorBSql.Replace("$CYMONTHEND$", cyMonthEnd);
+				Item20AorBSql.Replace("$ELEMENTID$", elementID);
+				Item20AorBSql.Replace("$FORMID$", formID);
+				Item20AorBSql.Replace("$PROGRAMID$", programID);
+				Item20AorBSql.Replace("$REGIONID$", regionId.ToString());
+				return Item20AorBSql;
+			}
+
+			public StringBuilder GetUSA20AorBSqlForAll()
+			{
+				StringBuilder Item20AorBSql = new StringBuilder(@"
+								select  '00' as AgencyID, 
+								sum(cellvalue) as ReportData, 
+								(Cast(CYMonth as varchar) + Cast(ElementID as varchar)) as MappingID, 
+								'' as StateName, 0 as StateID, '' as StateShortName, 'USA' as RegionName, 0 as RegionID, '' as AgencyName, '' as RegionLongName  
+								from $DATABASENAME$ M 
+								where elementid in ($ELEMENTID$)  and IsSystemEstimate = '0' 
+								and cymonth between $CYMONTHSTART$ and $CYMONTHEND$ 
+								AND AgencyId IN 
+								(SELECT APFW.AgencyId 
+								FROM TAgency_Program_FormWhen APFW 
+								INNER JOIN TAgency A 
+								ON APFW.AgencyId = A.AgencyId 
+								AND APFW.FormId = '$FORMID$' 
+								AND APFW.ProgramId = '$PROGRAMID$' 
+								INNER JOIN TState S 
+								ON A.StateId = S.StateId 
+								AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+								AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+								AND APFW.CYMonthEnd >= $CYMONTHSTART$
+								 )  
+								) 
+								group by CYMonth, ElementID");
+				Item20AorBSql.Replace("$DATABASENAME$", databaseName);
+				Item20AorBSql.Replace("$CYMONTHSTART$", cyMonthStart);
+				Item20AorBSql.Replace("$CYMONTHEND$", cyMonthEnd);
+				Item20AorBSql.Replace("$ELEMENTID$", elementID);
+				Item20AorBSql.Replace("$FORMID$", formID);
+				Item20AorBSql.Replace("$PROGRAMID$", programID);
+				Item20AorBSql.Replace("$REGIONID$", regionId.ToString());
+				return Item20AorBSql;
+			}
+
+			public StringBuilder GetStateGrantSqlForAll()
+			{
+				StringBuilder ItemGrantSql = new StringBuilder(@"select 
+								M.agencyid, sum(cellvalue) as ReportData, 
+								(Cast(left($CYMONTHEND$,4) as varchar) + Cast(ElementID as varchar)) as MappingID, 
+								S.Name as StateName,  S.StateID, S.ShortName as StateShortName, R.ShortName as RegionName, R.RegionID, A.Name as AgencyName, 
+								R.Name as RegionLongName  
+								from $DATABASENAME$ M 
+								inner join TAgency A 
+								on A.AgencyID = M.AgencyID 
+								inner join TState S 
+								on A.StateID = S.StateID
+								INNER JOIN TRegion R 
+								ON R.RegionID = S.RegionID    
+								where elementid in ($ELEMENTID$) and IsSystemEstimate = '0' 
+								and cymonth between $CYMONTHSTART$ and $CYMONTHEND$  
+								AND M.AgencyId IN 
+								(SELECT APFW.AgencyId 
+								FROM TAgency_Program_FormWhen APFW 
+								INNER JOIN TAgency A 
+								ON APFW.AgencyId = A.AgencyId 
+								AND APFW.FormId = '$FORMID$' 
+								AND APFW.ProgramId = '$PROGRAMID$' 
+								INNER JOIN TState S 
+								ON A.StateId = S.StateId 
+								AND (nullif($STATEID$,0) is null or S.StateId = $STATEID$) 
+								AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+								AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+								AND APFW.CYMonthEnd >= $CYMONTHSTART$
+								 )  
+								) 
+								group by M.agencyid, S.Name, S.StateID, A.Name, R.ShortName, elementid, R.RegionID, S.ShortName, R.Name  
+								");
+				ItemGrantSql.Replace("$DATABASENAME$", databaseName);
+				ItemGrantSql.Replace("$CYMONTHSTART$", cyMonthStart);
+				ItemGrantSql.Replace("$CYMONTHEND$", cyMonthEnd);
+				ItemGrantSql.Replace("$ELEMENTID$", elementID);
+				ItemGrantSql.Replace("$FORMID$", formID);
+				ItemGrantSql.Replace("$PROGRAMID$", programID);
+				ItemGrantSql.Replace("$STATEID$", stateId.ToString());
+				ItemGrantSql.Replace("$REGIONID$", regionId.ToString());
+				string test = ItemGrantSql.ToString();
+				return ItemGrantSql;
+			}
+
+			public StringBuilder GetRegionGrantSqlForAll()
+			{
+				StringBuilder ItemGrantSql = new StringBuilder(@"select  Cast(R.Regionid as varchar) as AgencyID,  
+								sum(cellvalue) as ReportData, 
+								(Cast(left($CYMONTHEND$,4) as varchar) + Cast(ElementID as varchar)) as MappingID, 
+								'' as StateName, 0 as StateID, '' as StateShortName, R.ShortName as RegionName, R.RegionID, '' as AgencyName, R.Name as RegionLongName  
+								from $DATABASENAME$ M 
+								inner join TRegion R 
+								on R.RegionID = M.RegionID	
+								where elementid in ($ELEMENTID$)  and IsSystemEstimate = '0' 
+								and cymonth between $CYMONTHSTART$ and $CYMONTHEND$ 
+								AND AgencyId IN 
+								(SELECT APFW.AgencyId 
+								FROM TAgency_Program_FormWhen APFW 
+								INNER JOIN TAgency A 
+								ON APFW.AgencyId = A.AgencyId 
+								AND APFW.FormId = '$FORMID$' 
+								AND APFW.ProgramId = '$PROGRAMID$' 
+								INNER JOIN TState S 
+								ON A.StateId = S.StateId 
+								AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+								AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+								AND APFW.CYMonthEnd >= $CYMONTHSTART$
+								 )  
+								) 
+								group by R.ShortName, ElementID, R.RegionID, R.Name");
+				ItemGrantSql.Replace("$DATABASENAME$", databaseName);
+				ItemGrantSql.Replace("$CYMONTHSTART$", cyMonthStart);
+				ItemGrantSql.Replace("$CYMONTHEND$", cyMonthEnd);
+				ItemGrantSql.Replace("$ELEMENTID$", elementID);
+				ItemGrantSql.Replace("$FORMID$", formID);
+				ItemGrantSql.Replace("$PROGRAMID$", programID);
+				ItemGrantSql.Replace("$REGIONID$", regionId.ToString());
+				return ItemGrantSql;
+			}
+			public StringBuilder GetUSAGrantSqlForAll()
+			{
+				StringBuilder ItemGrantSql = new StringBuilder(@"select  '00' as AgencyID, 
+								sum(cellvalue) as ReportData, 
+								(Cast(left($CYMONTHEND$,4) as varchar) + Cast(ElementID as varchar)) as MappingID, 
+								'' as StateName, 0 as StateID, '' as StateShortName, 'USA' as RegionName, 0 as RegionID, '' as AgencyName, '' as RegionLongName 
+								from $DATABASENAME$ M 
+								where elementid in ($ELEMENTID$)  and IsSystemEstimate = '0'
+								and cymonth between $CYMONTHSTART$ and $CYMONTHEND$ 								
+								AND AgencyId IN 
+								(SELECT APFW.AgencyId 
+								FROM TAgency_Program_FormWhen APFW 
+								INNER JOIN TAgency A 
+								ON APFW.AgencyId = A.AgencyId 
+								AND APFW.FormId = '$FORMID$' 
+								AND APFW.ProgramId = '$PROGRAMID$' 
+								INNER JOIN TState S 
+								ON A.StateId = S.StateId 
+								AND (nullif($REGIONID$,0) is null or S.RegionId = $REGIONID$) 
+								AND (APFW.CYMonthStart <= $CYMONTHEND$ 
+								AND APFW.CYMonthEnd >= $CYMONTHSTART$
+								 )  
+								) 
+								group by ElementID");
+				ItemGrantSql.Replace("$DATABASENAME$", databaseName);
+				ItemGrantSql.Replace("$CYMONTHSTART$", cyMonthStart);
+				ItemGrantSql.Replace("$CYMONTHEND$", cyMonthEnd);
+				ItemGrantSql.Replace("$ELEMENTID$", elementID);
+				ItemGrantSql.Replace("$FORMID$", formID);
+				ItemGrantSql.Replace("$PROGRAMID$", programID);
+				ItemGrantSql.Replace("$REGIONID$", regionId.ToString());
+				return ItemGrantSql;
+			}
+			
+			#endregion
+			
+			#region functions to generate mapping datatable with element id associated with row and col
+			private void PopulateQtrArray()
+			{
+				qtrArray = new ArrayList();
+				qtrArray.Add(Convert.ToString((Convert.ToInt32(cyMonthStart)+2))+","+"true");
+				string xtest =cyMonthEnd.Substring(4,2);
+				if (Convert.ToInt16(cyMonthEnd.Substring(4,2))-6>0)
+				{
+					qtrArray.Add(Convert.ToString((Convert.ToInt32(cyMonthEnd)-6))+","+"true");
+				}
+				if (Convert.ToInt16(cyMonthEnd.Substring(4,2))-3>0)
+				{
+					qtrArray.Add(Convert.ToString((Convert.ToInt32(cyMonthEnd)-3))+","+"true");
+				}
+				qtrArray.Add(cyMonthEnd+","+"true");
+				qtrArray.Add(Convert.ToString(Convert.ToInt32(cyMonthStart))+","+"false");
+			}
+
+			private ArrayList mappingIDCellArray(string intervalTime, string elementID, int row, int col)
+			{
+				ArrayList mappingIDCellArray = new ArrayList();
+				string mappingID = intervalTime + elementID;
+				mappingIDCellArray.Add(mappingID);
+				mappingIDCellArray.Add(row);
+				mappingIDCellArray.Add(col);
+				return mappingIDCellArray;			
+			}
+
+			private ArrayList PopulateMappingIDArray(ArrayList timeArray, ArrayList ElementRowColList)
+			{
+				ArrayList PMappingIDArray = new ArrayList();
+				char[] splitter  = {','};
+				string elementID, timeString, loadToRange;
+				int row, col;
+				int rowNum, colNum;
+				string [] ElementString, TimeArrayString;
+                
+				for (int i = 0; i < ElementRowColList.Count; i++)
+				{			
+					ElementString =ElementRowColList[i].ToString().Split(splitter);
+					elementID = ElementRowColList[i].ToString().Split(splitter)[0];
+					row = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[1]);
+					col = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[2]);
+
+
+					if (ElementString.Length<=3)
+					{  
+						for (int j = 0; j < timeArray.Count; j++)
+						{	
+							TimeArrayString =timeArray[j].ToString().Split(splitter);
+							timeString = timeArray[j].ToString().Split(splitter)[0];
+							loadToRange = timeArray[j].ToString().Split(splitter)[1];
+							if (loadToRange=="false"){
+								//PMappingIDArray.Add(mappingIDCellArray(timeString,elementID,row,col));
+								PMappingIDArray.Add(mappingIDCellArray(cyMonthEnd.Substring(0,4).ToString(),elementID,row,col));
+							}
+						}
+					}
+					else 
+					{
+						rowNum = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[3]);
+						colNum = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[4]);
+						//for (int j = 0; j < timeArray.Count; j++)
+						//{							
+							for (int a = 0; a < rowNum; a++)
+							{
+								for (int b = 0; b < colNum ; b++)
+								{
+									string ttest = timeArray[b].ToString();
+									string elementIDtest = ElementRowColList[i].ToString().Split(splitter)[0];
+									int rowtest = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[1])+a;
+									int coltest = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[2])+b;
+									TimeArrayString =timeArray[b].ToString().Split(splitter);
+									timeString = timeArray[b].ToString().Split(splitter)[0];
+									loadToRange = timeArray[b].ToString().Split(splitter)[1];
+									if (loadToRange=="true")
+									{
+										PMappingIDArray.Add(mappingIDCellArray(timeString,elementID,row+a,col+b));
+									}
+								}
+							}
+						//}
+
+					}
+					
+					//PopulateMappingIDArray.Add(mappingIDCellArray(timeArray[i].ToString(),elementID,row,col+i));
+				
+				}
+				return PMappingIDArray;
+
+			}
+
+			private void PopulateMappingIDArray(ArrayList thisList, ArrayList timeArray, string elementID, int firstrow, int firstcol, int rowNum, int colNum)
+			{
+				ArrayList PopulateMappingIDArray = new ArrayList();
+
+				for (int i = 0; i < timeArray.Count; i++)
+				{
+					for (int j = 0; j < rowNum; j++)
+					{					
+						thisList.Add(mappingIDCellArray(timeArray[i].ToString(),elementID,firstrow+j,firstcol+i));
+					}
+				}
+			
+			}
+
+			
+			private ArrayList PopulateMappingIDArray(string timeString, ArrayList ElementRowColList)
+			{			
+				ArrayList PMappingIDArray = new ArrayList();
+				char[] splitter  = {','};
+				string elementID;
+				int row, col;
+				for (int i = 0; i < ElementRowColList.Count; i++)
+				{					
+					elementID = ElementRowColList[i].ToString().Split(splitter)[0];
+					row = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[1]);
+					col = Convert.ToInt16(ElementRowColList[i].ToString().Split(splitter)[2]);
+					PMappingIDArray.Add(mappingIDCellArray(timeString,elementID,row,col));
+				}				
+				return PMappingIDArray;
+			}
+
+			
+						
+			private DataTable GenerateMappingDataTable(ArrayList MappingIDArray)
+			{
+				DataTable mappingDT = new DataTable("MappingTable");
+			
+				mappingDT.Columns.Add(new DataColumn("MappingID", Type.GetType("System.String")));
+				mappingDT.Columns.Add(new DataColumn("MappingCol", Type.GetType("System.Int32")));
+				mappingDT.Columns.Add(new DataColumn("MappingRow", Type.GetType("System.Int32")));
+				
+				foreach (ArrayList innerList in MappingIDArray)
+				{
+						DataRow dr = mappingDT.NewRow();
+					
+						dr["MappingID"] = innerList[0].ToString();
+						dr["MappingRow"] = Convert.ToInt32(innerList[1].ToString());
+						dr["MappingCol"] = Convert.ToInt32(innerList[2].ToString());
+				
+						mappingDT.Rows.Add(dr);				     			
+				}
+				return mappingDT;
+			}
+			
+			#endregion
+			
+			#region utility functions to join datatable 
+			//FJC = First Join Column
+
+			//SJC = Second Join Column
+
+			public DataTable InnerJoin (DataTable First, DataTable Second, DataColumn[] FJC, DataColumn[] SJC)
+			{
+				//Create Empty Table
+				DataTable table = new DataTable("Join");
+
+				// Use a DataSet to leverage DataRelation
+				using(DataSet ds = new DataSet())
+				{
+					//Add Copy of Tables
+					ds.Tables.AddRange(new DataTable[]{First.Copy(),Second.Copy()});
+					
+					//Identify Joining Columns from First
+					DataColumn[] parentcolumns = new DataColumn[FJC.Length];
+					for(int i = 0; i < parentcolumns.Length; i++)
+					{
+						parentcolumns[i] = ds.Tables[0].Columns[FJC[i].ColumnName];
+					}
+
+					//Identify Joining Columns from Second
+					DataColumn[] childcolumns = new DataColumn[SJC.Length];
+
+					for(int i = 0; i < childcolumns.Length; i++)
+					{
+						childcolumns[i] = ds.Tables[1].Columns[SJC[i].ColumnName];
+					}
+
+					//Create DataRelation
+					DataRelation r = new DataRelation(string.Empty,parentcolumns,childcolumns,false);
+					ds.Relations.Add(r);
+
+					//Create Columns for JOIN table
+					for(int i = 0; i < First.Columns.Count; i++)
+					{
+						table.Columns.Add(First.Columns[i].ColumnName, First.Columns[i].DataType);
+					}
+
+					for(int i = 0; i < Second.Columns.Count; i++)
+					{
+						//Beware Duplicates
+						if(!table.Columns.Contains(Second.Columns[i].ColumnName))
+							table.Columns.Add(Second.Columns[i].ColumnName, Second.Columns[i].DataType);
+						else
+							table.Columns.Add(Second.Columns[i].ColumnName + "_Second", Second.Columns[i].DataType);
+					}
+					//Loop through First table
+					table.BeginLoadData();
+					foreach(DataRow firstrow in ds.Tables[0].Rows)
+					{
+						//Get "joined" rows
+						DataRow[] childrows = firstrow.GetChildRows(r);
+						if(childrows != null && childrows.Length > 0)
+						{
+							object[] parentarray = firstrow.ItemArray; 
+							foreach(DataRow secondrow in childrows)
+							{
+								object[] secondarray = secondrow.ItemArray;
+								object[] joinarray = new object[parentarray.Length+secondarray.Length];
+								Array.Copy(parentarray,0,joinarray,0,parentarray.Length);
+								Array.Copy(secondarray,0,joinarray,parentarray.Length,secondarray.Length);
+								table.LoadDataRow(joinarray,true);
+							}
+						}
+					}
+					table.EndLoadData();
+				}
+				return table;
+			}
+		
+
+			public DataTable InnerJoinDataTable (DataTable First, DataTable Second, DataColumn FJC, DataColumn SJC)
+			{
+				return InnerJoin(First, Second, new DataColumn[]{FJC}, new DataColumn[]{SJC});
+			}
+			public DataTable InnerJoinDataTable (DataTable First, DataTable Second, string FJC, string SJC)
+			{
+				return InnerJoin(First, Second, new DataColumn[]{First.Columns[FJC]}, new DataColumn[]{Second.Columns[SJC]});
+			}
+			
+			//left outer join
+
+			//FJC = First Join Column 
+
+			//SJC = Second Join Column 
+
+			public DataTable LeftJoin (DataTable First, DataTable Second, DataColumn[] FJC, DataColumn[] SJC) 
+			{ 
+				//Create Empty Table 
+				DataTable table = new DataTable("Join"); 
+
+				// Use a DataSet to leverage DataRelation 
+				using(DataSet ds = new DataSet()) 
+				{ 
+					//Add Copy of Tables 
+					ds.Tables.AddRange(new DataTable[]{First.Copy(),Second.Copy()}); 
+
+					//Identify Joining Columns from First 
+					DataColumn[] parentcolumns = new DataColumn[FJC.Length]; 
+
+					for(int i = 0; i < parentcolumns.Length; i++) 
+					{ 
+						parentcolumns[i] = ds.Tables[0].Columns[FJC[i].ColumnName]; 
+					} 
+
+					//Identify Joining Columns from Second 
+					DataColumn[] childcolumns = new DataColumn[SJC.Length]; 
+
+					for(int i = 0; i < childcolumns.Length; i++) 
+					{ 
+						childcolumns[i] = ds.Tables[1].Columns[SJC[i].ColumnName]; 
+					} 
+
+					//Create DataRelation 
+					DataRelation r = new DataRelation(string.Empty,parentcolumns,childcolumns,false); 
+					ds.Relations.Add(r); 
+
+					//Create Columns for JOIN table 
+					for(int i = 0; i < First.Columns.Count; i++) 
+					{ 
+						table.Columns.Add(First.Columns[i].ColumnName, First.Columns[i].DataType); 
+					} 
+
+					for(int i = 0; i < Second.Columns.Count; i++) 
+					{ 
+						//Beware Duplicates 
+						if(!table.Columns.Contains(Second.Columns[i].ColumnName)) 
+							table.Columns.Add(Second.Columns[i].ColumnName, Second.Columns[i].DataType); 
+						else 
+							table.Columns.Add(Second.Columns[i].ColumnName + "_Second", Second.Columns[i].DataType); 
+					} 
+
+
+					//Loop through First table 
+					table.BeginLoadData(); 
+
+					foreach(DataRow firstrow in ds.Tables[0].Rows) 
+					{ 
+						//Get "joined" rows 
+						DataRow[] childrows = firstrow.GetChildRows(r); 
+						if(childrows != null && childrows.Length > 0) 
+						{ 
+							object[] parentarray = firstrow.ItemArray; 
+							foreach(DataRow secondrow in childrows) 
+							{ 
+								object[] secondarray = secondrow.ItemArray; 
+								object[] joinarray = new object[parentarray.Length+secondarray.Length]; 
+								Array.Copy(parentarray,0,joinarray,0,parentarray.Length); 
+								Array.Copy(secondarray,0,joinarray,parentarray.Length,secondarray.Length); 
+								table.LoadDataRow(joinarray,true); 
+							} 
+						} 
+						else 
+						{ 
+							object[] parentarray = firstrow.ItemArray; 
+							object[] joinarray = new object[parentarray.Length]; 
+							Array.Copy(parentarray,0,joinarray,0,parentarray.Length); 
+							table.LoadDataRow(joinarray,true); 
+						} 
+					} 
+					table.EndLoadData(); 
+				} 
+
+				return table; 
+			} 
+			
+			public DataTable LeftJoinDataTable (DataTable First, DataTable Second, string FJC, string SJC) 
+			{ 
+				return LeftJoin(First, Second, new DataColumn[]{First.Columns[FJC]}, new DataColumn[]{First.Columns[SJC]}); 
+			} 
+			#endregion		
+		}
+	}
+}

@@ -1,0 +1,1 @@
+gXMLBuffer="<?xml version=\"1.0\" encoding=\"UTF-8\"?><cki><ck fm=\"10.0 Appendix A: Glossary\" to=\"8.3.2 Data Element Definition Summary\" num=\"83\"/><ck fm=\"8.3.3 Update Element Description\" to=\"9.0 Help\" num=\"17\"/></cki>";

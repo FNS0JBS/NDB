@@ -1,0 +1,136 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="generator" content="Adobe RoboHelp 2015" />
+<meta name="OriginalFile" content="NDB_8.2_User_Manual_version_1.3.docx" />
+<title>8.1.1 Data Update Functions</title>
+<link rel="stylesheet" href="NDB_8.2_User_Manual_version_1.3.css" type="text/css" />
+<link rel="stylesheet" href="../RHStyleMapping.css" type="text/css" />
+<script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript" src="../whver.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whlang.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js" charset="utf-8"></script>
+
+</head>
+<body link="blue" vlink="purple"><script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.gbWhTopic)
+{
+	var strUrl = document.location.href;
+	var bc = 0;
+	var n = strUrl.toLowerCase().indexOf("bc-");
+	if(n != -1)
+	{
+		document.location.replace(strUrl.substring(0, n));
+		bc = strUrl.substring(n+3);
+	}
+
+	if (window.addTocInfo)
+	{
+	addTocInfo("8.0 Administration\n8.1 Database Update\n8.1.1 Data Update Functions");
+addAvenueInfo("Untitled","NDB_8.2_User_Manual_version_1.2/8_1_Database_Update.htm","NDB_8.2_User_Manual_version_1.2/8_1_2_Gate_Control.htm");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	
+	document.write("<p style=\"text-align:right\"> ");
+AddMasterBreadcrumbs("../index.htm", "", ">", "Home", "1_0_Introduction.htm");
+document.write("<a href=\"8_0_Administration.htm\">8.0 Administration<\/a> > <a href=\"8_1_Database_Update.htm\">8.1 Database Update<\/a> > 8.1.1 Data Update Functions<\/p>");
+
+}
+else
+	if (window.gbIE4)
+		document.location.reload();
+
+onLoadHandler = function()
+{
+  if (window.setRelStartPage)
+	{
+	setTimeout("setRelStartPage('../index.htm');", 1)
+
+    setTimeout("UpdateBreadCrumbsMarker();", 1);
+	}
+}
+
+if (window.addEventListener){  
+	window.addEventListener('load', onLoadHandler, false);   
+} else if (window.attachEvent){  
+	window.attachEvent('onload', onLoadHandler);  
+}
+
+function onSetStartPage()
+{
+  autoSync(1);
+  sendSyncInfo();
+  sendAveInfoOut();
+}
+//-->
+//]]></script>
+<script type="text/javascript" src="../ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<p class="WD_Heading3">8.1.1<span style=" font:7.0pt 'Times New Roman';"><font size="1" style="font-size:7pt;">&#160;&#160;&#160;&#160;&#160;&#160;</font></span> Data Update Functions</p>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">A system administrator uses the <b><span style=" font-family:'Verdana' ,'sans-serif';">Update DB</span></b> function to control the movement of data among <a href="javascript:TextPopup(this)" id="HotSpot36055" class="glossterm">NDB</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot36055', 'POPUP36055');
+//]]></script><span class="glosstext" id="POPUP36055" style="display: none;"> National Data Bank</span> databases.  Forms-related data migrates from the <a href="javascript:TextPopup(this)" id="HotSpot31159" class="glossterm">Analysis</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot31159', 'POPUP31159');
+//]]></script><span class="glosstext" id="POPUP31159" style="display: none;"> This NDB database provides access to the latest raw data that has been certified by the State Agencies and posted by the Regional Offices.&#160; The database is mainly used by authorized Budget and Program Staff to analyze the data submitted by the grantees.</span> Database to <a href="javascript:TextPopup(this)" id="HotSpot52948" class="glossterm">Preload</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot52948', 'POPUP52948');
+//]]></script><span class="glosstext" id="POPUP52948" style="display: none;"> This NDB database provides access to preliminary data that has been certified by the State Agencies and posted by the Regional Offices.&#160; The database is mainly used by authorized Budget and Program Staff to review and evaluate data accuracy prior to releasing the data to the Public Use database.</span>; this is selectable by <a href="javascript:TextPopup(this)" id="HotSpot29086" class="glossterm">form</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot29086', 'POPUP29086');
+//]]></script><span class="glosstext" id="POPUP29086" style="display: none;"> An FNS reporting form, either a paper form or an electronic representation in an FNS system</span>, using <b><span style=" font-family:'Verdana' ,'sans-serif';"><a href="javascript:TextPopup(this)" id="HotSpot10416" class="glossterm">Gate</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot10416', 'POPUP10416');
+//]]></script><span class="glosstext" id="POPUP10416" style="display: none;"> A means of controlling the loading of new submission data by selecting individual form types</span> Control</span></b>, which is illustrated in Figure 4.</p>
+<p class="WD_Normal" style=" margin-top:12.0pt; margin-right:0in; margin-bottom:.1in; margin-left:0in;"><img border="0" width="602" height="297" src="image165.png" alt="" /></p>
+<p class="WD_Caption" style=" margin-top:8.0pt; margin-right:0in; margin-bottom:12.0pt; margin-left:0in;"><a name="Figure_4_NDB_8_2" id="Figure_4_NDB_8_2"><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">Figure</font></span></a> <span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">4</font></span><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;">: NDB 8.2 Database Update Types</font></span><span style=" font-size:12.0pt;"><font size="3" style="font-size:12pt;"></font></span></p>
+<p class="WD_Normal" style=" margin-top:12.0pt; margin-right:0in; margin-bottom:12.0pt; margin-left:0in;">The other functions are requested individually; committing the Lowest-Level elements to Preload, updating the <a href="javascript:TextPopup(this)" id="HotSpot28182" class="glossterm">Public Use</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot28182', 'POPUP28182');
+//]]></script><span class="glosstext" id="POPUP28182" style="display: none;"> Data in this NDB database is releasable to the general public.&#160; It is the official source of Food and Nutrition Service (FNS) participation and program data submitted by grantees.</span> and <a href="javascript:TextPopup(this)" id="HotSpot55259" class="glossterm">Greensheets</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot55259', 'POPUP55259');
+//]]></script><span class="glosstext" id="POPUP55259" style="display: none;"> This NDB database contains program participation and cost data as of September of the current fiscal year.&#160; Data is “locked” for a year and it is used as part of the publication of yearly “Budget Greensheets.”</span> <span style=" font-family:'Arial' ,'sans-serif';"></span>Databases, and preparing <a href="javascript:TextPopup(this)" id="HotSpot54719" class="glossterm">PCIMS</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot54719', 'POPUP54719');
+//]]></script><span class="glosstext" id="POPUP54719" style="display: none;"> Processed Commodities Inventory Management System, PCIMS is used to acquire, track, or distribute commodities for domestic and export Federal food programs.</span> data for processing.</p>
+<p class="WD_Normal" style=" margin-top:12.0pt; margin-right:0in; margin-bottom:12.0pt; margin-left:0in;">Each function prompts the administrator for confirmation to avoid an accidental update.&#160; Once performed, these updates cannot be reversed, short of recovering the database.</p>
+<script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+
+
+highlightSearch();
+//-->
+//]]></script>
+</body>
+</html>

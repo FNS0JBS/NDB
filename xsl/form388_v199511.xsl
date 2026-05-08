@@ -1,0 +1,397 @@
+<?xml version="1.0"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+      xmlns:msxsl="urn:schemas-microsoft-com:xslt" 
+      xmlns:xa="urn:schemas-microsoft-com:xml-analysis:mddataset" 
+      xmlns:ndb="ndb" 
+      xmlns:ms="urn:schemas-microsoft-com:xslt"
+      xmlns:dt="urn:schemas-microsoft-com:datatypes"
+      version="1.0">
+<xsl:output method='html'/>
+<xsl:param name="workbook"/>
+<xsl:decimal-format name="number" decimal-separator='.' NaN="&#160;" grouping-separator=',' />
+
+<xsl:template match='/'>
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<meta name="ProgId" content="Excel.Sheet"/>
+<xsl:text disable-output-escaping="yes">
+&lt;style>
+&lt;!--
+@page
+	{mso-header-data:&amp;RPage &amp;P of &amp;N;
+	margin:.5in .0in .5in .0in;
+	mso-horizontal-page-align: center;
+	mso-header-margin:0in;
+	mso-footer-margin:0in;
+	mso-page-orientation:landscape;
+	mso-horizontal-page-align:center;}
+table
+	{
+	mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";
+	padding:2pt;
+	border-collapse: collapse;
+	table-layout:fixed;
+	width:717.2pt}
+tr
+	{mso-height-source:userset;
+	height:16.0pt}
+col
+	{mso-width-source:userset;
+	}
+br
+	{mso-data-placement:same-cell;}
+
+td
+	{font-size:8pt;
+	font-family:Arial, sans-serif;
+	border:0.5pt solid #c0c0c0;
+	padding:3pt;
+	mso-ignore:padding;
+	color:windowtext;
+	mso-generic-font-family:auto;
+	mso-font-charset:0;
+	mso-number-format:"\#\,\#\#0";
+	vertical-align:top;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	mso-rotate:0;}
+--&gt;
+&lt;/style>
+</xsl:text>
+<xsl:choose>
+<xsl:when test="$workbook=1">
+	<xsl:text disable-output-escaping="yes">
+	&lt;!--[if gte mso 9]>
+	&lt;xml&gt;
+	     &lt;x:WorksheetOptions>
+	      &lt;x:FitToPage/>
+	      &lt;x:Print>
+	       &lt;x:ValidPrinterInfo/>
+	       &lt;x:HorizontalResolution>600&lt;/x:HorizontalResolution>
+	       &lt;x:VerticalResolution>600&lt;/x:VerticalResolution>
+	      &lt;/x:Print>
+	      &lt;x:Selected/>
+	      &lt;x:DoNotDisplayGridlines/>
+	     &lt;/x:WorksheetOptions>
+	&lt;/xml&gt;
+	&lt;![endif]--&gt;
+	</xsl:text>
+</xsl:when>
+<xsl:otherwise>
+	<xsl:text disable-output-escaping="yes">
+	&lt;!--[if gte mso 9]>
+	&lt;xml&gt;
+	 &lt;x:ExcelWorkbook>
+	  &lt;x:ExcelWorksheets>
+	   &lt;x:ExcelWorksheet>
+	    &lt;x:Name>Page&lt;/x:Name>
+	     &lt;x:WorksheetOptions>
+	      &lt;x:FitToPage/>
+	      &lt;x:Print>
+	       &lt;x:ValidPrinterInfo/>
+	       &lt;x:HorizontalResolution>600&lt;/x:HorizontalResolution>
+	       &lt;x:VerticalResolution>600&lt;/x:VerticalResolution>
+	      &lt;/x:Print>
+	      &lt;x:Selected/>
+	      &lt;x:DoNotDisplayGridlines/>
+	     &lt;/x:WorksheetOptions>
+	   &lt;/x:ExcelWorksheet>
+	  &lt;/x:ExcelWorksheets>
+	 &lt;/x:ExcelWorkbook>
+	&lt;/xml&gt;
+	&lt;![endif]--&gt;
+	</xsl:text>
+</xsl:otherwise>
+</xsl:choose>
+
+</head>
+
+<body link="blue" vlink="purple">
+<table cellspacing="0">
+<col style="mso-width-source:userset;width:168.6pt"/>
+<col style="mso-width-source:userset;width:122.0pt"/>
+<col style="mso-width-source:userset;width:129.6pt"/>
+<col style="mso-width-source:userset;width:71.7pt"/>
+<col style="mso-width-source:userset;width:73.1pt"/>
+<col style="mso-width-source:userset;width:152.2pt"/>
+
+  <tr style='mso-height-source:userset;height:12.2pt;font-weight:bold;'> 
+    <td colspan="6" style='font-size:6.0pt;vertical-align:top;border-top:none;border-left:none;border-right:none;'> 
+      <div align="right">FORM APPROVED OMB NO. 0584-0081</div>
+    </td>
+  </tr>
+  <tr style='mso-height-source:userset;height:34pt;'> 
+    <td colspan="2" style='vertical-align:bottom;border-top: 2pt solid;text-align:center;border-bottom:none;border-left:none;height:31.5pt;'>
+    U.S. DEPARTMENT OF AGRICULTURE <br/> 
+    Food and Nutrition Service
+    </td>
+    <td colspan="4" rowspan="2" style='border-top: 2pt solid;text-align:justify;font-weight:bold;border-right:none;'>
+      Public reporting burden for this collection of information is estimated to
+      average 5.6 hours per response, including the time for reviewing instructions,
+      searching existing data sources, gathering and maintaining the data needed,
+      and completing and reviewing the collection of information. Send comments
+      regarding this burden estimate or any other aspect of this collection of 
+      information, including suggestions for reducing this burden to Department of 
+      Agriculture, Clearance Officer, OIRM, AG Box 7630, Washington, D.C. 20250.
+      </td>
+  </tr>
+  <tr style='mso-height-source:userset;height:38pt;'> 
+    <td colspan="2" style='vertical-align:top;font-weight:bold;font-size:12.0pt;text-align:center;border-bottom:none;border-top:none;border-left:none;'>
+    STATE ISSUANCE AND <br/>PARTICIPATION ESTIMATES
+    </td>
+  </tr>
+  <tr style='mso-height-source:userset;height:34pt;'> 
+    <td colspan="2" style='vertical-align:middle;border-top:none;border-left:none;'>DUE DATE: By the 19th of each month, phone data to the appropriate 
+      FNS Regional Office and mail the original to the FNS Regional Office.</td>
+    <td style='font-weight:bold;font-size:9.0pt;text-align:center;width:103pt;vertical-align:middle;'>CURRENT MONTH</td>
+    <td colspan="2" style='font-weight:bold;font-size:9.0pt;text-align:center;width:113pt;vertical-align:middle;'>PREVIOUS MONTH</td>
+    <td style='font-weight:bold;font-size:9.0pt;text-align:center;width:123pt;vertical-align:middle;border-right:none;'>SECOND <br/>PRECEDING MONTH</td>
+  </tr>
+  <tr> 
+    <td rowspan = "2" colspan="2" style='border-top: 1.2pt solid;vertical-align:middle;font-weight:bold;border-bottom:none;border-left:none;'>
+        1. STATE AND CODE 
+        <span style='text-decoration:underline;'>
+		   <xsl:choose>
+		      <xsl:when test="/Submissions/Submission/Geographic/@Level = 'Agency'">
+		        <xsl:value-of select="/Submissions/Submission/Geographic[@Level='Agency']/Agency/@Name"/> (<xsl:value-of select="/Submissions/Submission/Geographic[@Level='Agency']/Agency/@AgencyId"/>) 
+		        <xsl:value-of select="substring(/Submissions/Submission/Program/@ProgramId,5,5)"/>, Revision <xsl:value-of select="/Submissions/Submission/Revision"/>
+		        &#160;&#160;&#160;&#160;&#160;&#160;
+		      </xsl:when>
+		      <xsl:otherwise>
+				<xsl:value-of select="/Submissions/Submission/Geographic[@Level='US']/US/@Name"/> 
+				<xsl:value-of select="/Submissions/Submission/Geographic[@Level='Region']/Region/@Name"/> 
+				<xsl:value-of select="/Submissions/Submission/Geographic[@Level='State']/State/@Name"/> 
+				&#160;&#160;
+		        <xsl:value-of select="substring(/Submissions/Submission/Program/@ProgramId,5,5)"/>
+		        &#160;&#160;&#160;&#160;&#160;&#160;
+		      </xsl:otherwise>
+		   </xsl:choose>
+        </span>
+    </td>
+    <td style='border-top: 1.2pt solid;border-bottom:none;'>MONTH/YEAR</td>
+    <td colspan="2" style='border-top: 1.2pt solid;border-bottom:none;'>MONTH/YEAR</td>
+    <td style='border-top: 1.2pt solid;border-bottom:none;border-right:none;'>MONTH/YEAR</td>
+  </tr>
+  <tr> 
+    <td style='mso-number-format:"\@";text-align:center;border-top:none;'>
+<xsl:if test="string-length(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth) &gt; 0">
+    <b><xsl:value-of select="number(substring(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth,5,2))"/>/<xsl:value-of select="substring(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth,1,4)"/></b>
+</xsl:if>    
+    </td>
+    <td colspan="2" style='mso-number-format:"\@";text-align:center;border-top:none;'>
+ <xsl:if test="string-length(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth) &gt; 0">
+	    <b>
+			<xsl:call-template name="printPreviousMonth">
+		    	<xsl:with-param name="year" select="number(substring(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth,1,4))"/>
+		    	<xsl:with-param name="month" select="number(substring(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth,5,2))"/>
+		    </xsl:call-template>
+    	</b>
+</xsl:if>
+    </td>
+    <td style='mso-number-format:"\@";text-align:center;border-top:none;border-right:none;'>
+ <xsl:if test="string-length(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth) &gt; 0">
+	    <b>
+			<xsl:call-template name="printSecondPrecedingMonth">
+		    	<xsl:with-param name="year" select="number(substring(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth,1,4))"/>
+		    	<xsl:with-param name="month" select="number(substring(/Submissions/Submission/Time[@Level='Month']/ForCYMonth/@CYMonth,5,2))"/>
+		    </xsl:call-template>
+    	</b>
+</xsl:if>
+    </td>
+  </tr>
+  <tr> 
+    <td rowspan = "2" colspan="2" style='vertical-align:middle;font-weight:bold;border-bottom:none;border-top:none;border-left:none;'>
+        2. ISSUANCE (DOLLARS)  ___________________________________
+        <span style='text-decoration:underline;text-align:right;'></span>
+    </td>
+    <td style='border-bottom:none;'>ORIGINAL ESTIMATE</td>
+    <td colspan="2" style='border-bottom:none;'>REVISED ESTIMATE</td>
+    <td style='border-bottom:none;border-right:none;'>REVISED ESTIMATE</td>
+  </tr>
+  <tr> 
+    <td style='color:blue;font-weight:bold;text-align:right;mso-number-format:"_\(\0022$\0022* \#\,\#\#0_\)\;_\(\0022$\0022* \\\(\#\,\#\#0\\\)\;_\(\0022$\0022* \0022-\0022_\)\;_\(\@_\)";border-top:none;'>
+ <xsl:if test="string-length(/Submissions/Submission/SubmissionData/Row[@RowNumber='2']/Column[@ColumnOrder='1']/@Value) &gt; 0">
+  		$<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='2']/Column[@ColumnOrder='1']/@Value,'#,##0','number')"/>
+ </xsl:if>
+	</td>
+    <td colspan="2" style='color:blue;font-weight:bold;text-align:right;mso-number-format:"_\(\0022$\0022* \#\,\#\#0_\)\;_\(\0022$\0022* \\\(\#\,\#\#0\\\)\;_\(\0022$\0022* \0022-\0022_\)\;_\(\@_\)";border-top:none;'>
+ <xsl:if test="string-length(/Submissions/Submission/SubmissionData/Row[@RowNumber='2']/Column[@ColumnOrder='2']/@Value) &gt; 0">
+		$<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='2']/Column[@ColumnOrder='2']/@Value,'#,##0','number')"/>
+ </xsl:if>
+	</td>
+	<td style='color:blue;font-weight:bold;text-align:right;mso-number-format:"_\(\0022$\0022* \#\,\#\#0_\)\;_\(\0022$\0022* \\\(\#\,\#\#0\\\)\;_\(\0022$\0022* \0022-\0022_\)\;_\(\@_\)";border-top:none;border-right:none;'>
+  <xsl:if test="string-length(/Submissions/Submission/SubmissionData/Row[@RowNumber='2']/Column[@ColumnOrder='3']/@Value) &gt; 0">
+		$<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='2']/Column[@ColumnOrder='3']/@Value,'#,##0','number')"/>
+  </xsl:if>	   
+	</td>
+  </tr>
+  <tr> 
+    <td rowspan = "2" colspan="2" style='vertical-align:middle;font-weight:bold;border-bottom:none;border-top:none;border-left:none;'>
+    3. NUMBER OF PARTICIPATING PEOPLE ______________________
+    </td>
+    <td style='border-bottom:none;'>ORIGINAL ESTIMATE</td>
+    <td colspan="2" style='border-bottom:none;'>REVISED ESTIMATE</td>
+    <td style='border-bottom:none;border-right:none;'>ACTUAL/FINAL</td>
+  </tr>
+  <tr> 
+    <td style='color:blue;font-weight:bold;text-align:right;border-top:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='3']/Column[@ColumnOrder='1']/@Value,'#,##0','number')"/>
+	</td>
+    <td colspan="2" style='color:blue;font-weight:bold;text-align:right;border-top:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='3']/Column[@ColumnOrder='2']/@Value,'#,##0','number')"/>
+	</td>
+    <td style='color:blue;font-weight:bold;text-align:right;border-top:none;border-right:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='3']/Column[@ColumnOrder='3']/@Value,'#,##0','number')"/>
+	</td>
+  </tr>
+  <tr> 
+    <td colspan="5" style='border-top:none;border-bottom:none;border-top:none;border-left:none;'>(a) NON ASSISTANCE (SEE SPECIAL INSTRUCTIONS FOR MARCH AND 
+      SEPTEMBER REPORTING OF THIS ITEM)</td>
+    <td style='color:blue;font-weight:bold;text-align:right;border-right:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='3a']/Column[@ColumnOrder='3']/@Value,'#,##0','number')"/>
+	</td>
+  </tr>
+  <tr> 
+    <td colspan="5" style='border-top:none;border-bottom:none;border-top:none;border-left:none;'>(b) PUBLIC ASSISTANCE (SEE SPECIAL INSTRUCTIONS FOR MARCH 
+      AND SEPTEMBER REPORTING OF THIS ITEM)</td>
+    <td style='color:blue;font-weight:bold;text-align:right;border-right:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='3b']/Column[@ColumnOrder='3']/@Value,'#,##0','number')"/>
+	</td>
+  </tr>
+  <tr> 
+    <td rowspan = "2" colspan="2" style='vertical-align:middle;font-weight:bold;border-top:none;border-bottom:none;border-top:none;border-left:none;'>
+       4. NUMBER OF PARTICIPATING HOUSEHOLDS _________________
+    </td>
+    <td style='border-bottom:none;'>ORIGINAL ESTIMATE</td>
+    <td colspan="2" style='border-bottom:none;'>REVISED ESTIMATE</td>
+    <td style='border-bottom:none;border-right:none;'>ACTUAL/FINAL</td>
+  </tr>
+  <tr> 
+    <td style='color:blue;font-weight:bold;text-align:right;border-top:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='4']/Column[@ColumnOrder='1']/@Value,'#,##0','number')"/>
+	</td>
+    <td colspan="2" style='color:blue;font-weight:bold;text-align:right;border-top:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='4']/Column[@ColumnOrder='2']/@Value,'#,##0','number')"/>
+	</td>
+    <td style='color:blue;font-weight:bold;text-align:right;border-top:none;border-right:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='4']/Column[@ColumnOrder='3']/@Value,'#,##0','number')"/>
+	</td>
+  </tr>
+  <tr> 
+    <td colspan="5" style='border-top:none;border-bottom:none;border-top:none;border-left:none;'>(a) NON ASSISTANCE (SEE SPECIAL INSTRUCTIONS FOR MARCH AND 
+      SEPTEMBER REPORTING OF THIS ITEM)</td>
+    <td style='color:blue;font-weight:bold;text-align:right;border-right:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='4a']/Column[@ColumnOrder='3']/@Value,'#,##0','number')"/>
+	</td>
+  </tr>
+  <tr> 
+    <td colspan="5" style='border-top:none;border-left:none;'>(b) PUBLIC ASSISTANCE (SEE SPECIAL INSTRUCTIONS FOR MARCH 
+      AND SEPTEMBER REPORTING OF THIS ITEM)</td>
+    <td style='color:blue;font-weight:bold;text-align:right;border-right:none;'>
+		<xsl:value-of select="format-number(/Submissions/Submission/SubmissionData/Row[@RowNumber='4b']/Column[@ColumnOrder='3']/@Value,'#,##0','number')"/>
+	</td>
+  </tr>
+  <tr style='mso-height-source:userset;height:60.0pt;font-weight:bold;'> 
+    <td colspan="6" style='border-left:none;border-right:none;'>5. REMARKS <br/>
+    <xsl:choose>
+		<xsl:when test="contains(normalize-space(/Submissions/Submission/Remarks), '~')">
+			<xsl:if test="substring-before(normalize-space(/Submissions/Submission/Remarks),'~') != '' and substring-after(normalize-space(/Submissions/Submission/Remarks), '~')!= ''">
+				<xsl:value-of select = "substring-before(normalize-space(/Submissions/Submission/Remarks), '~')"/>
+				<br/>
+				<xsl:value-of select = "substring-after(normalize-space(/Submissions/Submission/Remarks), '~')"/>
+			</xsl:if>
+			<xsl:if test="substring-before(normalize-space(/Submissions/Submission/Remarks),'~') = ''">
+				<xsl:value-of select = "substring-after(normalize-space(/Submissions/Submission/Remarks), '~')"/>
+			</xsl:if>	
+			<xsl:if test="substring-after(normalize-space(/Submissions/Submission/Remarks),'~') = ''">
+				<xsl:value-of select = "substring-before(normalize-space(/Submissions/Submission/Remarks), '~')"/>
+			</xsl:if>
+			<xsl:if test="normalize-space(/Submissions/Submission/Remarks) = '~'">
+			</xsl:if>
+		</xsl:when>
+		<xsl:otherwise>
+			<xsl:value-of select = "normalize-space(/Submissions/Submission/Remarks)"/>
+		</xsl:otherwise>
+	</xsl:choose>
+    </td>
+  </tr>
+  <tr style='mso-height-source:userset;height:40.0pt;'> 
+    <td colspan="1" style='font-weight:bold;border-left:none;'>DATE
+    	<br/><span style='mso-number-format:"mm\/dd\/yy";text-align:left;font-weight:bold;'>
+    	 <xsl:value-of select="/Submissions/Submission/SignDate"/>
+    	 </span>
+    </td>
+    <td colspan="3" style='font-weight:bold;'>NAME OF AUTHORIZED OFFICIAL</td>
+    <td colspan="2" style='font-weight:bold;border-right:none;'>TITLE OF AUTHORIZED OFFICIAL</td>
+  </tr>
+  <tr style='mso-height-source:userset;height:40.0pt;'> 
+    <td colspan="1" style='border-bottom: 2pt solid;font-weight:bold;border-left:none;'>STAMP DATE
+    	<br/><span style='mso-number-format:"mm\/dd\/yy";text-align:left;font-weight:bold;'>
+    	 <xsl:value-of select="/Submissions/Submission/StampDate"/>
+    	 </span>
+    </td>
+    <td colspan="3" style='border-bottom: 2pt solid;font-weight:bold;'>LAST UPDATED BY
+    	<br/><span style='text-align:left;font-weight:bold;'>
+    	 <xsl:value-of select="/Submissions/Submission/LastUpdateUser/@UserId"/>
+    	 </span>
+    </td>
+    <td colspan="2" style='border-bottom: 2pt solid;font-weight:bold;border-right:none;'>LAST UPDATED ON
+    	<br/><span style='mso-number-format:"mm\/dd\/yy";text-align:left;font-weight:bold;'>
+    	 <xsl:value-of select="/Submissions/Submission/LastUpdateDate"/>
+    	 </span>
+    </td>
+  </tr>
+  <tr style='mso-height-source:userset;height:12.0pt;'> 
+    <td colspan="3" style='border-width:0pt;padding:0pt;font-size:6pt;border:none;'>FORM FCS-388 (11-95) Previous editions are obsolete</td>
+    <td colspan="3" style='border-width:0pt;padding:0pt;font-size:6pt;text-align:right;border:none;'>
+    Printed on <xsl:value-of select="/Submissions/@GenerateDateTime"/>
+    
+    </td>
+  </tr>
+  <tr style='mso-height-source:userset;height:8.8pt;'> 
+    <td colspan="3" style='border-width:0pt;padding:0pt;vertical-align:top;font-size:6pt;border:none;'>NDB Electronic Version</td>
+    <td colspan="3" style='border-width:0pt;padding:0pt;vertical-align:top;font-size:6pt;text-align:right;border:none;'>Page 1 of 1</td>
+  </tr>
+</table>
+</body>
+</html>
+
+</xsl:template>
+
+<xsl:template name="printPreviousMonth">
+	<xsl:param name="year"/>
+	<xsl:param name="month"/>
+	<xsl:choose>
+		<xsl:when test="$month = 1">
+			12/<xsl:value-of select="$year - 1"/>
+		</xsl:when>
+		<xsl:otherwise>
+			<xsl:value-of select="$month - 1"/>/<xsl:value-of select="$year"/>
+		</xsl:otherwise>
+	</xsl:choose>
+</xsl:template>
+
+<xsl:template name="printSecondPrecedingMonth">
+	<xsl:param name="year"/>
+	<xsl:param name="month"/>
+	<xsl:choose>
+		<xsl:when test="$month=2">
+			12/<xsl:value-of select="$year - 1"/>
+		</xsl:when>
+		<xsl:when test="$month=1">
+			11/<xsl:value-of select="$year - 1"/>
+		</xsl:when>
+		<xsl:otherwise>
+			<xsl:value-of select="$month - 2"/>/<xsl:value-of select="$year"/>
+		</xsl:otherwise>
+	</xsl:choose>
+</xsl:template>
+
+</xsl:stylesheet>

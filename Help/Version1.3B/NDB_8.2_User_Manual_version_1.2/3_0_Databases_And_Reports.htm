@@ -1,0 +1,180 @@
+﻿<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="generator" content="Adobe RoboHelp 2015" />
+<meta name="OriginalFile" content="NDB_8.2_User_Manual_version_1.3_Basic_User.docx" />
+<title>3.0 Databases And Reports</title>
+<link rel="stylesheet" href="NDB_8.2_User_Manual_version_1.3_Basic_User.css" type="text/css" />
+<link rel="stylesheet" href="../RHStyleMapping.css" type="text/css" />
+<script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+    .style1
+    {
+        text-indent: -48px;
+        font-size: 12pt;
+        font-family: "Times New Roman", serif;
+        font-weight: bold;
+        margin-left: 48px;
+    }
+    .style3
+    {
+        font-size: 12pt;
+        font-family: "Times New Roman", serif;
+        font-weight: bold;
+        margin-left: 0px;
+    }
+    .style4
+    {
+        font-size: large;
+    }
+-->
+</style>
+<script type="text/javascript" language="javascript1.2" src="../whmsg.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript" src="../whver.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whutils.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whproxy.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whlang.js" charset="utf-8"></script>
+<script type="text/javascript" language="javascript1.2" src="../whtopic.js" charset="utf-8"></script>
+
+</head>
+<body link="blue" vlink="purple"><script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.gbWhTopic)
+{
+	var strUrl = document.location.href;
+	var bc = 0;
+	var n = strUrl.toLowerCase().indexOf("bc-");
+	if(n != -1)
+	{
+		document.location.replace(strUrl.substring(0, n));
+		bc = strUrl.substring(n+3);
+	}
+
+	if (window.addTocInfo)
+	{
+	addTocInfo("3.0 Databases And Reports");
+addAvenueInfo("Untitled","NDB_8.2_User_Manual_version_1.2/2_3_Data_Flow.htm","NDB_8.2_User_Manual_version_1.2/3_1_Common_Characteristics.htm");
+addButton("show",BTN_TEXT,"Show","","","","",0,0,"","","");
+
+	}
+	if (window.writeBtnStyle)
+		writeBtnStyle();
+
+	if (window.writeIntopicBar)
+		writeIntopicBar(1);
+
+	
+	document.write("<p style=\"text-align:right\"> ");
+AddMasterBreadcrumbs("../index.htm", "", ">", "Home", "1_0_Introduction.htm");
+document.write("3.0 Databases And Reports<\/p>");
+
+}
+else
+	if (window.gbIE4)
+		document.location.reload();
+
+onLoadHandler = function()
+{
+  if (window.setRelStartPage)
+	{
+	setTimeout("setRelStartPage('../index.htm');", 1)
+
+    setTimeout("UpdateBreadCrumbsMarker();", 1);
+	}
+}
+
+if (window.addEventListener){  
+	window.addEventListener('load', onLoadHandler, false);   
+} else if (window.attachEvent){  
+	window.attachEvent('onload', onLoadHandler);  
+}
+
+function onSetStartPage()
+{
+  autoSync(1);
+  sendSyncInfo();
+  sendAveInfoOut();
+}
+//-->
+//]]></script>
+<script type="text/javascript" src="../ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<p class="WD_Heading1"><strong><span class="style4">3.0</span></strong><span style=" font:7.0pt 'Times New Roman';"><font 
+        size="1" class="style4"><strong>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</strong></font></span><strong><span 
+        class="style4"> Databases And Reports</span></strong></p>
+<p class="WD_Normal" style="margin-top:12.0pt; margin-right:0in; margin-bottom:12.0pt; margin-left:0in;"><img border="0" width="823" height="91" src="image012.jpg" alt="PublicUseMenuPublic_20090908_v1.jpg" /></p>
+<p class="WD_Normal" style="margin-top:12.0pt; margin-right:0in; margin-bottom:12.0pt; margin-left:0in;">The primary function of <a href="javascript:TextPopup(this)" id="HotSpot30703" class="glossterm">NDB</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot30703', 'POPUP30703');
+//]]></script><span class="glosstext" id="POPUP30703" style="display: none;"> National Data Bank</span> 8.2 is on-demand reporting.  The reports are retrieved from the data warehouse within NDB by clicking the <b><span style=" font-family:'Verdana' ,'sans-serif';"><a href="javascript:TextPopup(this)" id="HotSpot14512" class="glossterm">Public Use</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot14512', 'POPUP14512');
+//]]></script><span class="glosstext" id="POPUP14512" style="display: none;"> Data in this NDB database is releasable to the general public.&#160; It is the official source of Food and Nutrition Service (FNS) participation and program data submitted by grantees.</span></span></b> tab.</p>
+<ul style=" margin-top:0in;" type="disc">
+<li>
+<p class="WD_Normal" style=" margin-bottom:12.0pt;">The <b><span style=" font-family:'Verdana' ,'sans-serif';">Public Use</span></b> database is a snapshot which is migrated monthly from <a href="javascript:TextPopup(this)" id="HotSpot32202" class="glossterm">Preload</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot32202', 'POPUP32202');
+//]]></script><span class="glosstext" id="POPUP32202" style="display: none;"> This NDB database provides access to preliminary data that has been certified by the State Agencies and posted by the Regional Offices.&#160; The database is mainly used by authorized Budget and Program Staff to review and evaluate data accuracy prior to releasing the data to the Public Use database.</span> following verification.  Data in this database is releasable to the general public.  It is the official source of data submitted by grantees about Food and Nutrition Service (<a href="javascript:TextPopup(this)" id="HotSpot59240" class="glossterm">FNS</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot59240', 'POPUP59240');
+//]]></script><span class="glosstext" id="POPUP59240" style="display: none;"> Food and Nutrition Service is an agency of USDA, with 1 national headquarters, 7 regional, and 59 field offices.&#160;&#160; Includes the Supplemental Nutrition Assistance Program (SNAP), Food Distribution Program, Child Nutrition Programs, and Women, Infants and Children (WIC) Program.</span>) participations and programs.</p>
+</li>
+</ul>
+<p class="WD_ListParagraph" style=" text-indent:-.25in;"><span style=" font-family:Symbol;">·<span style=" font:7.0pt 'Times New Roman';"><font size="1" style="font-size:7pt;">&#160;&#160;&#160;&#160;&#160;&#160;</font></span></span> There are other databases that are only available to advanced users (Preload, <a href="javascript:TextPopup(this)" id="HotSpot36502" class="glossterm">Analysis</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot36502', 'POPUP36502');
+//]]></script><span class="glosstext" id="POPUP36502" style="display: none;"> This NDB database provides access to the latest raw data that has been certified by the State Agencies and posted by the Regional Offices.&#160; The database is mainly used by authorized Budget and Program Staff to analyze the data submitted by the grantees.</span>, <a href="javascript:TextPopup(this)" id="HotSpot42496" class="glossterm">Greensheets</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot42496', 'POPUP42496');
+//]]></script><span class="glosstext" id="POPUP42496" style="display: none;"> This NDB database contains program participation and cost data as of September of the current fiscal year.&#160; Data is “locked” for a year and it is used as part of the publication of yearly “Budget Greensheets.”</span>, and <a href="javascript:TextPopup(this)" id="HotSpot53685" class="glossterm">Year-End</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('HotSpot53685', 'POPUP53685');
+//]]></script><span class="glosstext" id="POPUP53685" style="display: none;"> An NDB database that is based on the Preload database, but contains estimated values through the end of the current fiscal year.&#160; This database supports annual planning.</span>). Consult with a NDB administrator if you need access to these databases.</p>
+<script type="text/javascript" language="javascript1.2">//<![CDATA[
+<!--
+if (window.writeIntopicBar)
+	writeIntopicBar(0);
+
+
+highlightSearch();
+//-->
+//]]></script>
+    <p class="style1">
+        <a href="3_1_Common_Characteristics.htm">3.1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COMMON CHARACTERISTICS</a></p>
+    <p class="style1">
+        <a href="3_2_Report_Criteria.htm">3.2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REPORT CRITERIA</a></p>
+    <p class="style3">
+        &nbsp;&nbsp;&nbsp;<a href="3_2_1_Save_Report_Specifications.htm">3.2.1 &nbsp;&nbsp;&nbsp;Save Report 
+        Specifications</a></p>
+    <p class="style1">
+        &nbsp;&nbsp;&nbsp;<a href="3_2_2_Recall_Saved_Specs.htm">3.2.2 &nbsp;&nbsp;&nbsp;Recall Saved Specs</a></p>
+    <p class="style3">
+        <a href="3_3_Keydata_Reports_KD.htm">3.3 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KEYDATA REPORTS (KD)</a></p>
+    <p class="style3">
+        <a href="3_4_Standard_Fixed-Element_Reports_SF.htm">3.4 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STANDARD 
+        FIXED-ELEMENT REPORTS (SF)</a></p>
+    <p class="style3">
+        <a href="3_5_Standard_Custom-Element_State-Level_Reports_SC.htm">3.5 
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STANDARD CUSTOM-ELEMENT STATE-LEVEL REPORTS (SC)</a></p>
+    <p class="style3">
+        <a href="3_6_Standard_Custom-Element_Sub-State-Level_Reports_SS.htm">3.6 
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;STANDARD CUSTOM-ELEMENT &nbsp;</a><a href="javascript:TextPopup(this)" id="HotSpot12674" class="glossterm">Sub-State</a><script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+                                                                                                                                                                        TextPopupInit('HotSpot12674', 'POPUP12674');
+//]]></script><span class="glosstext" id="POPUP12674" style="display: none;"> The set of state agencies and local agencies and other grantees within each state.&#160; The SS reports provide information about them.</span><a href="3_6_Standard_Custom-Element_Sub-State-Level_Reports_SS.htm">-LEVEL REPORTS (SS)</a></p>
+</body>
+</html>

@@ -1,0 +1,2538 @@
+<html>
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="Generator" content="Microsoft FrontPage 5.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>NDB 8.0 User Guide</title>
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+@font-face
+	{font-family:Verdana;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+h1
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.3in;
+	text-indent:-.3in;
+	page-break-before:always;
+	page-break-after:avoid;
+	font-size:16.0pt;
+	font-family:"Times New Roman";}
+h2
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.4in;
+	text-indent:-.4in;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Times New Roman";}
+h3
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:.5in;
+	text-indent:-.5in;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+h4
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.6in;
+	text-indent:-.6in;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Times New Roman";}
+h5
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.7in;
+	text-indent:-.7in;
+	font-size:13.0pt;
+	font-family:"Times New Roman";
+	font-style:italic;}
+h6
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.8in;
+	text-indent:-.8in;
+	font-size:11.0pt;
+	font-family:"Times New Roman";}
+p.MsoHeading7, li.MsoHeading7, div.MsoHeading7
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:.9in;
+	text-indent:-.9in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoHeading8, li.MsoHeading8, div.MsoHeading8
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:1.0in;
+	text-indent:-1.0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	font-style:italic;}
+p.MsoHeading9, li.MsoHeading9, div.MsoHeading9
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:1.1in;
+	text-indent:-1.1in;
+	font-size:11.0pt;
+	font-family:Arial;}
+p.MsoToc1, li.MsoToc1, div.MsoToc1
+	{margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoToc2, li.MsoToc2, div.MsoToc2
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:48.25pt;
+	text-indent:-.5in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoToc3, li.MsoToc3, div.MsoToc3
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:23.75pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoHeader, li.MsoHeader, div.MsoHeader
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoFooter, li.MsoFooter, div.MsoFooter
+	{margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoCaption, li.MsoCaption, div.MsoCaption
+	{margin-top:3.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoTof, li.MsoTof, div.MsoTof
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:23.75pt;
+	margin-bottom:.0001pt;
+	text-indent:-23.75pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoListBullet, li.MsoListBullet, div.MsoListBullet
+	{margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:.25in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoListBullet2, li.MsoListBullet2, div.MsoListBullet2
+	{margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:.5in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoListBullet5, li.MsoListBullet5, div.MsoListBullet5
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:1.25in;
+	margin-bottom:.0001pt;
+	text-indent:-.25in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;}
+p.msotoc2cxspfirst, li.msotoc2cxspfirst, div.msotoc2cxspfirst
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:48.25pt;
+	margin-bottom:.0001pt;
+	text-indent:-.5in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.msotoc2cxspmiddle, li.msotoc2cxspmiddle, div.msotoc2cxspmiddle
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:48.25pt;
+	margin-bottom:.0001pt;
+	text-indent:-.5in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.msotoc2cxsplast, li.msotoc2cxsplast, div.msotoc2cxsplast
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:48.25pt;
+	text-indent:-.5in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.msotoc3cxspfirst, li.msotoc3cxspfirst, div.msotoc3cxspfirst
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:23.75pt;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.msotoc3cxspmiddle, li.msotoc3cxspmiddle, div.msotoc3cxspmiddle
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:23.75pt;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.msotoc3cxsplast, li.msotoc3cxsplast, div.msotoc3cxsplast
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:23.75pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.tablehead, li.tablehead, div.tablehead
+	{margin:0in;
+	margin-bottom:.0001pt;
+	page-break-after:avoid;
+	text-autospace:none;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	font-weight:bold;}
+p.glossarydefinition, li.glossarydefinition, div.glossarydefinition
+	{margin-top:3.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:1.5in;
+	text-indent:-1.5in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.glossaryindex, li.glossaryindex, div.glossaryindex
+	{margin-top:.25in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	page-break-after:avoid;
+	font-size:24.0pt;
+	font-family:"Times New Roman";
+	font-weight:bold;}
+p.listbullet6, li.listbullet6, div.listbullet6
+	{margin-top:6.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.normaltabletext, li.normaltabletext, div.normaltabletext
+	{margin:0in;
+	margin-bottom:.0001pt;
+	text-autospace:none;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+span.systemname
+	{font-family:Arial;}
+span.ndbsystemfeature
+	{font-family:Verdana;
+	font-weight:bold;}
+span.systemuielement
+	{font-family:Verdana;}
+span.ndbuibutton
+	{font-family:Verdana;
+	color:#666666;
+	border:solid #AAAAAA 1.0pt;
+	padding:0in;
+	background:#EEEEEE;}
+span.ndbuielements
+	{font-family:Verdana;}
+span.ndbwindowsbutton
+	{font-family:Tahoma;
+	letter-spacing:.2pt;
+	border:solid #8C8C8C 2.25pt;
+	padding:0in;
+	background:#D4D0C8;}
+span.ndbwindowsuielement
+	{font-family:Tahoma;
+	background:#D4D0C8;}
+span.msodel0
+	{color:red;
+	display:none;
+	text-decoration:line-through;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.0in 1.0in 1.0in;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+</head>
+
+<body lang="EN-US" link="blue" vlink="purple" style="text-justify-trim: punct-and-kana">
+
+<div class="Section1">
+  <h1><a name="_Toc69719670"></a><a name="_Toc69646773"></a>
+  <a name="_Toc69646274"></a><a name="_Toc57458883"></a><a name="_Toc69298363">
+  </a>1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Introduction</h1>
+  <h2><a name="_Toc69719671"></a><a name="_Toc69646774"></a>
+  <a name="_Toc69646275"></a><a name="_Toc57458884"></a><a name="_Toc69298364">
+  </a>1.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Audience</h2>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image001.png" border="0" width="629" height="77"><br clear="all">
+  This User Guide is intended for personnel of the USDA Food and Nutrition 
+  Service (FNS), who are familiar with FNS programs, operations, and 
+  nomenclature. Since even the prior version of the National Data Bank is 
+  accessed exclusively with a web browser, this User Guide assumes that the 
+  users are already familiar with Microsoft Internet Explorer.</p>
+  <h2><a name="_Toc69719672"></a><a name="_Toc69646775"></a>
+  <a name="_Toc69646276"></a><a name="_Toc57458885"></a><a name="_Toc69298365">
+  </a>1.2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Structure of This Document</h2>
+  <p class="MsoNormal">The rest of this User Guide has six major sections:</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Overview explains what NDB 8.0 can do, and how to sign in and 
+  navigate the menus.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Databases and Reports chapter describes how to generate reports 
+  from the databases that make up NDB.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Submissions chapter describes functions that are part of the 
+  Submission Database:</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Forms section describes how to display data about forms and 
+  submissions from 1989 to the present.</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Agencies section describes how to get information about state 
+  agencies and other grantees.</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Output Reports section describes the output reports produced by 
+  NDB.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Change and Enhancement Report chapter explains how to create bug 
+  reports and other service requests.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Administration chapter describes the Budget Interface, as well as 
+  functions for managing NDB itself.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The Glossary defines many terms used in this document, NDB, and FNS 
+  programs.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Further reference information is included in the Appendix chapters.</p>
+  <h2><a name="_Toc69719673"></a><a name="_Toc69646776"></a>
+  <a name="_Toc69646277"></a><a name="_Toc57458886"></a><a name="_Toc69298366">
+  </a>1.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Scope of NDB Version 8.0</h2>
+  <p class="MsoNormal"><a name="_Toc50269323">The National Data Bank, Version 
+  8.0, replaces NDB Version 7.0 and adds much of the database scope now provided 
+  by FSPIIS and SNPIIS, with analysis functionality not previously available. 
+  This release expands the database to consolidate all FSPIIS and SNPIIS data. 
+  NDB 8.0 is intended as the new repository for all FNS data submissions, to 
+  help to enable the replacement and retirement of FSPIIS and SNPIIS.</a></p>
+  <p class="MsoNormal">In addition to having all the functionality of NDB 7.0, 
+  NDB 8.0 users are able to view and report against all data submissions. 
+  However, aside from the storage of data, most FSPIIS and SNPIIS user 
+  functionality must remain until it is replaced by the FPRS redesign. FPRS 
+  includes:</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>All user input and processing</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Deletion of submissions</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Support for SCDEX</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Organizational Unit Maintenance, except for Agency Inquiry and DUNS 
+  Entry</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Program Administration</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Commodity Maintenance</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Food Complaints</p>
+  <p class="MsoNormal">The FSPIIS and SNPIIS systems continue to provide this 
+  functionality until FPRS, their replacement, is in production.</p>
+  <p class="MsoNormal">NDB 8.0 does not support the following forms and related 
+  data.</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Form FNS-155 Inventory Management Register (IMR)</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Form FNS-292 Report Of Coupon Issuance And Commodity Distribution For 
+  Disaster Relief (DR)</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Form FNS-325 State Administrative Expense (SAE) Funds</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Form FNS-525 State Administrative Expense (SAE) Funds Reallocation 
+  Report</p>
+  <p class="MsoListBullet2"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Form FNS-648 WIC Local Agency Directory Report</p>
+  <h1><a name="_Toc69719674"></a><a name="_Toc69646777"></a>
+  <a name="_Toc69646278"></a><a name="_Toc57458887"></a><a name="_Toc69298367">
+  </a>2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Overview</h1>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image002.png" border="0" width="629" height="77"><br clear="all">
+  This chapter presents a broad summary of NDB 8.0 and its role.</p>
+  <h2><a name="_Toc69719675"></a><a name="_Toc69646778"></a>
+  <a name="_Toc69646279"></a><a name="_Toc57458888"></a><a name="_Toc69298368">
+  </a>2.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Web Site Description</h2>
+  <p class="MsoNormal">The figure below shows the basic structure of NDB 8.0 web 
+  site. From the <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Sign-In</span></span> page, the user sees a <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Welcome</span></span> page with a set of tabs 
+  across the top. These tabs link to the functions of the application to which 
+  the user is permitted. Each of the pages in the map below represents one of 
+  those functions.</p>
+  <p class="MsoCaption">
+  <span style="left:-1px;position:relative;top:0px;
+z-index:13">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image003.png" border="0" width="626" height="419"><br clear="all">
+  <a name="_Toc69298441"></span>Figure </a>1: NDB 8.0 Web Site Map</p>
+  <p class="MsoNormal">Submission <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">General Search</span></span> retrieves 
+  submitted data by program, form, and submitter for a given time period.
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Agency 
+  Properties</span></span> displays grantee information.
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Output Reports</span></span> 
+  runs selected legacy reports that were originally run on the mainframe.</p>
+  <p class="MsoNormal">The Database pages offer similar sets of reports, run 
+  against different sets of data: fixed-element reports, Keydata reports, 
+  custom-element reports, and “sub-state” reports. The databases are
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Public Use</span></span> 
+  (releasable), <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Preload</span></span>, <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Analysis</span></span>,
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Year-End</span></span>, 
+  and <span class="ndbsystemfeature"><span style="font-size:11.5pt">Greensheets</span></span>. 
+  Selections for reports may be saved, and managed through the
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Saved Specs</span></span> 
+  page.</p>
+  <p class="MsoNormal">The <span class="ndbsystemfeature">
+  <span style="font-size:
+11.5pt">CER</span></span> page enables the processing of Change and Enhancement 
+  Requests (CER). Various functions are available to users, based on user role.</p>
+  <p class="MsoNormal">The <span class="ndbsystemfeature">
+  <span style="font-size:
+11.5pt">Administration</span></span> page supports a variety of system 
+  administration functions, including database update and managing user 
+  accounts. In addition, the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Budget Interface</span></span> functions are 
+  located here.</p>
+  <h2><a name="_Toc69719676"></a><a name="_Toc69646779"></a>
+  <a name="_Toc69646280"></a><a name="_Toc57458889"></a><a name="_Toc69298369">
+  </a>2.2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Logical</h2>
+  <p class="MsoNormal">The following diagram shows the context of NDB 8.0 and 
+  its databases within FNS.</p>
+  <p class="MsoNormal" style="page-break-after:avoid">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image004.png" border="0" width="626" height="445"><br clear="all">
+  <a name="_Toc69298442">Figure 2: NDB 8.0 Logical Context</a></p>
+  <h2><a name="_Toc69719677"></a><a name="_Toc69646780"></a>
+  <a name="_Toc69646281"></a><a name="_Toc57458890"></a><a name="_Toc69298370">
+  </a>2.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Data Flow</h2>
+  <p class="MsoNormal">The following diagram shows the detailed flows among the 
+  individual databases that comprise NDB 8.0. The data originates in FSPIIS and 
+  SNPIIS on the mainframe, downloaded daily to database <span class="systemname">
+  <span style="font-size:11.0pt">D1</span></span>. This data, including all 
+  submitted FNS forms and reporting elements, is converted to a relational 
+  structure and placed in database <span class="systemname">
+  <span style="font-size:11.0pt">D2</span></span>.</p>
+  <p class="MsoNormal">From there, the data flows to the integrated data 
+  warehouses, which use a “star” structure. The first data warehouse,
+  <span class="systemname"><span style="font-size:11.0pt">S1</span></span>, 
+  contains a restructured subset of most of the data contained in
+  <span class="systemname"><span style="font-size:11.0pt">D2</span></span>, plus 
+  external data from other Government sources. One important step at this point 
+  is the creation of estimated submissions for <span class="systemname">
+  <span style="font-size:11.0pt">S1</span></span>, which are used for planning 
+  until the actual submissions override them. Up to this point, only budget 
+  analysts access this information.</p>
+  <p class="MsoNormal">The second data warehouse, <span class="systemname">
+  <span style="font-size:11.0pt">S2</span></span>, holds the “Preload” database. 
+  It contains a smaller subset of submission data, but the same reporting 
+  elements as <span class="systemname"><span style="font-size:11.0pt">S1</span></span>. 
+  The Preload database is used to verify their accuracy. Once this is complete, 
+  verified Preload data is used to update Public Use databases, and is made 
+  available to the rest of FNS.</p>
+  <p class="MsoCaption">&nbsp;</p>
+  <p class="MsoCaption">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image005.png" border="0" width="626" height="463"><br clear="all">
+  <a name="_Toc69298443">Figure </a>3: NDB 8.0 Logical Databases and Data 
+  Migration</p>
+  <h1><a name="_Toc69719678"></a><a name="_Toc69646781"></a>
+  <a name="_Toc69646282"></a><a name="_Toc57458905"></a><a name="_Toc69298371">
+  </a>3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Databases and 
+  Reports</h1>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image006.png" border="0" width="629" height="77"><br clear="all">
+  The primary function of NDB 8.0 is on-demand reporting. The same sets of 
+  reports are available from each data warehouse within NDB by clicking on the 
+  respective tab: <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Public Use</span></span>, <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Preload</span></span>,
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Analysis</span></span>,
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Greensheets</span></span>, 
+  and <span class="ndbsystemfeature"><span style="font-size:11.5pt">Year-End</span></span>.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Public Use</span></span> database is a snapshot migrated monthly from Preload 
+  after verification. Data in this database is releasable to the general public. 
+  It is the Official Source of Food and Nutrition Service (FNS) participation 
+  and program data submitted by grantees.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Preload</span></span> 
+  contains preliminary data that has been certified by the State Agencies and 
+  posted by the Regional Offices. The database is mainly used by authorized 
+  Budget and Program Staff to review and evaluate data accuracy prior to 
+  releasing the data to the Public Database. Missing or overdue submissions are 
+  represented by system or user estimates.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Analysis</span></span> database contains the latest raw data that has been 
+  certified by the State Agencies and posted by the Regional Offices, and 
+  includes submission-level data. The database is mainly used by authorized 
+  Budget and Program Staff to analyze the data submitted by the grantees.</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Greensheets</span></span> is an annual snapshot that is migrated from Preload. 
+  The database contains program participation and cost data as of September of 
+  the current fiscal year. Data is “locked” for a year and it is used as part of 
+  the publication of yearly “Budget Greensheets.”</p>
+  <p class="MsoListBullet"><span style="font-family:Symbol">·</span><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>The <span class="ndbsystemfeature"><span style="font-size:11.5pt">Year 
+  End</span></span> database is a superset of Preload data that contains 
+  estimated values through the end of the current fiscal year. The purpose of 
+  this database is to support annual program planning.</p>
+  <h2><a name="_Toc69719679"></a><a name="_Toc69646782"></a>
+  <a name="_Toc69646283"></a><a name="_Toc57458906"></a><a name="_Toc69298372">
+  </a>3.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Common Characteristics</h2>
+  <p class="MsoNormal">Each reporting database tab includes the same options:</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image007.jpg" align="right" hspace="12" width="194" height="183">The
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Notes</span></span> 
+  describe when the database was last updated, and how current is its data. The
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Release Note</span></span> 
+  provides other details. Links are provided to both current and prior months’
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Highlights</span></span>.</p>
+  <p class="MsoNormal">All reports require the selection of a
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Location</span></span>, 
+  a <span class="ndbsystemfeature"><span style="font-size:11.5pt">Time</span></span>, 
+  or one or more <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Elements</span></span>; at least two out of three are usually available to 
+  select. There are four types of reports available to run against these 
+  databases:</p>
+  <p class="MsoNormal">The Keydata (<span class="ndbsystemfeature"><span style="font-size:11.5pt">KD</span></span>)
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Reports</span></span><b>
+  </b>have predefined elements, and most reports provide a choice of locations 
+  and times.</p>
+  <p class="MsoNormal">The standard fixed-element (<span class="ndbsystemfeature"><span style="font-size:11.5pt">SF</span></span>)
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Reports</span></span><b>
+  </b>have their elements pre-specified. The user chooses the time and location.</p>
+  <p class="MsoNormal">The standard custom-element, state-level (<span class="ndbsystemfeature"><span style="font-size:11.5pt">SC</span></span>)
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Reports</span></span><b>
+  </b>provide the most flexibility. Several accommodate as many as 99 specified 
+  reporting elements.</p>
+  <p class="MsoNormal">The standard custom-element, sub-state-level (<span class="ndbsystemfeature"><span style="font-size:11.5pt">SS</span></span>)
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Reports</span></span><b>
+  </b>are very similar to the SC reports, except that they report on individual 
+  grantees (below the state level).</p>
+  <p class="MsoNormal">After the menu for a specific report type is selected, 
+  the system shows a sample of each report whenever the mouse cursor “hovers” 
+  over a report name.</p>
+  <p class="MsoNormal">Last, NDB 8.0 provides the ability to store and recall
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Saved 
+  Specifications</span></span> for reports. These are available in all NDB 
+  databases.</p>
+  <p class="MsoNormal">Once all of the criteria for the report are selected, 
+  clicking <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Report&nbsp;&nbsp;</span></span></span> opens the report 
+  in a new window as an Excel workbook with one or more tabs. Clicking
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Save&nbsp;Specs&nbsp;&nbsp;</span></span></span> saves the 
+  criteria and can share them with other users.</p>
+  <h2><a name="_Toc69719680"></a><a name="_Toc69646783"></a>
+  <a name="_Toc69646284"></a><a name="_Toc57458907"></a><a name="_Toc69298373">
+  </a>3.2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Report Criteria</h2>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image008.jpg" align="right" hspace="12" width="362" height="279">Each 
+  report selection page lists the criteria needed on the right:
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Location</span></span>,
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Time</span></span>, 
+  or <span class="ndbsystemfeature"><span style="font-size:11.5pt">Element</span></span>. 
+  As criteria are selected, they are listed here, and the box&nbsp;<span style="position:relative;top:1pt"><img src="NDB%208.0%20User%20Guide%20v1.0_files/image009.png" border="0" width="20" height="15"></span>on 
+  the corresponding tab is checked. A small
+  <span style="position:relative;
+top:1pt">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image010.png" border="0" width="17" height="15">&nbsp;</span>box 
+  appears to the right of each choice. Clicking the small box deletes that 
+  selection.</p>
+  <p class="MsoNormal">All selection criteria in NDB 8.0 are listed within 
+  “selection trees.” These trees are very similar to the folder trees in Windows 
+  Explorer. Each tree branch expands, down to the lowest level, and more than 
+  one branch can be open at one time.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image011.jpg" align="left" hspace="3" width="218" height="234">For 
+  a given report, there are two or three tabs on which to make selections:
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Location</span></span>,
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Time</span></span><b>,</b> 
+  and <span class="ndbsystemfeature"><span style="font-size:11.5pt">Element</span></span>. 
+  The tabs may be completed in any order. All listed tree items that appear in 
+  blue in a browser window are valid links, and should be clicked to make a 
+  choice. Clicking on the box&nbsp;<span style="position:relative;top:1pt"><img width="17" height="15" src="NDB%208.0%20User%20Guide%20v1.0_files/image012.png" border="0"><img width="17" height="15" src="NDB%208.0%20User%20Guide%20v1.0_files/image013.png" border="0"></span>beside 
+  a folder expands it or closes it. An icon with a circle&nbsp;<span style="position:relative;top:1pt"><img width="15" height="14" src="NDB%208.0%20User%20Guide%20v1.0_files/image014.png" border="0"></span>shows 
+  at the lowest level.</p>
+  <p class="MsoNormal">At the top of the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Location</span></span> tree is the entire 
+  United States. Below it are the FNS regions, which expand to each region’s 
+  states and (for some reports) individual grantees. All items in this menu are 
+  clickable, so the same report may be run for a state, a region, or the entire 
+  United States.<br clear="all">
+  </p>
+  <p class="MsoNormal">The <span class="ndbsystemfeature">
+  <span style="font-size:
+11.5pt">Time</span></span> tree lists the years from 1989 to the present. Years 
+  can expand, either to months, or to quarters and then months. When reporting 
+  on FNS-366A submissions for the current year, a checkbox allows reporting of 
+  the 366A future-year projected data.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image015.jpg" align="right" hspace="12" width="194" height="333">Although 
+  not all data was collected by FNS as far back as 1989, all years are always 
+  available for selection. It is often helpful to check the form’s history when 
+  a report produces unexpected results.</p>
+  <p class="MsoNormal">&nbsp;</p>
+  <p class="MsoNormal">&nbsp;</p>
+  <p class="MsoNormal">&nbsp;</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image016.png" align="right" hspace="12" width="338" height="528">Reporting
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Elements</span></span> 
+  are central to NDB, and NDB Version 8.0 increases the number of available 
+  elements to more than 4,500. Elements can be selected by FNS program, and the 
+  tree expands further to display more-specific elements. Some forms expand 
+  further for selection by row and column. Expand each level to “drill down” to 
+  lower-level elements. In some NDB databases, elements can be selected by FNS 
+  form as well as by program.</p>
+  <p class="MsoNormal">Selectable elements are links, shown by most browsers in 
+  blue, and the lowest-level elements are indicated by a different icon&nbsp;<span style="position:relative;top:1pt"><img src="NDB%208.0%20User%20Guide%20v1.0_files/image014.png" border="0" width="14" height="14"></span>and 
+  are followed by a <span style="position:relative;top:1pt">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image017.png" border="0" width="12" height="12">&nbsp;</span>question 
+  mark. Clicking on the question mark opens a new window that displays the 
+  element’s definition and notes.</p>
+  <p class="MsoNormal">As shown in the example at right, some categories are 
+  selectable, even though they are above the lowest level: They summarize the 
+  elements below them in the tree.</p>
+  <p class="MsoNormal">For reports that accept more than a single element, as 
+  many as 99 selections may be listed on the right side, with two or three icons 
+  beside each. Clicking on the up
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image018.png" border="0" width="17" height="15">&nbsp;or 
+  down&nbsp;<img src="NDB%208.0%20User%20Guide%20v1.0_files/image019.png" border="0" width="17" height="15"> 
+  arrow moves the selection up or down in the list (and changes their order in 
+  the report), while clicking on the
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image020.png" border="0" width="16" height="14">&nbsp;box 
+  removes it.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719681"></a><a name="_Toc69646784"></a>
+  <a name="_Toc69646285"></a><a name="_Toc69298374">3.2.1</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Save 
+  Report Specifications</span></span></h3>
+  <p class="MsoNormal">The criteria specified for any report may be saved for 
+  later use, and shared with other users. After clicking
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Report&nbsp;&nbsp;</span></span></span> (if desired), 
+  click <span class="ndbuibutton"><span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Save&nbsp;Specs&nbsp;&nbsp;</span></span></span><span class="ndbuibutton"><span style="font-family:&quot;Times New Roman&quot;;color:windowtext;
+border:none"><span style="border:none">.</span></span></span> Before saving, all 
+  required location, time, and minimum element selections must be complete.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image021.jpg" align="right" hspace="12" width="314" height="181">As 
+  shown in the illustration, the system displays the report name and its 
+  selected criteria: time, location, and elements. A name for the specification 
+  is required, and a longer description may be saved.</p>
+  <p class="MsoNormal">Selecting <span class="ndbuielements">
+  <span style="font-size:
+11.5pt">“Is <u>S</u>harable”</span></span> will make this specification visible 
+  to all NDB 8.0 users. Click <span class="ndbuibutton">
+  <span style="font-size:
+11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Save&nbsp;&nbsp;</span></span></span> to 
+  save the specification. This saved specification will be usable in all NDB 
+  databases.</p>
+  <h3><a name="_Toc69719682"></a><a name="_Toc69646785"></a>
+  <a name="_Toc69646286"></a><a name="_Toc69298375">3.2.2</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Recall <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Saved Specs</span></span></h3>
+  <p class="MsoNormal">All saved specifications are available in all NDB 
+  databases. They are selectable by report type, and are listed by the name 
+  assigned when they were saved.<img src="NDB%208.0%20User%20Guide%20v1.0_files/image022.jpg" border="0" width="626" height="176"><br clear="all">
+  </p>
+  <p class="MsoNormal">Only a user’s own specifications are listed, plus any 
+  shared by other users. All users may select a listed specification, but only 
+  the owner may delete one.</p>
+  <p class="MsoNormal">Selecting a saved specification brings a user directly to 
+  that report’s criteria page, with the criteria pre-selected.</p>
+  <p class="MsoNormal"><b>Note:</b> Although a saved specification may be used 
+  in any database, some databases do not have all elements populated for all 
+  months. Also, some elements are not selectable in all databases. Report 
+  specification saved from the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Preload</span></span> database may yield 
+  different results in <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Public Use</span></span>, or no results at all 
+  in <span class="ndbsystemfeature"><span style="font-size:11.5pt">Greensheets</span></span>.</p>
+  <h2 style="page-break-before:always"><a name="_Toc69719683"></a>
+  <a name="_Toc69646786"></a><a name="_Toc69646287"></a><a name="_Toc57458911">
+  </a><a name="_Toc57458908"></a><a name="_Toc69298376"></a>3.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Keydata Reports (<span class="ndbsystemfeature"><span style="font-size:13.0pt">KD</span></span>)</h2>
+  <p class="MsoNormal" style="page-break-after:avoid">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image023.jpg" border="0" width="625" height="373"><br clear="all">
+  The Keydata reports are listed below. They are produced in an Excel workbook. 
+  All reports are for a specific year, and a state, region, or the U.S. The
+  <span class="ndbuielements"><span style="font-size:11.5pt">KDALL</span></span> 
+  option creates a workbook with each report in a separate, tabbed spreadsheet.</p>
+  <p class="MsoNormal" style="page-break-after:avoid">&nbsp;</p>
+  <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100.0%;border-collapse:collapse">
+    <thead>
+      <tr style="page-break-inside:avoid">
+        <td nowrap style="border: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><span class="ndbuielements"><b>
+        <span style="font-size:11.5pt">KD</span></b></span></td>
+        <td nowrap style="border-left: medium none; border-right: 1.0pt solid windowtext; border-top: 1.0pt solid windowtext; border-bottom: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><b>Report Description</b></td>
+      </tr>
+    </thead>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KDALL</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Contains all Keydata reports, in an Excel 
+      workbook.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD1</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Total FNS Costs—All Programs.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD2</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Food Stamp Program (Excludes Puerto Rico).</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD3</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">School Program Operations—October Data.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD4</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">National School Lunch Program—Participation and 
+      Lunches Served.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD5</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">National School Lunch Program—Total Lunches 
+      Served.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD6</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">National School Lunch Program—Program Cost.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD7</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Commodity Schools.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD8</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">School Breakfast Program—Participation and 
+      Breakfasts Served.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD9</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">School Breakfast Program—Program Totals.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD10</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">School Breakfast Program—Program Costs ($).</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD11</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Homes and Centers.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD12</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Type of Centers.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD13a</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Type of Meal Served: Homes &amp; Centers.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD13b</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Type of Meal Served: Breakfasts &amp; Lunches.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD13c</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Type of Meal Served: Suppers &amp; Snacks.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD13d</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Type of Meal Served: Totals.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD14</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Type of Meal Payment.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD15a</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Child Care 
+      Program Cost.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD15b</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Adult Care 
+      Total Meals Served.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD15c</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program—Adult Care 
+      Participation and Cost.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD15d</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child and Adult Care Food Program (Summary).</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD16a</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Summer Food Service Program—Type of Meal 
+      Served.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD16b</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Summer Food Service Program—Program Cost.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD17</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child Nutrition Programs—Cash Payments.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD18</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Child Nutrition Programs—Total FNS Cost.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD19</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Special Milk Program—Half Pints Served Per 
+      Month.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD20</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Special Milk Program—Program Totals.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD21</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Special Supplemental Nutrition Program (WIC).</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD22</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Commodity Supplemental Food Program (CSFP).</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD23</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Food Donation Program—Food Distribution Program 
+      on Indian Reservations (IR).</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD24</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Nutrition Services Incentive Program (formerly 
+      NPE)—No longer collected by FNS.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD25a</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">FNS Commodity Distribution Entitlements—Food 
+      and Cash-In-Lieu.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD25b</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">FNS Commodity Distribution Entitlements—Food 
+      and Cash-In-Lieu.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD26</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Total FNS and USDA Commodity Distribution 
+      Entitlements.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD27a</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">USDA Surplus Commodities (Bonus &amp; TEFAP 
+      Foods)—Federal Cost: CN &amp; SF Programs.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD27b</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">USDA Surplus Commodities (Bonus &amp; TEFAP 
+      Foods)—Federal Cost.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD28</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Total USDA Donated Foods—Entitlements, Bonus 
+      Commodities and TEFAP Foods.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD29a</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">USDA Expenditures—All Programs.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD29b</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">USDA Expenditures—All Programs, Continued.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">KD29c</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">USDA Expenditures—All Programs, Continued.</td>
+    </tr>
+  </table>
+  <p class="MsoNormal">&nbsp;</p>
+  <h2 style="page-break-before:always"><a name="_Toc69719684"></a>
+  <a name="_Toc69646787"></a><a name="_Toc69646288"></a><a name="_Toc57458909">
+  </a><a name="_Toc69298377"></a>3.4<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Standard Fixed-Element Reports (<span class="ndbsystemfeature"><span style="font-size:13.0pt">SF</span></span>)</h2>
+  <p class="MsoNormal" style="page-break-after:avoid">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image024.jpg" border="0" width="625" height="211"><br clear="all">
+  &nbsp;The fixed-element reports are listed below. They are produced in an Excel 
+  workbook that opens in a new window.</p>
+  <p class="MsoNormal" style="page-break-after:avoid">&nbsp;</p>
+  <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100.0%;border-collapse:collapse">
+    <thead>
+      <tr style="page-break-inside:avoid">
+        <td width="6%" nowrap style="width: 6.08%; border: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><span class="ndbuielements"><b>
+        <span style="font-size:11.5pt">SF</span></b></span></td>
+        <td width="93%" nowrap style="width: 93.92%; border-left: medium none; border-right: 1.0pt solid windowtext; border-top: 1.0pt solid windowtext; border-bottom: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><b>Report Description</b></td>
+      </tr>
+    </thead>
+    <tr style="page-break-inside:avoid">
+      <td width="6%" nowrap style="width:6.08%;border:solid windowtext 1.0pt;
+  border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SF1</span></span></td>
+      <td width="93%" style="width:93.92%;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Birdseye Report for a given month, for a state 
+      or region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td width="6%" nowrap style="width:6.08%;border:solid windowtext 1.0pt;
+  border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SF6</span></span></td>
+      <td width="93%" style="width:93.92%;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Keydata Birdseye Report for a given month, for 
+      a state or region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td width="6%" nowrap style="width:6.08%;border:solid windowtext 1.0pt;
+  border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SF2</span></span></td>
+      <td width="93%" style="width:93.92%;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Summary of all programs for a given month, for 
+      a state or region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td width="6%" nowrap style="width:6.08%;border:solid windowtext 1.0pt;
+  border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SF3</span></span></td>
+      <td width="93%" style="width:93.92%;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Annual summary of all programs for a given 
+      year, for a state or region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td width="6%" nowrap style="width:6.08%;border:solid windowtext 1.0pt;
+  border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SF4</span></span></td>
+      <td width="93%" style="width:93.92%;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Summary of all programs for given period, for 
+      all regions, and US total.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td width="6%" nowrap style="width:6.08%;border:solid windowtext 1.0pt;
+  border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SF5</span></span></td>
+      <td width="93%" style="width:93.92%;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Summary of all programs for given period, for 
+      all states within a region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td width="6%" nowrap style="width:6.08%;border:solid windowtext 1.0pt;
+  border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SF7</span></span></td>
+      <td width="93%" style="width:93.92%;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">PCIMS Report for a given year, for a state or 
+      region.</td>
+    </tr>
+  </table>
+  <p class="MsoNormal">&nbsp;</p>
+  <h2 style="page-break-before:always"><a name="_Toc69719685"></a>
+  <a name="_Toc69646788"></a><a name="_Toc69646289"></a><a name="_Toc69298378">
+  3.5</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Standard Custom-Element State-Level Reports (<span class="ndbsystemfeature"><span style="font-size:13.0pt">SC</span></span>)</h2>
+  <p class="MsoNormal" style="page-break-after:avoid">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image025.jpg" border="0" width="626" height="249"><br clear="all">
+  The custom-element reports are listed below. They are produced in an Excel 
+  workbook that opens in a new window.</p>
+  <p class="MsoNormal" style="page-break-after:avoid">&nbsp;</p>
+  <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse">
+    <thead>
+      <tr style="page-break-inside:avoid">
+        <td nowrap style="border: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><span class="ndbuielements"><b>
+        <span style="font-size:11.5pt">SC</span></b></span></td>
+        <td nowrap style="border-left: medium none; border-right: 1.0pt solid windowtext; border-top: 1.0pt solid windowtext; border-bottom: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><b>Report Description</b></td>
+      </tr>
+    </thead>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC1</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements for a given month, 
+      for a state or region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC1s</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements for a given month, to 
+      sub-state level.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC2</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements: annual summary for a 
+      given year, at state level.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC2s</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements: annual summary for a 
+      given year, to sub-state level.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC3</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements for a given period 
+      for all states, listed by region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC4</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements for a given period 
+      for all states.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC5</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element annual summary for a given year 
+      for all states, listed by region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC6</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element annual summary for a given year 
+      for all states.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC7</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element trend analysis for a given 
+      period for all states, listed by region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC8</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element trend analysis for a given 
+      period for all states, listed alphabetically.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC9</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element trend analysis for a given month 
+      for all regions.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC10</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element monthly change analysis for a 
+      given set of months for all states.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SC11</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element monthly change analysis for a 
+      given set of months for all states, listed by region.</td>
+    </tr>
+  </table>
+  <p class="MsoNormal" style="margin-top:3.0pt;margin-right:0in;margin-bottom:3.0pt;
+margin-left:0in">&nbsp;</p>
+  <h2 style="page-break-before:always"><a name="_Toc69719686"></a>
+  <a name="_Toc69646789"></a><a name="_Toc69646290"></a><a name="_Toc57458910">
+  </a><a name="_Toc69298379"></a>3.6<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Standard Custom-Element Sub-State-Level Reports (<span class="ndbsystemfeature"><span style="font-size:13.0pt">SS</span></span>)</h2>
+  <p class="MsoNormal" style="page-break-after:avoid">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image026.jpg" border="0" width="626" height="210"><br clear="all">
+  The custom-element sub-state-level reports are listed below. They are produced 
+  in an Excel workbook that opens in a new window.</p>
+  <p class="MsoNormal" style="margin-top:0in;page-break-after:avoid">&nbsp;</p>
+  <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse">
+    <thead>
+      <tr style="page-break-inside:avoid">
+        <td nowrap style="border: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><span class="ndbuielements"><b>
+        <span style="font-size:11.5pt">SS</span></b></span></td>
+        <td nowrap style="border-left: medium none; border-right: 1.0pt solid windowtext; border-top: 1.0pt solid windowtext; border-bottom: 1.0pt solid windowtext; padding-left: 2.15pt; padding-right: .7pt; padding-top: 2.9pt; padding-bottom: 2.9pt; background: #CCCCCC">
+        <p class="normaltabletext"><b>Report Description</b></td>
+      </tr>
+    </thead>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS1</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements: monthly annual 
+      summary for a given year, for all agencies, listed by region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS1w</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements: monthly annual 
+      summary for a given year, for all agencies, listed by region. State 
+      agencies are listed before ITOs in each region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS2</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements: for a given period, 
+      for all agencies by region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS2w</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements: for a given period, 
+      for all agencies by region. State agencies are listed before ITOs in each 
+      region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS3</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element trend analysis for a given 
+      period, for all agencies, listed by region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS3w</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element trend analysis for a given 
+      period, for all agencies, listed by region. State agencies are listed 
+      before ITOs in each region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS4</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element cross-section sensitivity 
+      analysis for a given period, for all agencies, listed by region and a 
+      specified change threshold.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS5</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element continuous sensitivity analysis 
+      for a given period, for all agencies, listed by region.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td nowrap style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS6</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element monthly annual summary for a 
+      given year, for all agencies in state order.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS7</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Specify up to 99 elements for a given period, 
+      for all agencies in state order.</td>
+    </tr>
+    <tr style="page-break-inside:avoid">
+      <td style="border:solid windowtext 1.0pt;border-top:none;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext"><span class="ndbuielements">
+      <span style="font-size:
+  11.5pt">SS8</span></span></td>
+      <td style="border-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;
+  border-right:solid windowtext 1.0pt;padding:2.9pt .7pt 2.9pt 2.15pt">
+      <p class="normaltabletext">Single-element trend analysis for a given 
+      period, for all agencies, listed by state.</td>
+    </tr>
+  </table>
+  <p class="MsoNormal">&nbsp;</p>
+  <h1><a name="_Toc69719687"></a><a name="_Toc69646790"></a>
+  <a name="_Toc69646291"></a><a name="_Toc57458891"></a><a name="_Toc57458912">
+  </a><a name="_Toc69298380"></a>4<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Submissions</h1>
+  <h2><a name="_Toc69719688"></a><a name="_Toc69646791"></a>
+  <a name="_Toc69646292"></a><a name="_Toc57458892"></a><a name="_Toc69298381">
+  </a>4.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Forms</h2>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image027.png" border="0" width="629" height="159"><br clear="all">
+  The National Data Bank contains a complete history of all submissions. The 
+  Submission Search enables the retrieval of submissions in the format in which 
+  they were submitted, i.e., the same versions of the same forms. The result is 
+  a list of submissions. The selected submission opens as an Excel spreadsheet 
+  in a new window, or it can be presented in Extensible Markup Language (XML) 
+  format. </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image028.jpg" border="0" width="626" height="55"><br clear="all">
+  The results shown above are the submissions retrieved by the two search 
+  examples shown below. One search used the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">General Search</span></span>, and the other 
+  used the <span class="ndbsystemfeature"><span style="font-size:11.5pt">Expert 
+  Search</span></span>, but the results are equivalent. The columns shown 
+  identify the form and agency, the time, the type and revision of the 
+  submission, and its status, plus the workflow history from SNPIIS: the date of 
+  the grantee’s signature, the date received by FNS, and the date it was posted 
+  (and by whom).</p>
+  <h3><a name="_Toc69719689"></a><a name="_Toc69646792"></a>
+  <a name="_Toc69646293"></a><a name="_Toc57458893"></a><a name="_Toc69298382">
+  </a>4.1.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Forms
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">General Search</span></span></h3>
+  <p class="MsoNormal">The Forms <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">General Search</span></span> quickly retrieves 
+  submissions by program and form for a specified agency. After the
+  <span class="ndbuielements"><u><span style="font-size:11.5pt">P</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">rogram</span></span> 
+  is selected, the <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">F</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">orm</span></span> 
+  list displays only the forms used by the selected program. After the
+  <span class="ndbuielements"><span style="font-size:11.5pt">Form</span></span> 
+  is selected, the <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">S</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">tate</span></span> 
+  and <span class="ndbuielements"><u><span style="font-size:11.5pt">A</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">gency 
+  Code</span></span> lists display only entities that would submit the selected 
+  form, and <span class="ndbuielements"><span style="font-size:11.5pt">For Opera<u>t</u>ing 
+  Period </span></span>only lists years valid for that form.<img src="NDB%208.0%20User%20Guide%20v1.0_files/image029.jpg" align="right" hspace="12" width="362" height="145"></p>
+  <p class="MsoNormal">After all selections are complete, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Search&nbsp;&nbsp;</span></span></span> to retrieve 
+  submissions. Up to 100 can be retrieved. To view a submission, simply click on 
+  its listing.</p>
+  <h3 style="page-break-before:always"><a name="_Toc69719690"></a>
+  <a name="_Toc69646793"></a><a name="_Toc69646294"></a><a name="_Toc57458894">
+  </a><a name="_Toc69298383"></a>4.1.2<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Forms <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Expert Search</span></span></h3>
+  <p class="MsoNormal">The Forms <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Expert Search</span></span> provides a more 
+  flexible query capability. Instead of selection lists, it provides fields that 
+  accept any values. In particular, it accepts “wildcard” characters in any 
+  field. It also provides context-sensitive help: When the cursor hovers over a 
+  field, a help box for it appears.<img src="NDB%208.0%20User%20Guide%20v1.0_files/image030.jpg" align="right" hspace="12" width="416" height="178"><br clear="all">
+  </p>
+  <p class="MsoNormal">There are two wildcard characters. The percent sign (<span class="ndbuielements"><span style="font-size:11.5pt">%</span></span>) 
+  can match zero to any number of characters, while the underscore (<span class="ndbuielements"><span style="font-size:11.5pt">_</span></span>) 
+  matches exactly one. For example, as shown in the illustration,
+  <span class="ndbuielements"><span style="font-size:11.5pt">“51%”</span></span> 
+  matches any agency code within state code 51 (Virginia). To retrieve only 
+  submissions for Septembers of recent years, enter <span class="ndbuielements">
+  <span style="font-size:11.5pt">“200_09”</span></span> in
+  <span class="ndbuielements"><span style="font-size:11.5pt">For Opera<u>t</u>ing 
+  Period</span></span>.<img src="NDB%208.0%20User%20Guide%20v1.0_files/image031.jpg" align="right" hspace="12" width="194" height="160"><br clear="all">
+  </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image032.jpg" border="0" width="631" height="200"><br clear="all">
+  The results set, like that shown above, may be sorted by any of the headings 
+  that have arrows beside them. Click on a heading to sort by that column, and a 
+  second time to reverse the sort order. Since only 10 rows are displayed, 
+  additional page number links are shown at the bottom. A maximum of 100 items 
+  can be retrieved.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719691"></a><a name="_Toc69646794"></a>
+  <a name="_Toc69646295"></a><a name="_Toc57458895"></a><a name="_Toc69298384">
+  </a>4.1.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image033.jpg" align="right" hspace="12" width="218" height="191">Estimated 
+  Submissions*</h3>
+  <p class="MsoNormal">In order to provide consistent reporting for FNS budget 
+  analysts, NDB Version 8.0 includes an extensive estimation capability. When a 
+  value is needed from a form that not yet been submitted by a grantee, NDB 
+  estimates the values, using a specific set of rules. These rules are described 
+  in detail in Section 9.4, “Form Estimation Rules.”</p>
+  <p class="MsoNormal"><span style="font-size:2.0pt">&nbsp;</span></p>
+  <p class="MsoNormal">Once an actual form has posted, it replaces the estimate 
+  as a new revision, and is used in its place going forward.</p>
+  <p class="MsoNormal">In the example above, a <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">S</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">ubmission 
+  Type</span></span> of “estimate” is specified, and the
+  <span class="ndbuielements"><span style="font-size:11.5pt">“Include <u>E</u>stimated 
+  Submissions” </span></span>box&nbsp;<span style="position:
+relative;top:2pt"><span style="font-size:6.0pt">
+  <object classid="CLSID:8BD21D40-EC42-11CE-9E0D-00AA006002F3" id="CheckBox1" width="16" height="16">
+    <param name="VariousPropertyBits" value="738199583">
+    <param name="BackColor" value="16777215">
+    <param name="ForeColor" value="0">
+    <param name="DisplayStyle" value="4">
+    <param name="Size" value="423;423">
+    <param name="Value" value="1">
+    <param name="PicturePosition" value="262148">
+    <param name="FontName" value="Times New Roman">
+    <param name="FontHeight" value="240">
+    <param name="FontCharSet" value="0">
+    <param name="FontPitchAndFamily" value="2">
+  </object>
+  </span></span>&nbsp;is checked. This search returns only estimated submissions of 
+  FNS-10 for 2003. If <span class="ndbuielements">
+  <span style="font-size:11.5pt">“Include <u>E</u>stimated Submissions”</span></span> 
+  was not checked, only actual submissions would be searched, and no results 
+  returned. *Note: Depending on the privileges of your user account, this type 
+  of inquiry may not be available.</p>
+  <h3><a name="_Toc69719692"></a><a name="_Toc69646795"></a>
+  <a name="_Toc69646296"></a><a name="_Toc69298385">4.1.4</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Summary</span></span> 
+  Search</h3>
+  <p class="MsoNormal" style="page-break-after:avoid">The Submission
+  <span class="ndbuielements"><span style="font-size:11.5pt">Summary</span></span> 
+  Search produces a combined form that aggregates submissions at the levels 
+  selected. The result is a total all of the current submissions from that 
+  entity, presented using the submitted form itself.</p>
+  <p class="MsoNormal">The first selection to make is
+  <span class="ndbuielements"><u><span style="font-size:11.5pt">P</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">rogram</span></span>, 
+  then <span class="ndbuielements"><u><span style="font-size:11.5pt">F</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">orm</span></span> 
+  (the selection list shows all of the forms used by that program). Next, select 
+  the <span class="ndbuielements"><u><span style="font-size:11.5pt">L</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">ocation</span></span> 
+  level for the summary: the U.S., a Region, a State, or an Agency. A drop-down 
+  list displays only the entities (states or agencies) that participate in the 
+  selected program. The <span class="ndbuielements">
+  <span style="font-size:11.5pt">For Opera<u>t</u>ing Period</span></span> 
+  selection displays only the relevant reporting times for the selected form.<img src="NDB%208.0%20User%20Guide%20v1.0_files/image034.jpg" align="right" hspace="12" width="473" height="100"></p>
+  <p class="MsoNormal">After making all choices, click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Get&nbsp;Report&nbsp;&nbsp;</span></span></span> to produce an aggregated form in an Excel 
+  spreadsheet. Click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Get&nbsp;XML&nbsp;&nbsp;</span></span></span> to return results in Extensible Markup 
+  Language (XML) format.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719693"></a><a name="_Toc69646796"></a>
+  <a name="_Toc69646297"></a><a name="_Toc57458897"></a><a name="_Toc69298386">
+  </a>4.1.5<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Form
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">History</span></span></h3>
+  <p class="MsoNormal">The Form <span class="ndbuielements">
+  <span style="font-size:
+11.5pt">History </span></span>Search lists all versions of a form, as it has 
+  been used by a project.<img src="NDB%208.0%20User%20Guide%20v1.0_files/image035.jpg" align="right" hspace="12" width="362" height="159"></p>
+  <p class="MsoNormal">To use it, first select the <span class="ndbuielements">
+  <u><span style="font-size:11.5pt">F</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">orm</span></span>. 
+  The second list displays the <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">P</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">rograms</span></span> 
+  that have used that form. After <span class="ndbuibutton">
+  <span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Search&nbsp;&nbsp;</span></span></span> is 
+  clicked, the screen lists the versions of the selected form. If selected, a 
+  blank form of that version is shown in an Excel spreadsheet.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719694"></a><a name="_Toc69646797"></a>
+  <a name="_Toc69646298"></a><a name="_Toc69298387">4.1.6</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Overdue 
+  Submissions*</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image036.jpg" align="right" hspace="12" width="199" height="81">The
+  <span class="ndbuielements"><span style="font-size:11.5pt">Overdue Submissions</span></span> 
+  inquiry lists all submissions past their due dates, selectable by form. The 
+  results may be sorted by clicking on any column heading. Up to 30 entries are 
+  listed per page, with links to additional pages at the bottom. *Note: 
+  Depending on the privileges of your user account, this type of inquiry may not 
+  be available. <br clear="all">
+  </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image037.jpg" border="0" width="631" height="315"><br clear="all">
+  </p>
+  <h2 style="page-break-before:always"><a name="_Toc69719695"></a>
+  <a name="_Toc69646798"></a><a name="_Toc69646299"></a><a name="_Toc57458898">
+  </a><a name="_Toc69298388"></a>4.2<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Agencies</h2>
+  <h3><a name="_Toc69719696"></a><a name="_Toc69646799"></a>
+  <a name="_Toc69646300"></a><a name="_Toc57458899"></a><a name="_Toc69298389">
+  </a>4.2.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Agency
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Properties</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image038.png" border="0" width="629" height="111"><br clear="all">
+  The Agency<span class="ndbuielements"><span style="font-size:11.5pt"> </span>
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Properties</span></span> page enables the user to “drill down” to locate 
+  grantees at the state or lower level. Select the <span class="ndbuielements">
+  <u><span style="font-size:11.5pt">S</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">tate</span></span> 
+  first, since this determines which programs to display.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image039.jpg" align="right" hspace="12" width="362" height="371">Below 
+  the <span class="ndbuielements"><u><span style="font-size:11.5pt">S</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">tate</span></span>, 
+  the <span class="ndbuielements"><u><span style="font-size:11.5pt">P</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">rogram</span></span> 
+  list shows the programs and projects in which the selected state participates. 
+  To limit which programs are shown, click the <span class="ndbuielements">
+  <span style="font-size:11.5pt">FSP</span></span> or
+  <span class="ndbuielements"><span style="font-size:11.5pt">SNP</span></span> 
+  button on top.</p>
+  <p class="MsoNormal">The <span class="ndbuielements"><u>
+  <span style="font-size:
+11.5pt">A</span></u></span><span class="ndbuielements"><span style="font-size:
+11.5pt">gency Code</span></span> drop-down list always displays the agencies 
+  within the state selected, and only those agencies participating in the 
+  selected program.</p>
+  <p class="MsoNormal">When <span class="ndbuibutton">
+  <span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Search&nbsp;&nbsp;</span></span></span> is 
+  clicked, the page displays information about the agency, including a list of 
+  the forms that the agency submits as a participant in the selected program. 
+  (If the list has more than one page, there are links to them at the bottom.)<br clear="all">
+  </p>
+  <h3><a name="_Toc69719697"></a><a name="_Toc69646800"></a>
+  <a name="_Toc69646301"></a><a name="_Toc57458900"></a><a name="_Toc69298390">
+  </a>4.2.2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Agency
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Master Directory</span></span></h3>
+  <p class="MsoNormal">To create a custom <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Master Directory</span></span>, first select 
+  either a Food Stamp Program (<span class="ndbuielements"><span style="font-size:11.5pt">FSP</span></span>)
+  <span class="ndbuielements"><span style="font-size:11.5pt">Report <u>T</u>ype</span></span> 
+  or a Special Nutrition Program (<span class="ndbuielements"><span style="font-size:11.5pt">SNP</span></span>)
+  <span class="ndbuielements"><u><span style="font-size:11.5pt">A</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">gency 
+  Type</span></span>, and then a <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">F</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">iscal 
+  Year</span></span>.<img src="NDB%208.0%20User%20Guide%20v1.0_files/image040.jpg" align="left" hspace="12" width="362" height="137"></p>
+  <p class="MsoNormal">Select a <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">R</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">egion</span></span> 
+  or a <span class="ndbuielements"><u><span style="font-size:11.5pt">S</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">tate</span></span>; 
+  selecting a region provides a list of that region’s states. Click
+  <span class="ndbuibutton"><span style="font-size:
+11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Get&nbsp;Report&nbsp;&nbsp;</span></span></span><span class="ndbuibutton"><span style="font-family:&quot;Times New Roman&quot;;color:windowtext;
+border:none"><span style="border:none">.</span></span></span> The directory 
+  opens in a separate Excel spreadsheet.<br clear="all">
+  </p>
+  <h2 style="page-break-before:always"><a name="_Toc69719698"></a>
+  <a name="_Toc69646801"></a><a name="_Toc69646302"></a><a name="_Toc57458901">
+  </a><a name="_Toc69298391"></a>4.3<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Output Reports</h2>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image041.png" border="0" width="629" height="139"><br clear="all">
+  The following reports were formerly run on the mainframe, and were recreated 
+  for NDB 8.0. Each report provides an option to display a sample report.</p>
+  <h3><a name="_Toc69719699"></a><a name="_Toc69646802"></a>
+  <a name="_Toc69646303"></a><a name="_Toc57458902"></a><a name="_Toc69298392">
+  </a>4.3.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>FSP National Summary 
+  Report (FSP-17)</h3>
+  <p class="MsoNormal">The Food Stamp Program National Summary Report is 
+  produced for the selected month. It includes FNS-46 and FNS-388 data. The 
+  result is a multi-tabbed Excel workbook.</p>
+  <h3><a name="_Toc69719700"></a><a name="_Toc69646803"></a>
+  <a name="_Toc69646304"></a><a name="_Toc57458903"></a><a name="_Toc69298393">
+  </a>4.3.2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>WIC Expenditure Report 
+  (WIC-131)</h3>
+  <p class="MsoNormal">The WIC Expenditure Report is produced for the selected 
+  month, and state or region, listing individual grantees. The result is an 
+  Excel spreadsheet.</p>
+  <h3><a name="_Toc69719701"></a><a name="_Toc69646804"></a>
+  <a name="_Toc69646305"></a><a name="_Toc57458904"></a><a name="_Toc69298394">
+  </a>4.3.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>WIC Program 
+  Participation and Expenditures by State (SNAR-123)</h3>
+  <p class="MsoNormal">The WIC Program Participation and Expenditures Report is 
+  produced for the selected month, and provides results for all states, 
+  summarized by region. The result is an Excel spreadsheet.</p>
+  <h3><a name="_Toc69719702"></a><a name="_Toc69646805"></a>
+  <a name="_Toc69646306"></a><a name="_Toc69298395">4.3.4</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>CN and NSIP Rate Report</h3>
+  <p class="MsoNormal">The Rate Report is produced for the selected year and 
+  state. It lists the established reimbursement rates for each month and for 
+  each meal or supplement program category.</p>
+  <h1><a name="_Toc69719703"></a><a name="_Toc69646806"></a>
+  <a name="_Toc69646307"></a><a name="_Toc69298396">5</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Change and Enhancement Requests</h1>
+  <h2><a name="_Toc69719704"></a><a name="_Toc69646807"></a>
+  <a name="_Toc69646308"></a><a name="_Toc57458913"></a><a name="_Toc69298397">
+  </a>5.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>List CERs</h2>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image042.png" border="0" width="629" height="125"><br clear="all">
+  Three types of <span class="ndbuielements"><span style="font-size:11.5pt">CER 
+  Lists</span></span> are available: A <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Personal</span></span> list displays only CERs 
+  submitted by the user; <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Outstanding</span></span> shows all CERs that 
+  are not in <span class="ndbuielements"><span style="font-size:11.5pt">
+  Completed</span></span> status; and <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">All</span></span> lists every CER in the 
+  database. The CER numbers in the list link to the respective CERs. (If the 
+  list has
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image043.jpg" border="0" width="634" height="99"><br clear="all">
+  more than one page, there are links to them at the bottom.)</p>
+  <h2><a name="_Toc69719705"></a><a name="_Toc69646808"></a>
+  <a name="_Toc69646309"></a><a name="_Toc57458914"></a><a name="_Toc69298398">
+  </a>5.2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:13.0pt">Add New CER</span></span></h2>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image044.jpg" align="right" hspace="12" width="410" height="319">This 
+  function creates a new Change and Enhancement Request online. Indicate the 
+  type of <span class="ndbuielements"><span style="font-size:11.5pt">Service 
+  Requested</span></span> and the <span class="ndbuielements">
+  <span style="font-size:11.5pt">Priority of Request</span></span>. The user’s 
+  name and e-mail address appear automatically. The <span class="ndbuielements">
+  <span style="font-size:11.5pt">Brief Summary</span></span> is required, and is 
+  used as the title of the CER.</p>
+  <p class="MsoNormal">Using <span class="ndbwindowsbutton">
+  <span style="font-size:
+11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Browse…&nbsp;&nbsp;</span></span></span> 
+  attaches external files to the CER. After completing all of the applicable 
+  fields, click <span class="ndbwindowsbutton">
+  <span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Submit&nbsp;&nbsp;</span></span></span> to store 
+  the CER. The system then sends an e-mail to notify the responsible person(s).</p>
+  <p class="MsoNormal">After the CER is submitted, the
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Update CER</span></span> 
+  page is displayed.<br clear="all">
+  </p>
+  <h2><a name="_Toc69719706"></a><a name="_Toc69646809"></a>
+  <a name="_Toc69646310"></a><a name="_Toc57458915"></a><a name="_Toc69298399">
+  </a>5.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Update a CER</h2>
+  <p class="MsoNormal">To update a CER, select it from the list. Only the 
+  submitter of a CER can update the original record; otherwise, it is disabled, 
+  as in the example below. Depending upon the user’s role, different fields may 
+  be enabled for input. After updating the CER, press
+  <span class="ndbwindowsbutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Submit&nbsp;&nbsp;</span></span></span> to record the
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image045.jpg" align="right" hspace="12" width="410" height="711">change. 
+  The selected CER is displayed until another menu item is selected.<br clear="all">
+  </p>
+  <h1><a name="_Toc69719707"></a><a name="_Toc69646810"></a>
+  <a name="_Toc69646311"></a><a name="_Toc57458916"></a><a name="_Toc69298400">
+  </a>6<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>Administration</h1>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image046.png" border="0" width="629" height="168"><br clear="all">
+  </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image047.jpg" align="right" hspace="12" width="283" height="110"><a name="_Toc57458939"></a><a name="_Toc57458917"></a>Before 
+  granting access to any administrative functions, the NDB system requires the 
+  user to re-enter their password.<br clear="all">
+  </p>
+  <h2><a name="_Toc69719708"></a><a name="_Toc69646811"></a>
+  <a name="_Toc69646312"></a><a name="_Toc69298401">6.1</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Database Update</h2>
+  <h3><a name="_Toc69719709"></a><a name="_Toc69646812"></a>
+  <a name="_Toc69646313"></a><a name="_Toc69298402">6.1.1</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Data Update Functions</h3>
+  <div>
+    <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0" align="right" width="396" style="width:297.0pt" hspace="0" vspace="0" height="248">
+      <tr style="height:186.0pt">
+        <td valign="top" style="padding:0in 9.35pt 0in 9.35pt;height:186.0pt">
+        <table class="MsoNormalTable" border="0" cellspacing="0" cellpadding="0">
+          <tr>
+            <td width="638" style="width:478.5pt;padding:0in 0in 0in 0in">
+            <p class="MsoNormal" style="margin-top:0in">
+            <span style="font-size:8.0pt;
+    font-family:Verdana">&nbsp;</span></td>
+          </tr>
+          <tr>
+            <td style="padding:0in 0in 0in 0in">
+            <p class="MsoNormal" style="margin-top:0in">
+            <span style="font-size:8.0pt;
+    font-family:Verdana">&nbsp;</span></td>
+            <td style="padding:0in 0in 0in 0in">
+            <p class="MsoNormal" style="margin-top:0in">
+            <span style="font-size:8.0pt;
+    font-family:Verdana">
+            <img src="NDB%208.0%20User%20Guide%20v1.0_files/image048.png" border="0" width="386" height="223"></span></td>
+          </tr>
+        </table>
+        <p class="MsoCaption" style="margin-left: 0in; margin-right: 0in; margin-top: 168.0pt; margin-bottom: .0001pt; background: white">
+        <br clear="all">
+        <a name="_Toc69298444">Figure </a><a name="Figure4"></a>4: NDB 8.0 
+        Database Update Types</td>
+      </tr>
+    </table>
+  </div>
+  <p class="MsoNormal">A system administrator uses the
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Update DB</span></span><span class="ndbuielements"><span style="font-size:11.5pt">
+  </span></span>function to control the movement of data among NDB databases. 
+  Forms-related data migrates from the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Analysis</span></span> Database to
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Preload</span></span>; 
+  this is selectable by form, using <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Gate Control</span></span>.</p>
+  <p class="MsoNormal">The other functions are requested individually: 
+  committing the Lowest-Level elements to <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Preload</span></span>, updating the
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Public Use</span></span> 
+  and <span class="ndbsystemfeature"><span style="font-size:11.5pt">Greensheets</span></span> 
+  Databases, and preparing PCIMS data for processing.</p>
+  <p class="MsoNormal">Each function prompts the administrator for confirmation, 
+  to avoid an accidental update. Once performed, these updates cannot be 
+  reversed, short of recovery of the database.</p>
+  <h3><a name="_Toc69719710"></a><a name="_Toc69646813"></a>
+  <a name="_Toc69646314"></a><a name="_Toc69298403">6.1.2</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Gate 
+  Control</span></span></h3>
+  <p class="MsoNormal">The <span class="ndbsystemfeature">
+  <span style="font-size:
+11.5pt">Gate Control</span></span> function enables the system administrator to 
+  select individual forms for updates to the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Preload</span></span> Database from
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Analysis</span></span>. 
+  This process is normally run overnight, and can be run immediately as well. 
+  The checkboxes open or close the “gates” that control updates by program and 
+  form number.</p>
+  <p class="MsoNormal">The left columns of checkboxes control the overnight 
+  update: Checking these boxes prevents the corresponding forms from loading. To 
+  prevent any forms from updating <span class="ndbsystemfeature">
+  <span style="font-size:
+11.5pt">Preload</span></span> overnight, click the checkbox below
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Nightly Load</span></span>, 
+  which checks all boxes.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image049.jpg" border="0" width="631" height="472"><br clear="all">
+  The right columns of checkboxes control the immediate
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Analysis</span></span>-to-<span class="ndbsystemfeature"><span style="font-size:11.5pt">Preload</span></span> 
+  update, but here, the selections have the opposite meaning: Only the checked 
+  forms are loaded immediately. To prevent any forms from updating
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Preload</span></span>, 
+  simply leave the checkboxes unchecked. Click the checkbox below
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Immediate Load</span></span>,<span class="ndbuielements"><span style="font-size:11.5pt">
+  </span></span>to check all boxes and select all forms.</p>
+  <p class="MsoNormal"><span style="font-size:2.0pt">&nbsp;</span></p>
+  <p class="MsoNormal">After submission, the overnight settings are saved to the 
+  database, and
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image050.jpg" align="right" hspace="12" width="314" height="80">confirmation 
+  is requested for immediate updates. An immediate-update job is started or 
+  queued, and its status is available with the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Job Status</span></span> function.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719711"></a><a name="_Toc69646814"></a>
+  <a name="_Toc69646315"></a><a name="_Toc69298404"></a><a name="_Toc57458941">
+  </a>6.1.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Load 
+  Lowest-Level Data</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image051.jpg" align="right" hspace="12" width="315" height="125">After 
+  user estimates are entered, using the <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Budget Interface</span></span>, the
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Load 
+  Lowest-Level Data</span></span> function commits the estimated data elements 
+  to the <span class="ndbsystemfeature"><span style="font-size:11.5pt">Preload</span></span> 
+  Database. A confirmation message lists all of the elements to be updated.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719712"></a><a name="_Toc69646815"></a>
+  <a name="_Toc69646316"></a><a name="_Toc69298405">6.1.4</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Prepare 
+  PCIMS for Nightly Load</span></span></h3>
+  <p class="MsoNormal">The overnight update processes input files from the 
+  Processed Commodities Inventory Management System (PCIMS). This function 
+  prepares them for processing. The system prompts for confirmation before 
+  continuing.</p>
+  <h3><a name="_Toc69719713"></a><a name="_Toc69646816"></a>
+  <a name="_Toc69646317"></a><a name="_Toc69298406">6.1.5</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Update 
+  Public Use</span></span></h3>
+  <p class="MsoNormal">This function copies verified data element values from
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Preload</span></span> 
+  to the <span class="ndbsystemfeature"><span style="font-size:11.5pt">Public 
+  Use</span></span> Database. This normally is performed once a month. The 
+  system prompts for confirmation before continuing.</p>
+  <h3><a name="_Toc69719714"></a><a name="_Toc69646817"></a>
+  <a name="_Toc69646318"></a><a name="_Toc69298407">6.1.6</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Update 
+  Greensheets</span></span></h3>
+  <p class="MsoNormal">This function copies verified data element values from
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Preload</span></span> 
+  to the <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Greensheets</span></span> Database. This normally is performed once at the end 
+  of each program year. The system prompts for confirmation before continuing.</p>
+  <h3><a name="_Toc69719715"></a><a name="_Toc69646818"></a>
+  <a name="_Toc69646319"></a><a name="_Toc69298408">6.1.7</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Job 
+  Status</span></span></h3>
+  <p class="MsoNormal">The <span class="ndbsystemfeature">
+  <span style="font-size:
+11.5pt">Job Status</span></span> function displays the status of the database 
+  updates submitted by the System Administrator. While the
+  <span class="ndbuielements"><span style="font-size:11.5pt">Job Id</span></span> 
+  is unique to a specific batch job, the <span class="ndbuielements">
+  <span style="font-size:11.5pt">Reference Id </span></span>refers to the 
+  request. In the example below, a <span class="ndbuielements">
+  <span style="font-size:11.5pt">Lowest Level Update</span></span> and an
+  <span class="ndbuielements"><span style="font-size:11.5pt">S1-to-S2 Update</span></span> 
+  were requested together, with <span class="ndbuielements">
+  <span style="font-size:11.5pt">Reference Id</span></span> 26, but submitted as
+  <span class="ndbuielements"><span style="font-size:11.5pt">Job Ids</span></span> 
+  27 and 28. </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image052.png" border="0" width="637" height="328"><br clear="all">
+  The link at the right side of each line displays logged information about the 
+  job. The information logged, shown below, depends on the particular job.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image053.jpg" border="0" width="631" height="323"><br clear="all">
+  In this example, an immediate update of lowest-level elements is begun, logs 
+  each step, and terminates.</p>
+  <p class="MsoNormal">&nbsp;</p>
+  <h2 style="page-break-before:always"><a name="_Toc69719716"></a>
+  <a name="_Toc69646819"></a><a name="_Toc69646320"></a><a name="_Toc57458921">
+  </a><a name="_Toc69298409"></a>6.2<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:13.0pt">Budget 
+  Interface</span></span></h2>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image054.png" border="0" width="629" height="293"><br clear="all">
+  The <span class="ndbsystemfeature"><span style="font-size:11.5pt">Budget 
+  Interface</span></span> enables FNS budget analysts to enter estimated or 
+  corrected values, or to add information not provided by grantees. The 
+  interface is similar to that for on-demand reporting: All functions require 
+  the selection of a <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Location</span></span>, one or two
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Times</span></span>, 
+  or one or more <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Elements</span></span>; at least two out of three are usually available to 
+  select.</p>
+  <p class="MsoNormal">After selections are made, the current values are 
+  displayed, with an indication of the source(s) of the values:
+  <span class="ndbuielements"><span style="font-size:11.5pt">Pending Data 
+  Process</span></span> (user estimates not yet posted),
+  <span class="ndbuielements"><span style="font-size:11.5pt">System Estimate, 
+  User</span></span><b> </b><span class="ndbuielements">
+  <span style="font-size:11.5pt">Estimate,</span></span> or a combination of
+  <span class="ndbuielements"><span style="font-size:11.5pt">System</span></span><b>
+  </b><span class="ndbuielements"><span style="font-size:11.5pt">and User 
+  Estimates</span></span>. Values without indicators are from
+  <span class="ndbuielements"><span style="font-size:11.5pt">regular submissions</span></span>. 
+  Any changes made here are not reflected in reports until the NDB system 
+  administrator updates the database.</p>
+  <h3><a name="_Toc69719717"></a><a name="_Toc69646820"></a>
+  <a name="_Toc69646321"></a><a name="_Toc57458922"></a><a name="_Toc69298410">
+  </a>6.2.1<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Update 
+  Lowest-Level Data</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image055.jpg" border="0" width="626" height="151"><br clear="all">
+  The <span class="ndbsystemfeature"><span style="font-size:11.5pt">Update 
+  Lowest-Level Data</span></span><span class="ndbuielements"><span style="font-size:11.5pt">
+  </span></span>function<span class="ndbuielements"><span style="font-size:11.5pt">
+  </span></span>provides direct access to the primary data elements of the NDB 
+  data warehouse. For a single location, and any six months (consecutive or 
+  not), up to 10 elements may be inspected and changed together.</p>
+  <p class="MsoNormal">To update data elements, select a location, one or two 
+  months (first and last), and elements. Element selection is by program. Click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to retrieve the 
+  selected elements.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image056.jpg" border="0" width="635" height="177"><br clear="all">
+  To update an element, click the <span class="ndbuielements">
+  <span style="font-size:11.5pt">“<u>Edit</u>”</span></span> link. The element’s 
+  values become available to change. After making a change, click
+  <span class="ndbuielements"><span style="font-size:11.5pt">“<u>Update</u>”</span></span> 
+  to make it permanent, <span class="ndbuielements">
+  <span style="font-size:11.5pt">“<u>Cancel</u>”</span></span> to return to the 
+  element display, or <span class="ndbuielements">
+  <span style="font-size:11.5pt">“<u>Edit</u>”</span></span> to move directly to 
+  another element without making any changes.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image057.jpg" border="0" width="635" height="129"><br clear="all">
+  <span style="font-size:4.0pt"><br clear="all">
+  </span></p>
+  <h3><a name="_Toc69719718"></a><a name="_Toc69646821"></a>
+  <a name="_Toc69646322"></a><a name="_Toc57458923"></a><a name="_Toc69298411">
+  </a>6.2.2<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">BLS Data Monthly 
+  US</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image058.jpg" align="left" hspace="3" width="218" height="398">This 
+  function accepts one month and one element, for data provided by the Bureau of 
+  Labor Statistics. The location is, of course, the entire U.S. Up to 12 
+  consecutive months may be updated together, using the
+  <span class="ndbuielements"><span style="font-size:11.5pt">“Change From Time.”</span></span> 
+  Click <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to continue.</p>
+  <p class="MsoNormal" style="margin-top:0in">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image059.jpg" align="right" hspace="12" width="218" height="181">Current 
+  values for the element are displayed, indicating the source of the value. 
+  After making any changes, click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store 
+  them.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719719"></a><a name="_Toc69646822"></a>
+  <a name="_Toc69646323"></a><a name="_Toc57458924"></a><a name="_Toc69298412">
+  </a>6.2.3<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Census Data - 
+  Annual State</span></span> a</h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image060.jpg" align="right" hspace="12" width="266" height="127">This 
+  function accepts up to 10 states, one year, and up to 10 elements, for state 
+  data provided by the U.S. Census. Between 1 and 12 consecutive years may be 
+  updated together, using the <span class="ndbuielements">
+  <span style="font-size:
+11.5pt">“Change From Time:” </span></span>The selected year is the <u>latest one</u> 
+  in the range. Click <span class="ndbuibutton">
+  <span style="font-size:
+11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> 
+  to continue.<br clear="all">
+  </p>
+  <p class="MsoNormal" style="margin-top:0in">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image061.jpg" align="left" hspace="12" width="266" height="176">Any 
+  current values for the element are displayed, with indication of the source of 
+  the value. After making any changes, click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719720"></a><a name="_Toc69646823"></a>
+  <a name="_Toc69646324"></a><a name="_Toc57458925"></a><a name="_Toc69298413">
+  </a>6.2.4<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Census Data - 
+  Annual US</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image062.jpg" align="right" hspace="3" width="218" height="190">This 
+  function accepts one year and up to 10 elements, for data provided by the U.S. 
+  Census. The location is the entire U.S. Up to 12 consecutive months may be 
+  updated together, using the <span class="ndbuielements">
+  <span style="font-size:
+11.5pt">“Change From Time.”</span></span> The selected year is the <u>latest one</u> 
+  in the range. Click <span class="ndbuibutton">
+  <span style="font-size:
+11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span><span class="ndbuielements"><span style="font-size:11.5pt">
+  </span></span>to continue.</p>
+  <p class="MsoNormal">Any current values for the element are displayed, with 
+  indication of the source of the value. After making any changes, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.<br clear="all">
+  </p>
+  <p class="MsoNormal" style="margin-top:0in">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image063.jpg" border="0" width="636" height="180"><br clear="all">
+  </p>
+  <h3 style="page-break-before:always"><a name="_Toc69719721"></a>
+  <a name="_Toc69646824"></a><a name="_Toc69646325"></a><a name="_Toc57458926">
+  </a><a name="_Toc69298414"></a>6.2.5<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Census 
+  Data - Quarterly US</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image064.jpg" align="right" hspace="12" width="266" height="154">This 
+  function accepts one quarter and up to 10 elements, for data provided by the 
+  U.S. Census. The location is the entire U.S. Up to 12 consecutive quarters may 
+  be updated together, using the <span class="ndbuielements">
+  <span style="font-size:11.5pt">“Change From Time.”</span></span> The selected 
+  quarter is the <u>latest one</u> in the range. Click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to continue.<br clear="all">
+  </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image065.jpg" align="right" hspace="12" vspace="5" width="266" height="176">Any 
+  current values for the element are displayed, with indication of the source of 
+  the value. After making any changes, click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719722"></a><a name="_Toc69646825"></a>
+  <a name="_Toc69646326"></a><a name="_Toc57458927"></a><a name="_Toc69298415">
+  </a>6.2.6<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Child Nutrition 
+  Other Costs</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image066.jpg" align="right" hspace="12" width="266" height="67">This 
+  function accepts one year and one element, for data provided by the FNS Child 
+  Nutrition Program. The location is the entire program. Click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to continue.<br clear="all">
+  </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image067.jpg" align="right" hspace="12" width="362" height="308">Any 
+  current values for the element are displayed, with indication of the source of 
+  the value. Each month of the selected fiscal year is shown, and may be 
+  updated. After making any changes, click <span class="ndbuibutton">
+  <span style="font-size:
+11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to 
+  store them. A picture of this output is shown here.<br clear="all">
+  </p>
+  <h3 style="page-break-before:always"><a name="_Toc69719723"></a>
+  <a name="_Toc69646826"></a><a name="_Toc69646327"></a><a name="_Toc57458928">
+  </a><a name="_Toc69298416"></a>6.2.7<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Food 
+  Distribution Other Costs</span></span></h3>
+  <p class="MsoNormal" style="page-break-after:avoid">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image068.jpg" align="right" hspace="3" width="218" height="79">This 
+  function accepts one year and one element, for data provided by the FNS Food 
+  Distribution Program. The location is the entire program. Click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to continue.</p>
+  <p class="MsoNormal">Any current values for the element are displayed, with 
+  indication of the source of the value. This display is in the same format as 
+  that for <span class="ndbsystemfeature"><span style="font-size:11.5pt">Child 
+  Nutrition Other Costs</span></span>: Each month of the selected fiscal year is 
+  shown, and may be updated. After making any changes, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719724"></a><a name="_Toc69646827"></a>
+  <a name="_Toc69646328"></a><a name="_Toc57458929"></a><a name="_Toc69298417">
+  </a>6.2.8<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Food Program 
+  Administration Costs</span></span></h3>
+  <p class="MsoNormal">This function accepts one year and one element, for 
+  updating <span class="ndbuielements"><span style="font-size:11.5pt">FT FNS 
+  Food Program Admin. $</span></span>. The location is the entire agency. Click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to continue.
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image069.jpg" align="right" hspace="12" width="218" height="101"></p>
+  <p class="MsoNormal">Any current values for the element are displayed, with 
+  indication of the source of the value. This display is in the same format as 
+  that for <span class="ndbsystemfeature"><span style="font-size:11.5pt">Child 
+  Nutrition Other Costs</span></span>: Each month of the selected fiscal year is 
+  shown, and may be updated. After making any changes, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.
+  <br clear="all">
+  </p>
+  <h3><a name="_Toc69719725"></a><a name="_Toc69646828"></a>
+  <a name="_Toc69646329"></a><a name="_Toc57458930"></a><a name="_Toc69298418">
+  </a>6.2.9<span style="font-size:
+7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Food Stamp 
+  Program Block Grant Data</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image070.jpg" align="right" hspace="12" width="266" height="111">This 
+  function accepts one year and one element, for <span class="ndbsystemfeature">
+  <span style="font-size:11.5pt">Food Stamp Program Block Grant Data</span></span>. 
+  The location is the entire program. Up to 12 consecutive months may be updated 
+  together, using the <span class="ndbuielements">
+  <span style="font-size:11.5pt">“Change From Time.”</span></span> Click
+  <span class="ndbuibutton"><span style="font-size:
+11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> 
+  to continue.</p>
+  <p class="MsoNormal">Any current values for the element are displayed, with 
+  indication of the source of the value. After making any changes, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.
+  <br clear="all">
+  </p>
+  <h3><a name="_Toc69719726"></a><a name="_Toc69646829"></a>
+  <a name="_Toc69646330"></a><a name="_Toc57458931"></a><a name="_Toc69298419">
+  </a>6.2.10<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">Food Stamp 
+  Program Other Costs</span></span></h3>
+  <p class="MsoNormal">This function accepts one year and one element, for data 
+  provided by the FNS Food Stamp Program. The location is the entire program. 
+  Click <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to continue.
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image071.jpg" align="right" hspace="12" width="218" height="80"></p>
+  <p class="MsoNormal">Any current values for the element are displayed, with 
+  indication of the source of the value. This display is in the same format as 
+  that for <span class="ndbsystemfeature"><span style="font-size:11.5pt">Child 
+  Nutrition Other Cost</span></span><span class="ndbuielements"><span style="font-size:11.5pt">s</span></span>: 
+  Each month of the selected fiscal year is shown, and may be updated. After 
+  making any changes, click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.<br clear="all">
+  </p>
+  <h3 style="page-break-before:always"><a name="_Toc69719727"></a>
+  <a name="_Toc69646830"></a><a name="_Toc69646331"></a><a name="_Toc57458932">
+  </a><a name="_Toc69298420"></a>6.2.11<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">WIC Other 
+  Costs</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image072.jpg" align="right" hspace="12" width="218" height="118">This 
+  function accepts one month and one element, for data provided by the FNS 
+  Women, Infants, and Children Program. The location is the entire program. Up 
+  to 12 consecutive months may be updated together, using the
+  <span class="ndbuielements"><span style="font-size:11.5pt">“Change From Time.”
+  </span></span>Click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to continue.<br clear="all">
+  </p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image073.jpg" align="right" hspace="12" vspace="6" width="218" height="190">Any 
+  current values for the element are displayed, with indication of the source of 
+  the value. After making any changes, click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719728"></a><a name="_Toc69646831"></a>
+  <a name="_Toc69646332"></a><a name="_Toc57458933"></a><a name="_Toc69298421">
+  </a>6.2.12<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">FDPIR Other 
+  Costs</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image074.jpg" align="right" hspace="3" vspace="6" width="218" height="83">This 
+  function accepts one month and one element, for data provided by the FNS Food 
+  Distribution Program on Indian Reservations. The location is the entire 
+  program. Click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;<span style="border:none">&nbsp;</span></span></span></span> 
+  to continue.</p>
+  <p class="MsoNormal">Any current values for the element are displayed, with 
+  indication of the source of the value. This display is in the same format as 
+  that for <span class="ndbsystemfeature"><span style="font-size:11.5pt">Child 
+  Nutrition Other Costs</span></span>: Each month of the selected fiscal year is 
+  shown, and may be updated. After making any changes, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.
+  <br clear="all">
+  </p>
+  <h3><a name="_Toc69719729"></a><a name="_Toc69646832"></a>
+  <a name="_Toc69646333"></a><a name="_Toc57458934"></a><a name="_Toc69298422">
+  </a>6.2.13<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp; </span>
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">CSFP Other Costs</span></span></h3>
+  <p class="MsoNormal">This function accepts one month and one element, for data 
+  provided by the FNS Commodity Supplemental Food Program. The location is the 
+  entire program. Click <span class="ndbuibutton">
+  <span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Get&nbsp;Data&nbsp;&nbsp;</span></span></span> to 
+  continue.
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image075.jpg" align="right" hspace="3" vspace="6" width="218" height="78"></p>
+  <p class="MsoNormal">Any current values for the element are displayed, with 
+  indication of the source of the value. This display is in the same format as 
+  that for <span class="ndbsystemfeature"><span style="font-size:11.5pt">Child 
+  Nutrition Other Costs</span></span>: Each month of the selected fiscal year is 
+  shown, and may be updated. After making any changes, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> to store them.
+  <br clear="all">
+  </p>
+  <h2 style="page-break-before:always"><a name="_Toc69719730"></a>
+  <a name="_Toc69646833"></a><a name="_Toc69646334"></a><a name="_Toc69298423">
+  6.3</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Element Management</h2>
+  <h3><a name="_Toc69719731"></a><a name="_Toc69646834"></a>
+  <a name="_Toc69646335"></a><a name="_Toc69298424">6.3.1</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Update 
+  Data Definition</span></span></h3>
+  <p class="MsoNormal">The <span class="ndbsystemfeature">
+  <span style="font-size:
+11.5pt">Update Data Definition</span></span> function enables the maintenance of 
+  detailed definitions for each of the data elements available in NDB Version 
+  8.0. Each definition can be in one of three states, as indicated on the 
+  selection tree: blank&nbsp;<span style="position:relative;top:1pt"><img src="NDB%208.0%20User%20Guide%20v1.0_files/image076.png" border="0" width="18" height="15"></span>, 
+  updated and awaiting confirmation&nbsp;<span style="position:relative;top:1pt"><img src="NDB%208.0%20User%20Guide%20v1.0_files/image077.png" border="0" width="13" height="15"></span>, 
+  and confirmed&nbsp;<span style="position:relative;top:1pt"><img src="NDB%208.0%20User%20Guide%20v1.0_files/image078.png" border="0" width="23" height="15"></span>.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image079.jpg" border="0" width="626" height="382"><br clear="all">
+  As soon as an element is selected, its definition appears in a box on the 
+  right, along with a <span class="ndbuielements">
+  <span style="font-size:11.5pt">Note</span></span> field. After a change to 
+  either the <span class="ndbuielements"><span style="font-size:11.5pt">
+  Definition</span></span> or the <span class="ndbuielements">
+  <span style="font-size:11.5pt">Note</span></span>, clicking
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Update&nbsp;&nbsp;</span></span></span> commits the change 
+  and produces a confirmation.</p>
+  <p class="MsoNormal">The next time the element tree is expanded, the element 
+  is marked with a question mark&nbsp;<span style="position:relative;top:1pt"><img src="NDB%208.0%20User%20Guide%20v1.0_files/image080.png" border="0" width="16" height="15"></span>, 
+  indicating that its new definition needs to be confirmed. When that element is 
+  selected, it appears with <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">
+  &nbsp;&nbsp;Confirm&nbsp;&nbsp;</span></span></span><span class="ndbuibutton"><span style="font-family:&quot;Times New Roman&quot;;color:windowtext;
+border:none"><span style="border:none">.</span></span></span> After clicking, 
+  the definition is now confirmed, and the element appears with a checked box&nbsp;<span style="position:relative;top:1pt"><img src="NDB%208.0%20User%20Guide%20v1.0_files/image081.png" border="0" width="21" height="14"></span>.</p>
+  <h3 style="page-break-before:always"><a name="_Toc69719732"></a>
+  <a name="_Toc69646835"></a><a name="_Toc69646336"></a><a name="_Toc57458938">
+  </a><a name="_Toc69298425"></a>6.3.2<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>Data <span class="ndbsystemfeature"><span style="font-size:11.5pt">
+  Element Definition Summary</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image082.jpg" border="0" width="626" height="349"><br clear="all">
+  The <span class="ndbsystemfeature"><span style="font-size:11.5pt">Element 
+  Definition Summary</span></span> displays the status of element definitions 
+  and of the changes made to them. When an element definition is updated, it 
+  must then also be reviewed, and then confirmed. This summary shows the number 
+  of elements in each state, for each program.</p>
+  <h2 style="page-break-before:always"><a name="_Toc69719733"></a>
+  <a name="_Toc69646836"></a><a name="_Toc69646337"></a><a name="_Toc69298426">
+  </a><a name="_Toc57458942"></a>6.4<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:13.0pt">Manage 
+  User Accounts</span></span></h2>
+  <p class="MsoNormal">NDB<img src="NDB%208.0%20User%20Guide%20v1.0_files/image083.png" border="0" width="629" height="91"><br clear="all">
+  &nbsp;System administrators use these functions to manage user accounts. Although 
+  the user IDs may be the same, NDB user accounts are entirely unrelated to 
+  accounts on FSPIIS and SNPIIS. Each user is assigned to a specific FNS region, 
+  or to HQ. In addition, each user belongs to one or more user groups, which 
+  define the features and privileges available to the user.</p>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image084.jpg" border="0" width="626" height="412"><br clear="all">
+  <span style="font-size:4.0pt"><br clear="all">
+  </span></p>
+  <h3><a name="_Toc69719734"></a><a name="_Toc69646837"></a>
+  <a name="_Toc69646338"></a><a name="_Toc57458919"></a><a name="_Toc57458918">
+  </a><a name="_Toc69298427"></a>6.4.1<span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">List 
+  Users</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image085.jpg" align="right" hspace="12" width="314" height="139">The
+  <span class="ndbsystemfeature"><span style="font-size:11.5pt">List Users</span></span> 
+  function is the main interface for managing user accounts. Both the user group 
+  and the region are selection options. In addition, sophisticated searches are 
+  available by <span class="ndbuielements"><span style="font-size:11.5pt">User
+  <u>I</u>d</span></span> and <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">N</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">ame</span></span>, 
+  using wildcards. Examples are shown above and at right. Click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Add&nbsp;New&nbsp;User&nbsp;&nbsp;</span></span></span> to retrieve 
+  user accounts. Each account displays with appropriate links to functions:
+  <span class="ndbuielements"><span style="font-size:11.5pt">“<u>Enable</u>”</span></span> 
+  or <span class="ndbuielements"><span style="font-size:11.5pt">“<u>Edit</u>,” “<u>Disable</u>,”</span></span> 
+  and <span class="ndbuielements"><span style="font-size:11.5pt">“<u>Reset 
+  Password</u>.”</span></span></p>
+  <h3><a name="_Toc69719735"></a><a name="_Toc69646838"></a>
+  <a name="_Toc69646339"></a><a name="_Toc69298428">6.4.2</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Add New 
+  User</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image086.jpg" align="right" hspace="12" width="386" height="332">The
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Add&nbsp;New&nbsp;User&nbsp;&nbsp; </span></span></span>
+  button links to this function. All fields are mandatory, except the email 
+  address. A region must be selected, and at least one user group.</p>
+  <p class="MsoNormal">The <span class="ndbuielements">
+  <span style="font-size:11.5pt">User Group</span></span> table displays all 
+  groups, along with a summary of their access privileges.</p>
+  <p class="MsoNormal">After completing all fields, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Save&nbsp;&amp;&nbsp;New&nbsp;&nbsp;</span></span></span> to create 
+  another user account, or <span class="ndbuibutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;Save&nbsp;&nbsp;</span></span></span> 
+  to continue editing the new account.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719736"></a><a name="_Toc69646839"></a>
+  <a name="_Toc69646340"></a><a name="_Toc69298429">6.4.3</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Edit User</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image087.jpg" align="right" hspace="12" width="314" height="140">To 
+  modify a user account, first list it, then click the
+  <span class="ndbuielements"><span style="font-size:11.5pt">“<u>Edit</u>”</span></span> 
+  link. The <span class="ndbuielements"><span style="font-size:11.5pt">Edit User</span></span> 
+  function enables the user’s <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">N</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">ame</span></span>,
+  <span class="ndbuielements"><span style="font-size:11.5pt">E<u>m</u>ail 
+  Address</span></span>, and <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">R</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">egion</span></span> 
+  to be changed. Also, user group memberships may be updated.</p>
+  <p class="MsoNormal">After completing all fields, click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Save&nbsp;&nbsp;</span></span></span> to commit the changes, 
+  or <span class="ndbuibutton"><span style="font-size:11.0pt;
+border:none"><span style="border:none">&nbsp;&nbsp;Save&nbsp;&amp;&nbsp;New&nbsp;&nbsp;</span></span></span> to go 
+  to the <span class="ndbuielements"><span style="font-size:11.5pt">Add New User</span></span> 
+  function.<br clear="all">
+  </p>
+  <h3><a name="_Toc69719737"></a><a name="_Toc69646840"></a>
+  <a name="_Toc69646341"></a><a name="_Toc69298430">6.4.4</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbsystemfeature"><span style="font-size:11.5pt">Reset 
+  User Password</span></span></h3>
+  <p class="MsoNormal">
+  <img src="NDB%208.0%20User%20Guide%20v1.0_files/image088.jpg" align="right" hspace="12" width="314" height="150">To 
+  reset a user’s password, click the <span class="ndbuielements">
+  <span style="font-size:11.5pt">“<u>Reset Password</u>”</span></span> link in a 
+  user list. Enter the <span class="ndbuielements"><u>
+  <span style="font-size:11.5pt">N</span></u></span><span class="ndbuielements"><span style="font-size:11.5pt">ew 
+  Password</span></span> in both of the boxes required, and click
+  <span class="ndbuibutton"><span style="font-size:11.0pt;border:none">
+  <span style="border:none">&nbsp;&nbsp;Reset&nbsp;Password&nbsp;&nbsp;</span></span></span><span class="ndbuielements"><span style="font-size: 11.5pt; background: #EEEEEE">.</span></span><br clear="all">
+  </p>
+  <h3><a name="_Toc69719738"></a><a name="_Toc69646841"></a>
+  <a name="_Toc69646342"></a><a name="_Toc69298431">6.4.5</a><span style="font-size:7.0pt">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span><span class="ndbuielements"><u><span style="font-size:11.5pt">Enable</span></u></span> 
+  or <span class="ndbuielements"><u><span style="font-size:11.5pt">Disable</span></u></span> 
+  a User Account</h3>
+  <p class="MsoNormal">In NDB 8.0, user accounts are never deleted–only 
+  disabled. To disable an account, click the <span class="ndbuielements">
+  <span style="font-size:
+11.5pt">“<u>Disable</u>”</span></span> link in a user list. Similarly, to 
+  re-enable a deactivated account, click the <span class="ndbuielements">
+  <span style="font-size:11.5pt">“<u>Enable</u>”</span></span> link. In either 
+  case, a confirmation box will appear. Click <span class="ndbwindowsbutton">
+  <span style="font-size:11.0pt;border:none"><span style="border:none">&nbsp;&nbsp;&nbsp;OK&nbsp;&nbsp;&nbsp;</span></span></span> 
+  to continue.<img width="312" height="115" src="NDB%208.0%20User%20Guide%20v1.0_files/image089.png" align="right" hspace="12"></div>
+
+</body>
+
+</html>
